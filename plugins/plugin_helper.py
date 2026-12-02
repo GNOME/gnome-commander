@@ -1,20 +1,18 @@
-#!/usr/bin/env python3
-
 # SPDX-FileCopyrightText: 2026 Wladimir Palant https://palant.info/
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import argparse
 import asyncio
-from collections.abc import Callable
 import gettext
-from gettext import gettext as _
 import json
 import os
 import struct
 import sys
 import traceback
-from typing import Any, Awaitable, Optional
+from collections.abc import Awaitable, Callable
+from gettext import gettext as _
+from typing import Any
 
 
 class SettingDescriptor:
@@ -157,7 +155,7 @@ class Plugin:
                 return
             self._incoming.extend(incoming)
 
-    def receive_message(self) -> Optional[tuple[str, dict]]:
+    def receive_message(self) -> tuple[str, dict] | None:
         self.receive_bytes(4)
         if len(self._incoming) < 4:
             return None
@@ -270,14 +268,14 @@ class Plugin:
     async def startup(self):
         raise NotImplementedError()
 
-    extract_metadata: Optional[Callable[..., Awaitable[list[dict]]]] = None
+    extract_metadata: Callable[..., Awaitable[list[dict]]] | None = None
 
-    list_supported_tags: Optional[
-        Callable[..., list[tuple[str, Awaitable[list[tuple[str, str]]]]]]
-    ] = None
+    list_supported_tags: (
+        Callable[..., list[tuple[str, Awaitable[list[tuple[str, str]]]]]] | None
+    ) = None
 
-    main_menu_items: Optional[Callable[..., Awaitable[list[dict]]]] = None
+    main_menu_items: Callable[..., Awaitable[list[dict]]] | None = None
 
-    context_menu_items: Optional[Callable[..., Awaitable[list[dict]]]] = None
+    context_menu_items: Callable[..., Awaitable[list[dict]]] | None = None
 
-    menu_activated: Optional[Callable[..., Awaitable[None]]] = None
+    menu_activated: Callable[..., Awaitable[None]] | None = None
