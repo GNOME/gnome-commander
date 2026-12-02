@@ -5,14 +5,13 @@
          xmlns="http://usefulinc.com/ns/doap#">
 
   <name xml:lang="en">Gnome Commander</name>
-  <shortdesc xml:lang="en">Light and fast file manager</shortdesc>
+  <shortdesc xml:lang="en">Dual-panel file manager</shortdesc>
   <homepage rdf:resource="https://gnome.pages.gitlab.gnome.org/gnome-commander/" />
-  <mailing-list rdf:resource="http://lists.nongnu.org/mailman/listinfo/gcmd-devel" />
   <download-page rdf:resource="http://download.gnome.org/sources/gnome-commander/" />
-  <bug-database rdf:resource="https://gitlab.gnome.org/GNOME/gnome-commander/issues/" />
+  <bug-database rdf:resource="https://gitlab.gnome.org/GNOME/gnome-commander/-/work_items" />
   <!-- <category rdf:resource="http://api.gnome.org/doap-extensions#desktop" /> -->
-  <programming-language>C</programming-language>
-  <programming-language>C++</programming-language>
+  <programming-language>Rust</programming-language>
+  <programming-language>Python</programming-language>
 
   <maintainer>
     <foaf:Person>
