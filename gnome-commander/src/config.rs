@@ -17,7 +17,7 @@ pub const PACKAGE_NAME: &str = env!("CARGO_PKG_NAME");
 pub const PACKAGE_VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const PACKAGE_REVISION: Option<&str> = option_env!("GIT_REVISION");
 pub const PACKAGE_URL: &str = "https://gnome.pages.gitlab.gnome.org/gnome-commander/";
-pub const PACKAGE_BUGREPORT: &str = "https://gitlab.gnome.org/GNOME/gnome-commander/issues";
+pub const PACKAGE_BUGREPORT: &str = "https://gitlab.gnome.org/GNOME/gnome-commander/-/work_items";
 
 // In debug builds we want the repository-local directory take precedence if it is present.
 const GLOBAL_LOCALE_DIR: &str = env!("GLOBAL_LOCALE_DIR");
