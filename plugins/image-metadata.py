@@ -1105,8 +1105,9 @@ class ImageMetadataPlugin(Plugin):
         )
 
         try:
-            import exifread
             import logging
+
+            import exifread
 
             # ExifRead logs errors instead of raising them, silence them
             logging.getLogger("exifread").setLevel(logging.CRITICAL)
@@ -1143,10 +1144,23 @@ class ImageMetadataPlugin(Plugin):
             if key in IMAGE_TAGS:
                 key, name, description = IMAGE_TAGS[key]
             else:
-                short_type = exifread.tags.FIELD_TYPES[value.field_type][1]
-                if short_type in ("B", "SB", "U"):
-                    # Ignore byte-typed values
-                    continue
+                if hasattr(exifread.tags, "FIELD_TYPES"):
+                    # exifread version < 3.2.0
+                    short_type = exifread.tags.FIELD_TYPES[value.field_type][1]
+                    if short_type in ("B", "SB", "U"):
+                        # Ignore byte-typed values
+                        continue
+                else:
+                    # exifread version >= 3.2.0
+                    from exifread.tags.fields import FieldType
+
+                    if value.field_type in (
+                        FieldType.BYTE,
+                        FieldType.SIGNED_BYTE,
+                        FieldType.UNDEFINED,
+                    ):
+                        # Ignore byte-typed values
+                        continue
 
                 name, description = key, ""
             response.append(
