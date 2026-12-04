@@ -3,12 +3,24 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+use super::viewer::ViewerActions;
 use crate::utils::u32_enum;
-use gtk::{cairo, gdk, gio, glib, graphene, prelude::*, subclass::prelude::*};
+use component_framework::{helpers::ActionListOutput, prelude::*};
+use gettextrs::{gettext, ngettext};
+use gtk::{cairo, gdk, gio, glib, prelude::*};
+use std::{
+    rc::Rc,
+    sync::{RwLock, RwLockReadGuard, RwLockWriteGuard},
+};
 
-const IMAGE_RENDER_DEFAULT_WIDTH: i32 = 100;
-const IMAGE_RENDER_DEFAULT_HEIGHT: i32 = 200;
-const INC_VALUE: f64 = 25.0;
+#[derive(Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
+enum State {
+    #[default]
+    Uninitialized,
+    Loading,
+    Failed(String),
+    Ready,
+}
 
 #[derive(Debug, Default, Clone, Copy)]
 pub struct Transformation {
@@ -16,32 +28,40 @@ pub struct Transformation {
     mirror: bool,
 }
 
+u32_enum! {
+    pub enum ImageOperation {
+        #[default]
+        RotateClockwise,
+        RotateCounterclockwise,
+        RotateUpsideDown,
+        FlipVertical,
+        FlipHorizontal,
+    }
+}
+
 impl Transformation {
-    pub fn rotate_clockwise(self) -> Self {
-        Self {
-            rotation: (self.rotation + if !self.mirror { 90 } else { 270 }) % 360,
-            mirror: self.mirror,
-        }
-    }
-
-    pub fn rotate_counterclockwise(self) -> Self {
-        Self {
-            rotation: (self.rotation + if !self.mirror { 270 } else { 90 }) % 360,
-            mirror: self.mirror,
-        }
-    }
-
-    pub fn flip_horizontal(self) -> Self {
-        Self {
-            rotation: self.rotation,
-            mirror: !self.mirror,
-        }
-    }
-
-    pub fn flip_vertical(self) -> Self {
-        Self {
-            rotation: (self.rotation + 180) % 360,
-            mirror: !self.mirror,
+    pub fn apply(self, operation: ImageOperation) -> Self {
+        match operation {
+            ImageOperation::RotateClockwise => Self {
+                rotation: (self.rotation + if !self.mirror { 90 } else { 270 }) % 360,
+                mirror: self.mirror,
+            },
+            ImageOperation::RotateCounterclockwise => Self {
+                rotation: (self.rotation + if !self.mirror { 270 } else { 90 }) % 360,
+                mirror: self.mirror,
+            },
+            ImageOperation::RotateUpsideDown => Self {
+                rotation: (self.rotation + 180) % 360,
+                mirror: self.mirror,
+            },
+            ImageOperation::FlipVertical => Self {
+                rotation: (self.rotation + 180) % 360,
+                mirror: !self.mirror,
+            },
+            ImageOperation::FlipHorizontal => Self {
+                rotation: self.rotation,
+                mirror: !self.mirror,
+            },
         }
     }
 
@@ -70,640 +90,575 @@ impl Transformation {
     }
 }
 
-pub mod imp {
-    use super::*;
-    use crate::utils::get_modifiers_state;
-    use std::{
-        cell::{Cell, RefCell},
-        sync::OnceLock,
-    };
+#[derive(Debug)]
+pub struct DragState {
+    /// The button pressed to drag an image
+    pub button: u32,
+    /// Old x position before mouse move
+    pub x: f64,
+    /// Old y position before mouse move
+    pub y: f64,
+}
 
-    pub struct DragState {
-        /// The button pressed to drag an image
-        pub button: u32,
-        /// Old x position before mouse move
-        pub x: f64,
-        /// Old y position before mouse move
-        pub y: f64,
-    }
+#[derive(Debug)]
+struct DrawContext {
+    current_frame: Option<cairo::ImageSurface>,
+    transformation: Transformation,
+    scale_factor: f64,
+}
 
-    #[derive(glib::Properties)]
-    #[properties(wrapper_type = super::ImageRender)]
-    pub struct ImageRender {
-        pub image: RefCell<Option<glycin::Image>>,
-        pub current_frame: RefCell<Option<cairo::ImageSurface>>,
-        pub transformation: Cell<Transformation>,
-        pub display_dimensions: Cell<(i32, i32)>,
-        pub drag_state: RefCell<Option<DragState>>,
+impl DrawContext {
+    pub fn draw(&self, context: &cairo::Context, width: i32, height: i32) {
+        if self.scale_factor == 0.0 {
+            return;
+        }
+        let Some(frame) = &self.current_frame else {
+            return;
+        };
 
-        #[property(get, set = Self::set_hadjustment, override_interface = gtk::Scrollable)]
-        pub hadjustment: RefCell<Option<gtk::Adjustment>>,
-        pub hadjustment_handler_ids: RefCell<Vec<glib::SignalHandlerId>>,
+        let (frame_width, frame_height) = self.frame_dimensions(frame);
+        let dw = width as f64 - frame_width as f64 * self.scale_factor;
+        let dh = height as f64 - frame_height as f64 * self.scale_factor;
 
-        #[property(get, set = Self::set_vadjustment, override_interface = gtk::Scrollable)]
-        pub vadjustment: RefCell<Option<gtk::Adjustment>>,
-        pub vadjustment_handler_ids: RefCell<Vec<glib::SignalHandlerId>>,
+        context.translate(dw.max(0.0) / 2.0, dh.max(0.0) / 2.0);
+        context.scale(self.scale_factor, self.scale_factor);
+        context.transform(
+            self.transformation
+                .to_matrix(frame.width() as f64, frame.height() as f64),
+        );
 
-        #[property(get, set = Self::set_hscroll_policy, override_interface = gtk::Scrollable)]
-        pub hscroll_policy: Cell<gtk::ScrollablePolicy>,
-        #[property(get, set = Self::set_vscroll_policy, override_interface = gtk::Scrollable)]
-        pub vscroll_policy: Cell<gtk::ScrollablePolicy>,
-
-        #[property(get, set = Self::set_best_fit)]
-        pub best_fit: Cell<bool>,
-        #[property(get, set = Self::set_scale_factor)]
-        pub scale_factor: Cell<f64>,
-    }
-
-    #[glib::object_subclass]
-    impl ObjectSubclass for ImageRender {
-        const NAME: &'static str = "GnomeCmdImageRender";
-        type Type = super::ImageRender;
-        type ParentType = gtk::Widget;
-        type Interfaces = (gtk::Scrollable,);
-
-        fn new() -> Self {
-            Self {
-                image: Default::default(),
-                current_frame: Default::default(),
-                transformation: Default::default(),
-                display_dimensions: Cell::new((0, 0)),
-                drag_state: Default::default(),
-
-                hadjustment: Default::default(),
-                hadjustment_handler_ids: Default::default(),
-
-                vadjustment: Default::default(),
-                vadjustment_handler_ids: Default::default(),
-
-                hscroll_policy: Cell::new(gtk::ScrollablePolicy::Minimum),
-                vscroll_policy: Cell::new(gtk::ScrollablePolicy::Minimum),
-
-                best_fit: Default::default(),
-                scale_factor: Cell::new(1.3),
-            }
+        if let Err(error) = context
+            .set_source_surface(frame, 0.0, 0.0)
+            .and_then(|_| context.paint())
+        {
+            eprintln!("Cairo paint failure: {error}");
         }
     }
 
-    #[glib::derived_properties]
-    impl ObjectImpl for ImageRender {
-        fn constructed(&self) {
-            self.parent_constructed();
-
-            let widget = self.obj();
-
-            widget.set_focusable(true);
-
-            let scroll_controller =
-                gtk::EventControllerScroll::new(gtk::EventControllerScrollFlags::BOTH_AXES);
-            scroll_controller.connect_scroll(glib::clone!(
-                #[weak(rename_to = imp)]
-                self,
-                #[upgrade_or]
-                glib::Propagation::Proceed,
-                move |_, dx, dy| {
-                    imp.scroll(dx, dy);
-                    glib::Propagation::Proceed
-                }
-            ));
-            widget.add_controller(scroll_controller);
-
-            let button_gesture = gtk::GestureClick::new();
-            button_gesture.connect_pressed(glib::clone!(
-                #[weak(rename_to = imp)]
-                self,
-                move |g, n_press, x, y| imp.button_press(n_press, x, y, g.current_button())
-            ));
-            button_gesture.connect_released(glib::clone!(
-                #[weak(rename_to = imp)]
-                self,
-                move |g, _, _, _| imp.button_release(g.current_button())
-            ));
-            widget.add_controller(button_gesture);
-
-            let motion_controller = gtk::EventControllerMotion::new();
-            motion_controller.connect_motion(glib::clone!(
-                #[weak(rename_to = imp)]
-                self,
-                move |_, x, y| imp.motion(x, y)
-            ));
-            widget.add_controller(motion_controller);
-
-            let key_controller = gtk::EventControllerKey::new();
-            key_controller.connect_key_pressed(glib::clone!(
-                #[weak(rename_to = imp)]
-                self,
-                #[upgrade_or]
-                glib::Propagation::Proceed,
-                move |_, key, _, _| imp.key_press(key)
-            ));
-            widget.add_controller(key_controller);
-        }
-
-        fn signals() -> &'static [glib::subclass::Signal] {
-            static SIGNALS: OnceLock<Vec<glib::subclass::Signal>> = OnceLock::new();
-            SIGNALS.get_or_init(|| {
-                vec![glib::subclass::Signal::builder("image-status-changed").build()]
-            })
-        }
-    }
-
-    impl WidgetImpl for ImageRender {
-        fn measure(&self, orientation: gtk::Orientation, _for_size: i32) -> (i32, i32, i32, i32) {
-            if orientation == gtk::Orientation::Horizontal {
-                (
-                    IMAGE_RENDER_DEFAULT_WIDTH,
-                    IMAGE_RENDER_DEFAULT_WIDTH,
-                    -1,
-                    -1,
-                )
-            } else {
-                (
-                    IMAGE_RENDER_DEFAULT_HEIGHT,
-                    IMAGE_RENDER_DEFAULT_HEIGHT,
-                    -1,
-                    -1,
-                )
-            }
-        }
-
-        fn size_allocate(&self, _width: i32, _height: i32, _baseline: i32) {
-            self.update_display_dimensions();
-        }
-
-        fn snapshot(&self, snapshot: &gtk::Snapshot) {
-            let Ok(frame_ref) = self.current_frame.try_borrow() else {
-                return;
-            };
-            let Some(frame) = frame_ref.as_ref() else {
-                return;
-            };
-            let (display_width, display_height) = self.display_dimensions.get();
-
-            let width = self.obj().width();
-            let height = self.obj().height();
-
-            let dw = width as f64 - display_width as f64;
-            let dh = height as f64 - display_height as f64;
-
-            let best_fit = self.best_fit.get();
-            let translate_x = if best_fit || dw >= 0.0 {
-                dw / 2.0
-            } else {
-                self.obj()
-                    .hadjustment()
-                    .map(|a| (-a.value()).clamp(dw, 0.0))
-                    .unwrap_or_default()
-            };
-            let translate_y = if best_fit || dh >= 0.0 {
-                dh / 2.0
-            } else {
-                self.obj()
-                    .vadjustment()
-                    .map(|a| (-a.value()).clamp(dh, 0.0))
-                    .unwrap_or_default()
-            };
-
-            let rect = graphene::Rect::new(0_f32, 0_f32, width as f32, height as f32);
-            let cr = snapshot.append_cairo(&rect);
-
-            let (frame_width, frame_height) = self.frame_dimensions(frame);
-            let scale_x = display_width as f64 / frame_width as f64;
-            let scale_y = display_height as f64 / frame_height as f64;
-            cr.translate(translate_x, translate_y);
-            cr.scale(scale_x, scale_y);
-
-            cr.transform(
-                self.transformation
-                    .get()
-                    .to_matrix(frame.width() as f64, frame.height() as f64),
-            );
-
-            if let Err(error) = cr
-                .set_source_surface(frame, 0.0, 0.0)
-                .and_then(|_| cr.paint())
-            {
-                eprintln!("Cairo paint failure: {error}");
-            }
-        }
-    }
-
-    impl ScrollableImpl for ImageRender {}
-
-    impl ImageRender {
-        fn set_hadjustment(&self, adjustment: Option<gtk::Adjustment>) {
-            if let Some(adjustment) = self.obj().hadjustment() {
-                for handler_id in self.hadjustment_handler_ids.take() {
-                    adjustment.disconnect(handler_id);
-                }
-            }
-
-            let adjustment = adjustment.unwrap_or_default();
-            self.hadjustment.replace(Some(adjustment.clone()));
-
-            adjustment.set_lower(0.0);
-            adjustment.set_upper(0.0);
-            adjustment.set_step_increment(INC_VALUE);
-            adjustment.set_page_increment(100.0);
-            adjustment.set_page_size(100.0);
-
-            self.hadjustment_handler_ids
-                .borrow_mut()
-                .push(adjustment.connect_changed(glib::clone!(
-                    #[weak(rename_to = imp)]
-                    self,
-                    move |_| imp.redraw()
-                )));
-            self.hadjustment_handler_ids
-                .borrow_mut()
-                .push(adjustment.connect_value_changed(glib::clone!(
-                    #[weak(rename_to = imp)]
-                    self,
-                    move |_| imp.redraw()
-                )));
-
-            self.update_adjustments();
-        }
-
-        fn set_vadjustment(&self, adjustment: Option<gtk::Adjustment>) {
-            if let Some(adjustment) = self.obj().vadjustment() {
-                for handler_id in self.vadjustment_handler_ids.take() {
-                    adjustment.disconnect(handler_id);
-                }
-            }
-
-            let adjustment = adjustment.unwrap_or_default();
-            self.vadjustment.replace(Some(adjustment.clone()));
-
-            adjustment.set_lower(0.0);
-            adjustment.set_upper(0.0);
-            adjustment.set_step_increment(INC_VALUE);
-            adjustment.set_page_increment(100.0);
-            adjustment.set_page_size(100.0);
-
-            self.vadjustment_handler_ids
-                .borrow_mut()
-                .push(adjustment.connect_changed(glib::clone!(
-                    #[weak(rename_to = imp)]
-                    self,
-                    move |_| imp.redraw()
-                )));
-            self.vadjustment_handler_ids
-                .borrow_mut()
-                .push(adjustment.connect_value_changed(glib::clone!(
-                    #[weak(rename_to = imp)]
-                    self,
-                    move |_| imp.redraw()
-                )));
-
-            self.update_adjustments();
-        }
-
-        fn set_hscroll_policy(&self, policy: gtk::ScrollablePolicy) {
-            self.hscroll_policy.set(policy);
-            self.obj().queue_resize();
-        }
-
-        fn set_vscroll_policy(&self, policy: gtk::ScrollablePolicy) {
-            self.vscroll_policy.set(policy);
-            self.obj().queue_resize();
-        }
-
-        fn redraw(&self) {
-            self.obj().notify_status_changed();
-            self.obj().queue_draw();
-        }
-
-        fn move_rel_x(&self, dx: f64) {
-            if let Some(hadjustment) = self.obj().hadjustment() {
-                hadjustment.set_value(
-                    (hadjustment.value() + dx).clamp(hadjustment.lower(), hadjustment.upper()),
-                );
-            }
-        }
-
-        fn move_rel_y(&self, dy: f64) {
-            if let Some(vadjustment) = self.obj().vadjustment() {
-                vadjustment.set_value(
-                    (vadjustment.value() + dy).clamp(vadjustment.lower(), vadjustment.upper()),
-                );
-            }
-        }
-
-        fn scroll(&self, mut dx: f64, mut dy: f64) {
-            let state = self
-                .obj()
-                .root()
-                .and_downcast_ref::<gtk::Window>()
-                .and_then(get_modifiers_state);
-
-            if state == Some(gdk::ModifierType::CONTROL_MASK) {
-                std::mem::swap(&mut dx, &mut dy);
-            }
-
-            self.move_rel_x(INC_VALUE * dx);
-            self.move_rel_y(INC_VALUE * dy);
-        }
-
-        fn button_press(&self, n_press: i32, x: f64, y: f64, button: u32) {
-            if !self.obj().has_focus() {
-                self.obj().grab_focus();
-            }
-
-            if n_press == 1 && self.drag_state.borrow().is_none() {
-                self.drag_state.replace(Some(DragState { button, x, y }));
-            }
-        }
-
-        fn button_release(&self, button: u32) {
-            if self
-                .drag_state
-                .borrow()
-                .as_ref()
-                .map(|s| s.button == button)
-                .unwrap_or_default()
-            {
-                self.drag_state.replace(None);
-            }
-        }
-
-        fn motion(&self, x: f64, y: f64) {
-            if let Some(state) = self.drag_state.borrow_mut().as_mut() {
-                self.move_rel_x(state.x - x);
-                self.move_rel_y(state.y - y);
-                state.x = x;
-                state.y = y;
-            }
-        }
-
-        fn key_press(&self, key: gdk::Key) -> glib::Propagation {
-            match key {
-                gdk::Key::Up => {
-                    self.move_rel_y(-INC_VALUE);
-                    glib::Propagation::Stop
-                }
-                gdk::Key::Down => {
-                    self.move_rel_y(INC_VALUE);
-                    glib::Propagation::Stop
-                }
-                gdk::Key::Left => {
-                    self.move_rel_x(-INC_VALUE);
-                    glib::Propagation::Stop
-                }
-                gdk::Key::Right => {
-                    self.move_rel_x(INC_VALUE);
-                    glib::Propagation::Stop
-                }
-                _ => glib::Propagation::Proceed,
-            }
-        }
-
-        fn set_best_fit(&self, best_fit: bool) {
-            self.best_fit.set(best_fit);
-            self.update_display_dimensions();
-        }
-
-        fn set_scale_factor(&self, scale_factor: f64) {
-            self.scale_factor.set(scale_factor);
-            self.update_display_dimensions();
-        }
-
-        pub(super) fn frame_dimensions(&self, frame: &cairo::ImageSurface) -> (i32, i32) {
-            if self.transformation.get().exchanges_dimensions() {
-                (frame.height(), frame.width())
-            } else {
-                (frame.width(), frame.height())
-            }
-        }
-
-        pub(super) fn update_display_dimensions(&self) {
-            self.display_dimensions.set((0, 0));
-            let Ok(frame_ref) = self.current_frame.try_borrow() else {
-                return;
-            };
-            let Some(frame) = frame_ref.as_ref() else {
-                return;
-            };
-
-            let (frame_width, frame_height) = self.frame_dimensions(frame);
-            if frame_width <= 0 || frame_height <= 0 {
-                return;
-            }
-
-            let scale_factor = if self.best_fit.get() {
-                let width = self.obj().width();
-                let height = self.obj().height();
-                if frame_width <= width && frame_height <= height {
-                    // no need to scale down
-                    1.0
-                } else {
-                    (height as f64 / frame_height as f64).min(width as f64 / frame_width as f64)
-                }
-            } else {
-                self.scale_factor.get()
-            };
-
-            self.display_dimensions.set((
-                (frame_width as f64 * scale_factor) as i32,
-                (frame_height as f64 * scale_factor) as i32,
-            ));
-
-            self.update_adjustments();
-            self.redraw();
-        }
-
-        fn update_adjustments(&self) {
-            let width = self.obj().width();
-            let height = self.obj().height();
-            let (display_width, display_height) = self.display_dimensions.get();
-
-            if self.best_fit.get() || display_width <= width && display_height <= height {
-                if let Some(hadjustment) = self.obj().hadjustment() {
-                    hadjustment.set_upper(0.0);
-                    hadjustment.set_value(0.0);
-                }
-                if let Some(vadjustment) = self.obj().vadjustment() {
-                    vadjustment.set_upper(0.0);
-                    vadjustment.set_value(0.0);
-                }
-            } else {
-                if let Some(hadjustment) = self.obj().hadjustment() {
-                    hadjustment.set_upper(display_width as f64);
-                    hadjustment.set_page_size(width as f64);
-                }
-                if let Some(vadjustment) = self.obj().vadjustment() {
-                    vadjustment.set_upper(display_height as f64);
-                    vadjustment.set_page_size(height as f64);
-                }
-            }
-            self.redraw();
+    pub fn frame_dimensions(&self, frame: &cairo::ImageSurface) -> (i32, i32) {
+        if self.transformation.exchanges_dimensions() {
+            (frame.height(), frame.width())
+        } else {
+            (frame.width(), frame.height())
         }
     }
 }
 
-glib::wrapper! {
-    pub struct ImageRender(ObjectSubclass<imp::ImageRender>)
-        @extends gtk::Widget,
-        @implements gtk::Accessible, gtk::Buildable, gtk::ConstraintTarget, gtk::Scrollable;
+#[derive(Debug, Default)]
+pub struct ImageRenderView {
+    root: gtk::Overlay,
+    overlay_label: gtk::Label,
+    scrolled_window: gtk::ScrolledWindow,
+    canvas: gtk::DrawingArea,
+}
+
+#[derive(Debug)]
+pub enum ImageRenderInput {
+    LoadFile(gio::File),
+    LoadError(String),
+    Image(glycin::Image),
+    LoadNextFrame(glycin::Image),
+    Frame(cairo::ImageSurface),
+    Focus,
+    Resize,
+    Operation(ImageOperation),
+    Redraw,
+    ButtonPress(i32, f64, f64, u32),
+    ButtonRelease(u32),
+    Motion(f64, f64),
+    Scroll(gtk::ScrollType, bool),
+    BestFit(bool),
+    ScaleFactor(f64),
+}
+
+#[derive(Debug)]
+pub enum ImageRenderOutput {
+    StatusChanged(String),
+}
+
+#[derive(Debug)]
+pub struct ImageRender {
+    state: State,
+    image_details: Option<glycin::ImageDetails>,
+    drag_state: Option<DragState>,
+    best_fit: bool,
+    scale_factor: f64,
+    // Drawing has to be done synchronously. So we put the necessary data where both the component
+    // and the draw function can access it.
+    draw_context: Rc<RwLock<DrawContext>>,
 }
 
 impl Default for ImageRender {
     fn default() -> Self {
-        glib::Object::builder().build()
+        Self {
+            state: Default::default(),
+            image_details: None,
+            drag_state: None,
+            best_fit: true,
+            scale_factor: 1.0,
+            draw_context: Rc::new(RwLock::new(DrawContext {
+                current_frame: None,
+                transformation: Default::default(),
+                scale_factor: 0.0,
+            })),
+        }
     }
 }
 
 impl ImageRender {
-    pub fn image_details(&self) -> Option<glycin::ImageDetails> {
-        self.imp()
-            .image
-            .try_borrow()
-            .ok()?
-            .as_ref()
-            .map(|image| image.details())
+    pub fn is_initialized(&self) -> bool {
+        self.state != State::Uninitialized
     }
 
-    pub fn operation(&self, operation: ImageOperation) {
-        let transformation = self.imp().transformation.get();
-        self.imp().transformation.set(match operation {
-            ImageOperation::RotateClockwise => transformation.rotate_clockwise(),
-            ImageOperation::RotateCounterclockwise => transformation.rotate_counterclockwise(),
-            ImageOperation::RotateUpsideDown => {
-                transformation.rotate_clockwise().rotate_clockwise()
-            }
-            ImageOperation::FlipVertical => transformation.flip_vertical(),
-            ImageOperation::FlipHorizontal => transformation.flip_horizontal(),
-        });
-
-        self.imp().update_display_dimensions();
+    pub fn best_fit(&self) -> bool {
+        self.best_fit
     }
 
-    #[allow(clippy::await_holding_refcell_ref)]
-    async fn load_next_frame(&self) {
-        // We can hold this reference across .await because the only other place accessing the image
-        // uses try_borrow() and releases synchronously. Also, this function never runs multiple
-        // times in parallel.
-        let mut image_ref = self.imp().image.borrow_mut();
-        let Some(image) = image_ref.as_mut() else {
+    pub fn scale_factor(&self) -> f64 {
+        self.scale_factor
+    }
+
+    pub fn effective_scale_factor(&self) -> f64 {
+        self.draw_context().scale_factor
+    }
+
+    pub fn status(&self) -> String {
+        let Some(details) = &self.image_details else {
+            return String::new();
+        };
+
+        let width = details.width();
+        let height = details.height();
+
+        let size = ngettext(
+            "{width} x {height} pixel",
+            "{width} x {height} pixels",
+            height,
+        )
+        .replace("{width}", &width.to_string())
+        .replace("{height}", &height.to_string());
+
+        let scale_factor = (self.effective_scale_factor() * 100.0) as i64;
+        let scale = if !self.best_fit {
+            format!("{}%", scale_factor)
+        } else {
+            format!("{}%\t{}", scale_factor, gettext("(fit to window)"))
+        };
+
+        format!("{size}\t{scale}")
+    }
+
+    fn description(&self) -> String {
+        let mut description = gettext("Image view.");
+        let Some(details) = &self.image_details else {
+            description.push(' ');
+            description.push_str(&gettext("Could not recognize the image file format"));
+            return description;
+        };
+
+        let scale_factor = (self.effective_scale_factor() * 100.0) as u32;
+        description.push(' ');
+        description.push_str(
+            // Translators: image viewer state, announced by screen readers
+            &ngettext("Scaled to {scale}%.", "Scaled to {scale}%.", scale_factor)
+                .replace("{scale}", &scale_factor.to_string()),
+        );
+
+        if self.best_fit {
+            description.push(' ');
+            // Translators: image viewer state, announced by screen readers
+            description.push_str("Fit to window enabled.");
+        }
+
+        let width = details.width();
+        let height = details.height();
+        description.push(' ');
+        description.push_str(
+            // Translators: image viewer state, announced by screen readers
+            &ngettext(
+                "Size {width} to {height} pixel.",
+                "Size {width} to {height} pixels.",
+                height,
+            )
+            .replace("{width}", &width.to_string())
+            .replace("{height}", &height.to_string()),
+        );
+
+        description
+    }
+
+    fn draw_context(&self) -> RwLockReadGuard<'_, DrawContext> {
+        // This can only ever fail if lock is poisoned, so calling unwrap() is ok here.
+        self.draw_context.read().unwrap()
+    }
+
+    fn draw_context_mut(&self) -> RwLockWriteGuard<'_, DrawContext> {
+        // This can only ever fail if lock is poisoned, so calling unwrap() is ok here.
+        self.draw_context.write().unwrap()
+    }
+
+    fn load_file(
+        &mut self,
+        view: &ImageRenderView,
+        file: gio::File,
+        sender: &ComponentSender<Self>,
+    ) {
+        if self.state != State::Uninitialized {
+            eprintln!("Attempt to load a new image, yet ImageRender is already initialized");
             return;
-        };
-        let frame = match image.next_frame().await {
-            Ok(frame) => frame,
-            Err(error) => {
-                eprintln!("Failed loading image frame: {error}");
-                return;
-            }
-        };
-
-        let texture = frame.texture();
-        let mut surface = match cairo::ImageSurface::create(
-            cairo::Format::ARgb32,
-            texture.width(),
-            texture.height(),
-        ) {
-            Ok(surface) => surface,
-            Err(error) => {
-                eprintln!("Failed creating cairo surface: {error}");
-                return;
-            }
-        };
-
-        {
-            let stride = surface.stride().try_into().unwrap_or_default();
-            let mut data = match surface.data() {
-                Ok(data) => data,
-                Err(error) => {
-                    eprintln!("Failed accessing cairo surface data: {error}");
-                    return;
-                }
-            };
-            texture.download(&mut data, stride);
         }
 
-        self.imp().current_frame.replace(Some(surface));
-        self.imp().update_display_dimensions();
+        self.set_state(view, State::Loading);
+        self.draw_context_mut().current_frame = None;
 
-        if let Some(delay) = frame.delay() {
-            glib::timeout_add_local_once(
-                delay,
-                glib::clone!(
-                    #[weak(rename_to = this)]
-                    self,
-                    move || {
-                        glib::spawn_future_local(async move {
-                            this.load_next_frame().await;
-                        });
-                    }
-                ),
-            );
-        }
-    }
-
-    pub fn load_file(&self, file: &gio::File) {
-        self.imp().image.replace(None);
-        self.imp().current_frame.replace(None);
-
-        let this = self.clone();
-        let file = file.clone();
+        let sender = sender.clone();
         glib::spawn_future_local(async move {
             match glycin::Loader::new(file).load().await {
                 Ok(image) => {
-                    this.imp().image.replace(Some(image));
-                    this.load_next_frame().await;
-                    this.notify_status_changed();
+                    let _ = sender.try_input(ImageRenderInput::Image(image));
                 }
                 Err(error) => {
                     // glycin errors can get very long, use the first line only
                     let error = error.to_string();
-                    eprintln!(
+                    let error = format!(
                         "Failed to load image: {}",
                         error
                             .split_once('\n')
                             .map(|(first, _)| first)
                             .unwrap_or(&error)
                     );
+                    let _ = sender.try_input(ImageRenderInput::LoadError(error));
                 }
             }
         });
     }
 
-    pub fn real_scale_factor(&self) -> f64 {
-        self.imp()
-            .current_frame
-            .borrow()
-            .as_ref()
-            .map(|frame| {
-                let (frame_width, _) = self.imp().frame_dimensions(frame);
-                let (display_width, _) = self.imp().display_dimensions.get();
-                display_width as f64 / frame_width as f64
-            })
-            .unwrap_or(1.0)
+    fn set_state(&mut self, view: &ImageRenderView, state: State) {
+        if self.state >= state {
+            // No downgrading, failure to load a frame in Ready state should not change state to
+            // Failed.
+            return;
+        }
+
+        match &state {
+            State::Loading => {
+                with!(&view.overlay_label {
+                    .set_label(&gettext("Loading…"));
+                    .set_tooltip_text(None);
+                    .add_css_class("loading");
+                    .remove_css_class("error");
+                });
+            }
+            State::Failed(error) => {
+                with!(&view.overlay_label {
+                    .set_label(&gettext("Could not recognize the image file format"));
+                    .set_tooltip_text(Some(error));
+                    .remove_css_class("loading");
+                    .add_css_class("error");
+                });
+            }
+            _ => {
+                with!(&view.overlay_label {
+                    .set_label("");
+                    .set_tooltip_text(None);
+                    .remove_css_class("loading");
+                    .remove_css_class("error");
+                });
+            }
+        }
+        self.state = state;
     }
 
-    pub fn notify_status_changed(&self) {
-        self.emit_by_name::<()>("image-status-changed", &[]);
+    fn load_next_frame(&self, mut image: glycin::Image, sender: &ComponentSender<Self>) {
+        let sender = sender.clone();
+        glib::spawn_future_local(async move {
+            let frame = match image.next_frame().await {
+                Ok(frame) => frame,
+                Err(error) => {
+                    let _ = sender.try_input(ImageRenderInput::LoadError(format!(
+                        "Failed loading image frame: {error}"
+                    )));
+                    return;
+                }
+            };
+
+            let texture = frame.texture();
+            let mut surface = match cairo::ImageSurface::create(
+                cairo::Format::ARgb32,
+                texture.width(),
+                texture.height(),
+            ) {
+                Ok(surface) => surface,
+                Err(error) => {
+                    let _ = sender.try_input(ImageRenderInput::LoadError(format!(
+                        "Failed creating cairo surface: {error}"
+                    )));
+                    return;
+                }
+            };
+
+            {
+                let stride = surface.stride().try_into().unwrap_or_default();
+                let mut data = match surface.data() {
+                    Ok(data) => data,
+                    Err(error) => {
+                        let _ = sender.try_input(ImageRenderInput::LoadError(format!(
+                            "Failed accessing cairo surface data: {error}"
+                        )));
+                        return;
+                    }
+                };
+                texture.download(&mut data, stride);
+            }
+
+            let _ = sender.try_input(ImageRenderInput::Frame(surface));
+
+            if let Some(delay) = frame.delay() {
+                // This timeout will still fire even if load_file() is called with a new image.
+                // Currently that’s ok because we only call load_file() once.
+                glib::timeout_add_local_once(delay, move || {
+                    let _ = sender.try_input(ImageRenderInput::LoadNextFrame(image));
+                });
+            }
+        });
     }
 
-    pub fn connect_image_status_changed<F: Fn(&Self) + 'static>(
-        &self,
-        f: F,
-    ) -> glib::SignalHandlerId {
-        self.connect_closure(
-            "image-status-changed",
-            false,
-            glib::closure_local!(move |self_: &Self| (f)(self_)),
-        )
+    pub fn update_display_dimensions(&mut self, view: &ImageRenderView) {
+        let mut draw_context = self.draw_context_mut();
+        view.canvas.set_content_width(0);
+        view.canvas.set_content_height(0);
+        let Some(frame) = draw_context.current_frame.as_ref() else {
+            return;
+        };
+
+        let (frame_width, frame_height) = draw_context.frame_dimensions(frame);
+        if frame_width <= 0 || frame_height <= 0 {
+            return;
+        }
+
+        draw_context.scale_factor = if self.best_fit {
+            let width = view.scrolled_window.width();
+            let height = view.scrolled_window.height();
+            if frame_width <= width && frame_height <= height {
+                // no need to scale down
+                1.0
+            } else {
+                (height as f64 / frame_height as f64).min(width as f64 / frame_width as f64)
+            }
+        } else {
+            self.scale_factor
+        };
+
+        view.canvas
+            .set_content_width((frame_width as f64 * draw_context.scale_factor) as i32);
+        view.canvas
+            .set_content_height((frame_height as f64 * draw_context.scale_factor) as i32);
+    }
+
+    fn context_menu(&self, view: &ImageRenderView, x: f64, y: f64) {
+        let menu = with!(gio::Menu {
+            ViewerActions::Output::ImageOp(ImageOperation::RotateClockwise)
+                .menuitem_with_label(gettext("_Rotate Clockwise"));
+            ViewerActions::Output::ImageOp(ImageOperation::RotateCounterclockwise)
+                .menuitem_with_label(gettext("Rotate Counter Clockwis_e"));
+            ViewerActions::Output::ImageOp(ImageOperation::RotateUpsideDown)
+                .menuitem_with_label(gettext("Rotate 180°"));
+            ViewerActions::Output::ImageOp(ImageOperation::FlipVertical)
+                .menuitem_with_label(gettext("Flip _Vertical"));
+            ViewerActions::Output::ImageOp(ImageOperation::FlipHorizontal)
+                .menuitem_with_label(gettext("Flip _Horizontal"));
+        });
+
+        let popover = gtk::PopoverMenu::from_model(Some(&menu));
+        popover.set_parent(&view.scrolled_window);
+        popover.set_position(gtk::PositionType::Bottom);
+        popover.set_pointing_to(Some(&gdk::Rectangle::new(x as i32, y as i32, 0, 0)));
+        popover.connect_closed(|this| {
+            let this = this.clone();
+            glib::spawn_future_local(async move {
+                this.unparent();
+            });
+        });
+        popover.popup();
     }
 }
 
-u32_enum! {
-    pub enum ImageOperation {
-        #[default]
-        RotateClockwise,
-        RotateCounterclockwise,
-        RotateUpsideDown,
-        FlipVertical,
-        FlipHorizontal,
+impl Component for ImageRender {
+    type View = ImageRenderView;
+    type Root = gtk::Overlay;
+    type Input = ImageRenderInput;
+    type Output = ImageRenderOutput;
+
+    fn init(&mut self, sender: &ComponentSender<Self>) -> Self::View {
+        let view = Self::View::default();
+
+        with!(&view.root {
+            .add_overlay(with!(&view.overlay_label {
+                .add_css_class("gnome-cmd-viewer-state");
+                .set_halign(gtk::Align::End);
+                .set_valign(gtk::Align::End);
+            }));
+
+            // This is a hack. We don't have any proper means of detecting scrolled_window
+            // size changes. Overlay's get-child-position signal is triggered for all the relevant
+            // scenarios however as long as some overlay widget is visible. So instead of hiding
+            // overlay_label we make it have zero size, and we can abuse this event to be notified
+            // of resizes.
+            .connect_get_child_position({
+                let sender = sender.clone();
+                move |_, _| {
+                    sender.input(ImageRenderInput::Resize);
+                    None
+                }
+            });
+
+            &view.scrolled_window {
+                .set_hexpand(true);
+                .set_vexpand(true);
+                .set_policy(gtk::PolicyType::Automatic, gtk::PolicyType::Automatic);
+
+                .add_controller(with!(gtk::GestureClick {
+                    .set_button(0);
+                    .connect_pressed(forward!(|g, n_press, x, y| sender.input(
+                        Self::Input::ButtonPress(n_press, x, y, g.current_button())
+                    )));
+                    .connect_released(forward!(|g, _, _, _| sender.input(
+                        Self::Input::ButtonRelease(g.current_button())
+                    )));
+                }));
+
+                .add_controller(with!(gtk::EventControllerMotion {
+                    .connect_motion(forward!(|_, x, y| sender.input(
+                        Self::Input::Motion(x, y)
+                    )));
+                }));
+
+                &view.canvas {
+                    .set_focusable(true);
+
+                    .set_draw_func({
+                        let draw_context = self.draw_context.clone();
+                        move |_, context, width, height| draw_context.read().unwrap().draw(context, width, height)
+                    });
+
+                    .set_accessible_role(gtk::AccessibleRole::Img);
+
+                    .add_controller(with!(gtk::EventControllerKey {
+                        .connect_key_pressed({
+                            let sender = sender.clone();
+                            move |_, key, _, _| {
+                                let (scroll_type, horizontal) = match key {
+                                    gdk::Key::Up => (gtk::ScrollType::StepBackward, false),
+                                    gdk::Key::Down => (gtk::ScrollType::StepForward, false),
+                                    gdk::Key::Left => (gtk::ScrollType::StepBackward, true),
+                                    gdk::Key::Right => (gtk::ScrollType::StepForward, true),
+                                    _ => return glib::Propagation::Proceed,
+                                };
+                                sender.input(Self::Input::Scroll(scroll_type, horizontal));
+                                glib::Propagation::Stop
+                            }
+                        });
+                    }));
+                }
+            }
+        });
+
+        view
+    }
+
+    fn root<'a>(&self, view: &'a Self::View) -> &'a Self::Root {
+        &view.root
+    }
+
+    async fn update(
+        &mut self,
+        msg: Self::Input,
+        sender: &ComponentSender<Self>,
+        view: &mut Self::View,
+    ) {
+        match msg {
+            Self::Input::LoadFile(file) => self.load_file(view, file, sender),
+            Self::Input::LoadError(error) => {
+                eprintln!("{error}");
+                self.set_state(view, State::Failed(error));
+            }
+            Self::Input::Image(image) => {
+                self.image_details = Some(image.details());
+                sender.input(Self::Input::LoadNextFrame(image));
+                sender.output(Self::Output::StatusChanged(self.status()));
+            }
+            Self::Input::LoadNextFrame(image) => {
+                self.load_next_frame(image, sender);
+            }
+            Self::Input::Frame(frame) => {
+                self.set_state(view, State::Ready);
+                self.draw_context_mut().current_frame = Some(frame);
+                self.update_display_dimensions(view);
+                sender.input(Self::Input::Redraw);
+            }
+            Self::Input::Focus => {
+                view.canvas.grab_focus();
+            }
+            Self::Input::Resize => {
+                self.update_display_dimensions(view);
+                sender.input(Self::Input::Redraw);
+            }
+            Self::Input::Operation(operation) => {
+                {
+                    let mut draw_context = self.draw_context_mut();
+                    draw_context.transformation = draw_context.transformation.apply(operation);
+                }
+                self.update_display_dimensions(view);
+                sender.input(Self::Input::Redraw);
+            }
+            Self::Input::Redraw => {
+                view.canvas
+                    .update_property(&[gtk::accessible::Property::Description(
+                        &self.description(),
+                    )]);
+                sender.output(Self::Output::StatusChanged(self.status()));
+                view.canvas.queue_draw();
+            }
+            Self::Input::ButtonPress(n_press, x, y, button) => {
+                view.canvas.grab_focus();
+
+                if button == 3 {
+                    self.context_menu(view, x, y);
+                } else if n_press == 1 && self.drag_state.is_none() {
+                    self.drag_state = Some(DragState { button, x, y });
+                }
+            }
+            Self::Input::ButtonRelease(button) => {
+                if self.drag_state.as_ref().is_some_and(|s| s.button == button) {
+                    self.drag_state = None;
+                }
+            }
+            Self::Input::Motion(x, y) => {
+                if let Some(state) = &mut self.drag_state {
+                    let hadjustment = view.scrolled_window.hadjustment();
+                    hadjustment.set_value(hadjustment.value() + state.x - x);
+                    state.x = x;
+
+                    let vadjustment = view.scrolled_window.vadjustment();
+                    vadjustment.set_value(vadjustment.value() + state.y - y);
+                    state.y = y;
+                }
+            }
+            Self::Input::Scroll(scroll_type, horizontal) => {
+                view.scrolled_window
+                    .emit_scroll_child(scroll_type, horizontal);
+            }
+            Self::Input::BestFit(best_fit) => {
+                self.best_fit = best_fit;
+                self.update_display_dimensions(view);
+                sender.input(Self::Input::Redraw);
+            }
+            Self::Input::ScaleFactor(scale_factor) => {
+                self.scale_factor = scale_factor;
+                self.update_display_dimensions(view);
+                sender.input(Self::Input::Redraw);
+            }
+        }
     }
 }
 
@@ -733,87 +688,87 @@ mod tests {
         );
 
         // Rotate clockwise until we are back at identity
-        let transformation = transformation.rotate_clockwise();
+        let transformation = transformation.apply(ImageOperation::RotateClockwise);
         assert_eq!(
             corners(transformation),
             [(HEIGHT, 0.0), (HEIGHT, WIDTH), (0.0, 0.0), (0.0, WIDTH)]
         );
 
-        let transformation = transformation.rotate_clockwise();
+        let transformation = transformation.apply(ImageOperation::RotateClockwise);
         assert_eq!(
             corners(transformation),
             [(WIDTH, HEIGHT), (0.0, HEIGHT), (WIDTH, 0.0), (0.0, 0.0)]
         );
 
-        let transformation = transformation.rotate_clockwise();
+        let transformation = transformation.apply(ImageOperation::RotateClockwise);
         assert_eq!(
             corners(transformation),
             [(0.0, WIDTH), (0.0, 0.0), (HEIGHT, WIDTH), (HEIGHT, 0.0)]
         );
 
-        let transformation = transformation.rotate_clockwise();
+        let transformation = transformation.apply(ImageOperation::RotateClockwise);
         assert_eq!(
             corners(transformation),
             [(0.0, 0.0), (WIDTH, 0.0), (0.0, HEIGHT), (WIDTH, HEIGHT)]
         );
 
         // Rotate counter-clockwise until we are back at identity
-        let transformation = transformation.rotate_counterclockwise();
+        let transformation = transformation.apply(ImageOperation::RotateCounterclockwise);
         assert_eq!(
             corners(transformation),
             [(0.0, WIDTH), (0.0, 0.0), (HEIGHT, WIDTH), (HEIGHT, 0.0)]
         );
 
-        let transformation = transformation.rotate_counterclockwise();
+        let transformation = transformation.apply(ImageOperation::RotateCounterclockwise);
         assert_eq!(
             corners(transformation),
             [(WIDTH, HEIGHT), (0.0, HEIGHT), (WIDTH, 0.0), (0.0, 0.0)]
         );
 
-        let transformation = transformation.rotate_counterclockwise();
+        let transformation = transformation.apply(ImageOperation::RotateCounterclockwise);
         assert_eq!(
             corners(transformation),
             [(HEIGHT, 0.0), (HEIGHT, WIDTH), (0.0, 0.0), (0.0, WIDTH)]
         );
 
-        let transformation = transformation.rotate_counterclockwise();
+        let transformation = transformation.apply(ImageOperation::RotateCounterclockwise);
         assert_eq!(
             corners(transformation),
             [(0.0, 0.0), (WIDTH, 0.0), (0.0, HEIGHT), (WIDTH, HEIGHT)]
         );
 
         // Combine flipping and rotation
-        let transformation = transformation.flip_horizontal();
+        let transformation = transformation.apply(ImageOperation::FlipHorizontal);
         assert_eq!(
             corners(transformation),
             [(WIDTH, 0.0), (0.0, 0.0), (WIDTH, HEIGHT), (0.0, HEIGHT)]
         );
 
-        let transformation = transformation.flip_vertical();
+        let transformation = transformation.apply(ImageOperation::FlipVertical);
         assert_eq!(
             corners(transformation),
             [(WIDTH, HEIGHT), (0.0, HEIGHT), (WIDTH, 0.0), (0.0, 0.0)]
         );
 
-        let transformation = transformation.flip_horizontal();
+        let transformation = transformation.apply(ImageOperation::FlipHorizontal);
         assert_eq!(
             corners(transformation),
             [(0.0, HEIGHT), (WIDTH, HEIGHT), (0.0, 0.0), (WIDTH, 0.0)]
         );
 
-        let transformation = transformation.rotate_clockwise();
+        let transformation = transformation.apply(ImageOperation::RotateClockwise);
         assert_eq!(
             corners(transformation),
             [(0.0, 0.0), (0.0, WIDTH), (HEIGHT, 0.0), (HEIGHT, WIDTH)]
         );
 
-        let transformation = transformation.flip_vertical();
+        let transformation = transformation.apply(ImageOperation::FlipVertical);
         assert_eq!(
             corners(transformation),
             [(0.0, WIDTH), (0.0, 0.0), (HEIGHT, WIDTH), (HEIGHT, 0.0)]
         );
 
-        let transformation = transformation.rotate_clockwise();
+        let transformation = transformation.apply(ImageOperation::RotateClockwise);
         assert_eq!(
             corners(transformation),
             [(0.0, 0.0), (WIDTH, 0.0), (0.0, HEIGHT), (WIDTH, HEIGHT)]
