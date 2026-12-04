@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use super::{
-    image_render::{ImageOperation, ImageRender},
+    image_render::{ImageOperation, ImageRender, ImageRenderInput, ImageRenderOutput},
     input_modes::FileOffset,
     search_bar::{SearchBar, SearchBarError, SearchBarInput, SearchBarOutput, SearchSettings},
     searcher::Searcher,
@@ -21,7 +21,7 @@ use component_framework::{
     helpers::{ActionGroup, ActionListOutput, Shortcuts},
     prelude::*,
 };
-use gettextrs::{gettext, ngettext};
+use gettextrs::gettext;
 use gtk::{gdk, gio, glib, prelude::*};
 
 const TEXT_SCALE_FACTORS: &[f64] = &[
@@ -134,7 +134,6 @@ pub struct ViewerView {
     root: gtk::Box,
     stack: gtk::Stack,
     text_render: TextRender,
-    image_render: ImageRender,
     status_label: gtk::Label,
     metadata_view: FileMetainfoView,
 }
@@ -159,37 +158,6 @@ impl ViewerView {
             .set_text(&format!("{position}\t{column}\t{scale}\t{wrap}"));
     }
 
-    pub fn image_status_update(&self) {
-        let Some(details) = self.image_render.image_details() else {
-            self.status_label
-                .set_text(&gettext("Could not recognize the image file format"));
-            return;
-        };
-
-        let width = details.width();
-        let height = details.height();
-
-        let size = ngettext(
-            "{width} x {height} pixel",
-            "{width} x {height} pixels",
-            height,
-        )
-        .replace("{width}", &width.to_string())
-        .replace("{height}", &height.to_string());
-
-        let scale = if !self.image_render.best_fit() {
-            format!("{}%", (self.image_render.scale_factor() * 100.0) as i64)
-        } else {
-            format!(
-                "{}%\t{}",
-                (self.image_render.real_scale_factor() * 100.0) as i64,
-                gettext("(fit to window)")
-            )
-        };
-
-        self.status_label.set_text(&format!("{size}\t{scale}"));
-    }
-
     fn show_context_menu(widget: &impl IsA<gtk::Widget>, menu: gio::Menu, x: f64, y: f64) {
         let popover = gtk::PopoverMenu::from_model(Some(&menu));
         popover.set_parent(widget);
@@ -211,22 +179,6 @@ impl ViewerView {
         });
         Self::show_context_menu(&self.text_render, menu, x, y);
     }
-
-    pub fn image_viewer_context_menu(&self, x: f64, y: f64) {
-        let menu = with!(gio::Menu {
-            ViewerActions::Output::ImageOp(ImageOperation::RotateClockwise)
-                .menuitem_with_label(gettext("_Rotate Clockwise"));
-            ViewerActions::Output::ImageOp(ImageOperation::RotateCounterclockwise)
-                .menuitem_with_label(gettext("Rotate Counter Clockwis_e"));
-            ViewerActions::Output::ImageOp(ImageOperation::RotateUpsideDown)
-                .menuitem_with_label(gettext("Rotate 180°"));
-            ViewerActions::Output::ImageOp(ImageOperation::FlipVertical)
-                .menuitem_with_label(gettext("Flip _Vertical"));
-            ViewerActions::Output::ImageOp(ImageOperation::FlipHorizontal)
-                .menuitem_with_label(gettext("Flip _Horizontal"));
-        });
-        Self::show_context_menu(&self.image_render, menu, x, y);
-    }
 }
 
 #[derive(Debug)]
@@ -235,8 +187,7 @@ pub enum ViewerInput {
     FocusContent,
     TextStatusUpdate,
     TextViewerContextMenu(i32, f64, f64),
-    ImageStatusUpdate,
-    ImageViewerContextMenu(i32, f64, f64),
+    ImageRender(ImageRenderOutput),
     CloseSearchBar,
     SearchBar(SearchBarOutput),
     SearchProgress(u32),
@@ -263,6 +214,7 @@ pub struct Viewer {
     id: usize,
     action_group: ComponentController<ActionGroup<ViewerActions::List>>,
     shortcuts: ComponentController<Shortcuts<ViewerActions::List>>,
+    image_render: ComponentController<ImageRender>,
     searchbar: ComponentController<SearchBar>,
     option_handlers: Vec<glib::SignalHandlerId>,
     file: gio::File,
@@ -330,28 +282,10 @@ impl Component for Viewer {
                     }
                 }), Some("text"));
 
-                .add_named(&with!(gtk::ScrolledWindow {
-                    .set_hexpand(true);
-                    .set_vexpand(true);
-
-                    &view.image_render {
-                        .set_best_fit(true);
-                        .set_scale_factor(1.0);
-
-                        .connect_image_status_changed(
-                            forward!(sender.input(Self::Input::ImageStatusUpdate))
-                        );
-
-                        .add_controller(with!(gtk::GestureClick {
-                            .set_button(3);
-                            .connect_pressed(forward!(
-                                |_, n_press, x, y| sender.input(
-                                    Self::Input::ImageViewerContextMenu(n_press, x, y)
-                                )
-                            ));
-                        }));
-                    }
-                }), Some("image"));
+                .add_named(
+                    self.image_render.attach(sender, Self::Input::ImageRender),
+                    Some("image"),
+                );
             }
 
             self.searchbar.attach(sender, Self::Input::SearchBar);
@@ -414,7 +348,7 @@ impl Component for Viewer {
             }
             Self::Input::FocusContent => {
                 if self.display_mode == DisplayMode::Image {
-                    view.image_render.grab_focus();
+                    self.image_render.send(ImageRenderInput::Focus);
                 } else {
                     view.text_render.grab_focus();
                 }
@@ -425,12 +359,9 @@ impl Component for Viewer {
                     view.text_viewer_context_menu(x, y)
                 }
             }
-            Self::Input::ImageStatusUpdate => view.image_status_update(),
-            Self::Input::ImageViewerContextMenu(n_press, x, y) => {
-                if n_press == 1 {
-                    view.image_viewer_context_menu(x, y)
-                }
-            }
+            Self::Input::ImageRender(message) => match message {
+                ImageRenderOutput::StatusChanged(status) => view.status_label.set_text(&status),
+            },
             Self::Input::CloseSearchBar => self.searchbar.send(SearchBarInput::Close),
             Self::Input::SearchBar(message) => match message {
                 SearchBarOutput::StartSearch(forward, settings) => {
@@ -464,7 +395,7 @@ impl Component for Viewer {
                 ViewerActions::Output::ZoomOut => self.zoom_out(view),
                 ViewerActions::Output::ZoomBestFit => {
                     if self.display_mode == DisplayMode::Image {
-                        view.image_render.set_best_fit(true);
+                        self.image_render.send(ImageRenderInput::BestFit(true));
                     }
                 }
                 ViewerActions::Output::ZoomNormal => self.zoom_normal(view),
@@ -509,8 +440,8 @@ impl Component for Viewer {
                 }
                 ViewerActions::Output::ImageOp(operation) => {
                     if self.display_mode == DisplayMode::Image {
-                        view.image_render.operation(operation);
-                        view.image_render.queue_draw();
+                        self.image_render
+                            .send(ImageRenderInput::Operation(operation));
                     }
                 }
             },
@@ -527,6 +458,7 @@ impl Component for Viewer {
         futures::select!(
             _ = self.action_group.handle_incoming().fuse() => {}
             _ = self.shortcuts.handle_incoming().fuse() => {}
+            _ = self.image_render.handle_incoming().fuse() => {}
             _ = self.searchbar.handle_incoming().fuse() => {}
         );
     }
@@ -543,6 +475,7 @@ impl Viewer {
             id,
             action_group: Default::default(),
             shortcuts: Shortcuts::new([]).build(),
+            image_render: Default::default(),
             searchbar: Default::default(),
             option_handlers: Vec::new(),
             file,
@@ -618,12 +551,13 @@ impl Viewer {
                 view.text_render.notify_status_changed();
             }
             DisplayMode::Image => {
-                if view.image_render.image_details().is_none() {
+                if self.image_render.image_details().is_none() {
                     // Image render not initialized yet, initialize now.
-                    view.image_render.load_file(&self.file);
+                    self.image_render
+                        .send(ImageRenderInput::LoadFile(self.file.clone()));
                 }
                 view.stack.set_visible_child_name("image");
-                view.image_render.notify_status_changed();
+                view.status_label.set_text(&self.image_render.status());
                 self.searchbar.send(SearchBarInput::Close);
             }
         }
@@ -680,8 +614,8 @@ impl Viewer {
                 }
             }
             DisplayMode::Image => {
-                let index = if view.image_render.best_fit() {
-                    let current_factor = view.image_render.real_scale_factor();
+                let index = if self.image_render.best_fit() {
+                    let current_factor = self.image_render.effective_scale_factor();
                     let mut index = 0;
                     for (i, factor) in IMAGE_SCALE_FACTORS.iter().enumerate() {
                         index = i;
@@ -689,7 +623,7 @@ impl Viewer {
                             break;
                         }
                     }
-                    view.image_render.set_best_fit(false);
+                    self.image_render.send(ImageRenderInput::BestFit(false));
                     index
                 } else {
                     if self.current_scale_index >= IMAGE_SCALE_FACTORS.len() - 1 {
@@ -701,8 +635,9 @@ impl Viewer {
                 self.current_scale_index = index;
 
                 let scale_factor = IMAGE_SCALE_FACTORS[index];
-                if view.image_render.scale_factor() != scale_factor {
-                    view.image_render.set_scale_factor(scale_factor);
+                if self.image_render.scale_factor() != scale_factor {
+                    self.image_render
+                        .send(ImageRenderInput::ScaleFactor(scale_factor));
                 }
             }
         }
@@ -722,8 +657,8 @@ impl Viewer {
                 }
             }
             DisplayMode::Image => {
-                let index = if view.image_render.best_fit() {
-                    let current_factor = view.image_render.real_scale_factor();
+                let index = if self.image_render.best_fit() {
+                    let current_factor = self.image_render.effective_scale_factor();
                     let mut index = 0;
                     for (i, factor) in IMAGE_SCALE_FACTORS.iter().enumerate().rev() {
                         index = i;
@@ -731,7 +666,7 @@ impl Viewer {
                             break;
                         }
                     }
-                    view.image_render.set_best_fit(false);
+                    self.image_render.send(ImageRenderInput::BestFit(false));
                     index
                 } else {
                     if self.current_scale_index == 0 {
@@ -743,8 +678,9 @@ impl Viewer {
                 self.current_scale_index = index;
 
                 let scale_factor = IMAGE_SCALE_FACTORS[index];
-                if view.image_render.scale_factor() != scale_factor {
-                    view.image_render.set_scale_factor(scale_factor);
+                if self.image_render.scale_factor() != scale_factor {
+                    self.image_render
+                        .send(ImageRenderInput::ScaleFactor(scale_factor));
                 }
             }
         }
@@ -757,9 +693,9 @@ impl Viewer {
                     .set_scale_factor(TEXT_SCALE_FACTORS[DEFAULT_TEXT_SCALE_INDEX]);
             }
             DisplayMode::Image => {
-                view.image_render.set_best_fit(false);
+                self.image_render.send(ImageRenderInput::BestFit(false));
                 self.current_scale_index = DEFAULT_IMAGE_SCALE_INDEX;
-                view.image_render.set_scale_factor(1.0);
+                self.image_render.send(ImageRenderInput::ScaleFactor(1.0));
             }
         }
     }
