@@ -220,17 +220,53 @@ impl ImageRender {
         .replace("{width}", &width.to_string())
         .replace("{height}", &height.to_string());
 
+        let scale_factor = (self.effective_scale_factor() * 100.0) as i64;
         let scale = if !self.best_fit {
-            format!("{}%", (self.scale_factor * 100.0) as i64)
+            format!("{}%", scale_factor)
         } else {
-            format!(
-                "{}%\t{}",
-                (self.effective_scale_factor() * 100.0) as i64,
-                gettext("(fit to window)")
-            )
+            format!("{}%\t{}", scale_factor, gettext("(fit to window)"))
         };
 
         format!("{size}\t{scale}")
+    }
+
+    fn description(&self) -> String {
+        let mut description = gettext("Image view.");
+        let Some(details) = &self.image_details else {
+            description.push(' ');
+            description.push_str(&gettext("Could not recognize the image file format"));
+            return description;
+        };
+
+        let scale_factor = (self.effective_scale_factor() * 100.0) as u32;
+        description.push(' ');
+        description.push_str(
+            // Translators: image viewer state, announced by screen readers
+            &ngettext("Scaled to {scale}%.", "Scaled to {scale}%.", scale_factor)
+                .replace("{scale}", &scale_factor.to_string()),
+        );
+
+        if self.best_fit {
+            description.push(' ');
+            // Translators: image viewer state, announced by screen readers
+            description.push_str("Fit to window enabled.");
+        }
+
+        let width = details.width();
+        let height = details.height();
+        description.push(' ');
+        description.push_str(
+            // Translators: image viewer state, announced by screen readers
+            &ngettext(
+                "Size {width} to {height} pixel.",
+                "Size {width} to {height} pixels.",
+                height,
+            )
+            .replace("{width}", &width.to_string())
+            .replace("{height}", &height.to_string()),
+        );
+
+        description
     }
 
     fn draw_context(&self) -> RwLockReadGuard<'_, DrawContext> {
@@ -414,6 +450,8 @@ impl Component for ImageRender {
                     move |_, context, width, height| draw_context.read().unwrap().draw(context, width, height)
                 });
 
+                .set_accessible_role(gtk::AccessibleRole::Img);
+
                 .add_controller(with!(gtk::EventControllerKey {
                     .connect_key_pressed({
                         let sender = sender.clone();
@@ -473,6 +511,10 @@ impl Component for ImageRender {
                 sender.input(ImageRenderInput::Redraw);
             }
             Self::Input::Redraw => {
+                view.canvas
+                    .update_property(&[gtk::accessible::Property::Description(
+                        &self.description(),
+                    )]);
                 sender.output(Self::Output::StatusChanged(self.status()));
                 view.canvas.queue_draw();
             }
