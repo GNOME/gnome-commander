@@ -109,6 +109,9 @@ struct DrawContext {
 
 impl DrawContext {
     pub fn draw(&self, context: &cairo::Context, width: i32, height: i32) {
+        if self.scale_factor == 0.0 {
+            return;
+        }
         let Some(frame) = &self.current_frame else {
             return;
         };
@@ -157,6 +160,7 @@ pub enum ImageRenderInput {
     LoadNextFrame(glycin::Image),
     Frame(cairo::ImageSurface),
     Focus,
+    Resize,
     Operation(ImageOperation),
     Redraw,
     ButtonPress(i32, f64, f64, u32),
@@ -195,7 +199,7 @@ impl Default for ImageRender {
             draw_context: Rc::new(RwLock::new(DrawContext {
                 current_frame: None,
                 transformation: Default::default(),
-                scale_factor: 1.0,
+                scale_factor: 0.0,
             })),
         }
     }
@@ -311,7 +315,7 @@ impl ImageRender {
         glib::spawn_future_local(async move {
             match glycin::Loader::new(file).load().await {
                 Ok(image) => {
-                    sender.input(ImageRenderInput::Image(image));
+                    let _ = sender.try_input(ImageRenderInput::Image(image));
                 }
                 Err(error) => {
                     // glycin errors can get very long, use the first line only
@@ -323,7 +327,7 @@ impl ImageRender {
                             .map(|(first, _)| first)
                             .unwrap_or(&error)
                     );
-                    sender.input(ImageRenderInput::LoadError(error))
+                    let _ = sender.try_input(ImageRenderInput::LoadError(error));
                 }
             }
         });
@@ -343,7 +347,6 @@ impl ImageRender {
                     .set_tooltip_text(None);
                     .add_css_class("loading");
                     .remove_css_class("error");
-                    .set_visible(true);
                 });
             }
             State::Failed(error) => {
@@ -352,10 +355,16 @@ impl ImageRender {
                     .set_tooltip_text(Some(error));
                     .remove_css_class("loading");
                     .add_css_class("error");
-                    .set_visible(true);
                 });
             }
-            _ => view.overlay_label.set_visible(false),
+            _ => {
+                with!(&view.overlay_label {
+                    .set_label("");
+                    .set_tooltip_text(None);
+                    .remove_css_class("loading");
+                    .remove_css_class("error");
+                });
+            }
         }
         self.state = state;
     }
@@ -366,7 +375,7 @@ impl ImageRender {
             let frame = match image.next_frame().await {
                 Ok(frame) => frame,
                 Err(error) => {
-                    sender.input(ImageRenderInput::LoadError(format!(
+                    let _ = sender.try_input(ImageRenderInput::LoadError(format!(
                         "Failed loading image frame: {error}"
                     )));
                     return;
@@ -381,7 +390,7 @@ impl ImageRender {
             ) {
                 Ok(surface) => surface,
                 Err(error) => {
-                    sender.input(ImageRenderInput::LoadError(format!(
+                    let _ = sender.try_input(ImageRenderInput::LoadError(format!(
                         "Failed creating cairo surface: {error}"
                     )));
                     return;
@@ -393,7 +402,7 @@ impl ImageRender {
                 let mut data = match surface.data() {
                     Ok(data) => data,
                     Err(error) => {
-                        sender.input(ImageRenderInput::LoadError(format!(
+                        let _ = sender.try_input(ImageRenderInput::LoadError(format!(
                             "Failed accessing cairo surface data: {error}"
                         )));
                         return;
@@ -402,13 +411,13 @@ impl ImageRender {
                 texture.download(&mut data, stride);
             }
 
-            sender.input(ImageRenderInput::Frame(surface));
+            let _ = sender.try_input(ImageRenderInput::Frame(surface));
 
             if let Some(delay) = frame.delay() {
                 // This timeout will still fire even if load_file() is called with a new image.
                 // Currently that’s ok because we only call load_file() once.
                 glib::timeout_add_local_once(delay, move || {
-                    sender.input(ImageRenderInput::LoadNextFrame(image));
+                    let _ = sender.try_input(ImageRenderInput::LoadNextFrame(image));
                 });
             }
         });
@@ -416,7 +425,6 @@ impl ImageRender {
 
     pub fn update_display_dimensions(&mut self, view: &ImageRenderView) {
         let mut draw_context = self.draw_context_mut();
-        draw_context.scale_factor = 1.0;
         view.canvas.set_content_width(0);
         view.canvas.set_content_height(0);
         let Some(frame) = draw_context.current_frame.as_ref() else {
@@ -487,10 +495,22 @@ impl Component for ImageRender {
         with!(&view.root {
             .add_overlay(with!(&view.overlay_label {
                 .add_css_class("gnome-cmd-viewer-state");
-                .set_visible(false);
                 .set_halign(gtk::Align::End);
                 .set_valign(gtk::Align::End);
             }));
+
+            // This is a hack. We don't have any proper means of detecting scrolled_window
+            // size changes. Overlay's get-child-position signal is triggered for all the relevant
+            // scenarios however as long as some overlay widget is visible. So instead of hiding
+            // overlay_label we make it have zero size, and we can abuse this event to be notified
+            // of resizes.
+            .connect_get_child_position({
+                let sender = sender.clone();
+                move |_, _| {
+                    sender.input(ImageRenderInput::Resize);
+                    None
+                }
+            });
 
             &view.scrolled_window {
                 .set_hexpand(true);
@@ -574,10 +594,14 @@ impl Component for ImageRender {
                 self.set_state(view, State::Ready);
                 self.draw_context_mut().current_frame = Some(frame);
                 self.update_display_dimensions(view);
-                sender.input(ImageRenderInput::Redraw);
+                sender.input(Self::Input::Redraw);
             }
             Self::Input::Focus => {
                 view.canvas.grab_focus();
+            }
+            Self::Input::Resize => {
+                self.update_display_dimensions(view);
+                sender.input(Self::Input::Redraw);
             }
             Self::Input::Operation(operation) => {
                 {
@@ -585,7 +609,7 @@ impl Component for ImageRender {
                     draw_context.transformation = draw_context.transformation.apply(operation);
                 }
                 self.update_display_dimensions(view);
-                sender.input(ImageRenderInput::Redraw);
+                sender.input(Self::Input::Redraw);
             }
             Self::Input::Redraw => {
                 view.canvas
@@ -627,12 +651,12 @@ impl Component for ImageRender {
             Self::Input::BestFit(best_fit) => {
                 self.best_fit = best_fit;
                 self.update_display_dimensions(view);
-                sender.input(ImageRenderInput::Redraw);
+                sender.input(Self::Input::Redraw);
             }
             Self::Input::ScaleFactor(scale_factor) => {
                 self.scale_factor = scale_factor;
                 self.update_display_dimensions(view);
-                sender.input(ImageRenderInput::Redraw);
+                sender.input(Self::Input::Redraw);
             }
         }
     }

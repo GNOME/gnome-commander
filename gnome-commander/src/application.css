@@ -126,7 +126,8 @@ listview.gcmd-toolbar {
 }
 
 .gnome-cmd-file-list-state,
-.gnome-cmd-viewer-state {
+.gnome-cmd-viewer-state.loading,
+.gnome-cmd-viewer-state.error {
   border: 1px solid #000;
   border-radius: 0.5em;
   color: #000;
