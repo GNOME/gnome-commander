@@ -125,17 +125,20 @@ listview.gcmd-toolbar {
   background-color: rgba(128, 128, 128, 0.3);
 }
 
-.gnome-cmd-file-list-state {
+.gnome-cmd-file-list-state,
+.gnome-cmd-viewer-state {
   border: 1px solid #000;
   border-radius: 0.5em;
   color: #000;
   margin: 2em;
   padding: 0.5em;
 }
-.gnome-cmd-file-list-state.loading {
+.gnome-cmd-file-list-state.loading,
+.gnome-cmd-viewer-state.loading {
   background-color: #996;
 }
-.gnome-cmd-file-list-state.error {
+.gnome-cmd-file-list-state.error,
+.gnome-cmd-viewer-state.error {
   background-color: #966;
 }
 

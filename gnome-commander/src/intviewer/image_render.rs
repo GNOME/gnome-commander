@@ -13,6 +13,15 @@ use std::{
     sync::{RwLock, RwLockReadGuard, RwLockWriteGuard},
 };
 
+#[derive(Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
+enum State {
+    #[default]
+    Uninitialized,
+    Loading,
+    Failed(String),
+    Ready,
+}
+
 #[derive(Debug, Default, Clone, Copy)]
 pub struct Transformation {
     rotation: u32,
@@ -134,6 +143,8 @@ impl DrawContext {
 
 #[derive(Debug, Default)]
 pub struct ImageRenderView {
+    root: gtk::Overlay,
+    overlay_label: gtk::Label,
     scrolled_window: gtk::ScrolledWindow,
     canvas: gtk::DrawingArea,
 }
@@ -141,6 +152,7 @@ pub struct ImageRenderView {
 #[derive(Debug)]
 pub enum ImageRenderInput {
     LoadFile(gio::File),
+    LoadError(String),
     Image(glycin::Image),
     LoadNextFrame(glycin::Image),
     Frame(cairo::ImageSurface),
@@ -162,6 +174,7 @@ pub enum ImageRenderOutput {
 
 #[derive(Debug)]
 pub struct ImageRender {
+    state: State,
     image_details: Option<glycin::ImageDetails>,
     drag_state: Option<DragState>,
     best_fit: bool,
@@ -174,6 +187,7 @@ pub struct ImageRender {
 impl Default for ImageRender {
     fn default() -> Self {
         Self {
+            state: Default::default(),
             image_details: None,
             drag_state: None,
             best_fit: true,
@@ -188,8 +202,8 @@ impl Default for ImageRender {
 }
 
 impl ImageRender {
-    pub fn image_details(&self) -> Option<&glycin::ImageDetails> {
-        self.image_details.as_ref()
+    pub fn is_initialized(&self) -> bool {
+        self.state != State::Uninitialized
     }
 
     pub fn best_fit(&self) -> bool {
@@ -206,7 +220,7 @@ impl ImageRender {
 
     pub fn status(&self) -> String {
         let Some(details) = &self.image_details else {
-            return gettext("Could not recognize the image file format");
+            return String::new();
         };
 
         let width = details.width();
@@ -279,7 +293,18 @@ impl ImageRender {
         self.draw_context.write().unwrap()
     }
 
-    fn load_file(&self, file: gio::File, sender: &ComponentSender<Self>) {
+    fn load_file(
+        &mut self,
+        view: &ImageRenderView,
+        file: gio::File,
+        sender: &ComponentSender<Self>,
+    ) {
+        if self.state != State::Uninitialized {
+            eprintln!("Attempt to load a new image, yet ImageRender is already initialized");
+            return;
+        }
+
+        self.set_state(view, State::Loading);
         self.draw_context_mut().current_frame = None;
 
         let sender = sender.clone();
@@ -291,16 +316,48 @@ impl ImageRender {
                 Err(error) => {
                     // glycin errors can get very long, use the first line only
                     let error = error.to_string();
-                    eprintln!(
+                    let error = format!(
                         "Failed to load image: {}",
                         error
                             .split_once('\n')
                             .map(|(first, _)| first)
                             .unwrap_or(&error)
                     );
+                    sender.input(ImageRenderInput::LoadError(error))
                 }
             }
         });
+    }
+
+    fn set_state(&mut self, view: &ImageRenderView, state: State) {
+        if self.state >= state {
+            // No downgrading, failure to load a frame in Ready state should not change state to
+            // Failed.
+            return;
+        }
+
+        match &state {
+            State::Loading => {
+                with!(&view.overlay_label {
+                    .set_label(&gettext("Loading…"));
+                    .set_tooltip_text(None);
+                    .add_css_class("loading");
+                    .remove_css_class("error");
+                    .set_visible(true);
+                });
+            }
+            State::Failed(error) => {
+                with!(&view.overlay_label {
+                    .set_label(&gettext("Could not recognize the image file format"));
+                    .set_tooltip_text(Some(error));
+                    .remove_css_class("loading");
+                    .add_css_class("error");
+                    .set_visible(true);
+                });
+            }
+            _ => view.overlay_label.set_visible(false),
+        }
+        self.state = state;
     }
 
     fn load_next_frame(&self, mut image: glycin::Image, sender: &ComponentSender<Self>) {
@@ -309,7 +366,9 @@ impl ImageRender {
             let frame = match image.next_frame().await {
                 Ok(frame) => frame,
                 Err(error) => {
-                    eprintln!("Failed loading image frame: {error}");
+                    sender.input(ImageRenderInput::LoadError(format!(
+                        "Failed loading image frame: {error}"
+                    )));
                     return;
                 }
             };
@@ -322,7 +381,9 @@ impl ImageRender {
             ) {
                 Ok(surface) => surface,
                 Err(error) => {
-                    eprintln!("Failed creating cairo surface: {error}");
+                    sender.input(ImageRenderInput::LoadError(format!(
+                        "Failed creating cairo surface: {error}"
+                    )));
                     return;
                 }
             };
@@ -332,7 +393,9 @@ impl ImageRender {
                 let mut data = match surface.data() {
                     Ok(data) => data,
                     Err(error) => {
-                        eprintln!("Failed accessing cairo surface data: {error}");
+                        sender.input(ImageRenderInput::LoadError(format!(
+                            "Failed accessing cairo surface data: {error}"
+                        )));
                         return;
                     }
                 };
@@ -414,60 +477,69 @@ impl ImageRender {
 
 impl Component for ImageRender {
     type View = ImageRenderView;
-    type Root = gtk::ScrolledWindow;
+    type Root = gtk::Overlay;
     type Input = ImageRenderInput;
     type Output = ImageRenderOutput;
 
     fn init(&mut self, sender: &ComponentSender<Self>) -> Self::View {
         let view = Self::View::default();
 
-        with!(&view.scrolled_window {
-            .set_hexpand(true);
-            .set_vexpand(true);
-            .set_policy(gtk::PolicyType::Automatic, gtk::PolicyType::Automatic);
-
-            .add_controller(with!(gtk::GestureClick {
-                .set_button(0);
-                .connect_pressed(forward!(|g, n_press, x, y| sender.input(
-                    Self::Input::ButtonPress(n_press, x, y, g.current_button())
-                )));
-                .connect_released(forward!(|g, _, _, _| sender.input(
-                    Self::Input::ButtonRelease(g.current_button())
-                )));
+        with!(&view.root {
+            .add_overlay(with!(&view.overlay_label {
+                .add_css_class("gnome-cmd-viewer-state");
+                .set_visible(false);
+                .set_halign(gtk::Align::End);
+                .set_valign(gtk::Align::End);
             }));
 
-            .add_controller(with!(gtk::EventControllerMotion {
-                .connect_motion(forward!(|_, x, y| sender.input(
-                    Self::Input::Motion(x, y)
-                )));
-            }));
+            &view.scrolled_window {
+                .set_hexpand(true);
+                .set_vexpand(true);
+                .set_policy(gtk::PolicyType::Automatic, gtk::PolicyType::Automatic);
 
-            &view.canvas {
-                .set_focusable(true);
-
-                .set_draw_func({
-                    let draw_context = self.draw_context.clone();
-                    move |_, context, width, height| draw_context.read().unwrap().draw(context, width, height)
-                });
-
-                .set_accessible_role(gtk::AccessibleRole::Img);
-
-                .add_controller(with!(gtk::EventControllerKey {
-                    .connect_key_pressed({
-                        let sender = sender.clone();
-                        move |_, key, _, _| {
-                            let (scroll_type, horizontal) = match key {
-                                gdk::Key::Up => (gtk::ScrollType::StepBackward, false),
-                                gdk::Key::Down => (gtk::ScrollType::StepForward, false),
-                                gdk::Key::Left => (gtk::ScrollType::StepBackward, true),
-                                gdk::Key::Right => (gtk::ScrollType::StepForward, true),
-                                _ => return glib::Propagation::Proceed,
-                            };
-                            sender.input(Self::Input::Scroll(scroll_type, horizontal));
-                            glib::Propagation::Stop
-                        }
-                    });
+                .add_controller(with!(gtk::GestureClick {
+                    .set_button(0);
+                    .connect_pressed(forward!(|g, n_press, x, y| sender.input(
+                        Self::Input::ButtonPress(n_press, x, y, g.current_button())
+                    )));
+                    .connect_released(forward!(|g, _, _, _| sender.input(
+                        Self::Input::ButtonRelease(g.current_button())
+                    )));
                 }));
+
+                .add_controller(with!(gtk::EventControllerMotion {
+                    .connect_motion(forward!(|_, x, y| sender.input(
+                        Self::Input::Motion(x, y)
+                    )));
+                }));
+
+                &view.canvas {
+                    .set_focusable(true);
+
+                    .set_draw_func({
+                        let draw_context = self.draw_context.clone();
+                        move |_, context, width, height| draw_context.read().unwrap().draw(context, width, height)
+                    });
+
+                    .set_accessible_role(gtk::AccessibleRole::Img);
+
+                    .add_controller(with!(gtk::EventControllerKey {
+                        .connect_key_pressed({
+                            let sender = sender.clone();
+                            move |_, key, _, _| {
+                                let (scroll_type, horizontal) = match key {
+                                    gdk::Key::Up => (gtk::ScrollType::StepBackward, false),
+                                    gdk::Key::Down => (gtk::ScrollType::StepForward, false),
+                                    gdk::Key::Left => (gtk::ScrollType::StepBackward, true),
+                                    gdk::Key::Right => (gtk::ScrollType::StepForward, true),
+                                    _ => return glib::Propagation::Proceed,
+                                };
+                                sender.input(Self::Input::Scroll(scroll_type, horizontal));
+                                glib::Propagation::Stop
+                            }
+                        });
+                    }));
+                }
             }
         });
 
@@ -475,7 +547,7 @@ impl Component for ImageRender {
     }
 
     fn root<'a>(&self, view: &'a Self::View) -> &'a Self::Root {
-        &view.scrolled_window
+        &view.root
     }
 
     async fn update(
@@ -485,7 +557,11 @@ impl Component for ImageRender {
         view: &mut Self::View,
     ) {
         match msg {
-            Self::Input::LoadFile(file) => self.load_file(file, sender),
+            Self::Input::LoadFile(file) => self.load_file(view, file, sender),
+            Self::Input::LoadError(error) => {
+                eprintln!("{error}");
+                self.set_state(view, State::Failed(error));
+            }
             Self::Input::Image(image) => {
                 self.image_details = Some(image.details());
                 sender.input(Self::Input::LoadNextFrame(image));
@@ -495,6 +571,7 @@ impl Component for ImageRender {
                 self.load_next_frame(image, sender);
             }
             Self::Input::Frame(frame) => {
+                self.set_state(view, State::Ready);
                 self.draw_context_mut().current_frame = Some(frame);
                 self.update_display_dimensions(view);
                 sender.input(ImageRenderInput::Redraw);

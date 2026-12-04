@@ -551,8 +551,7 @@ impl Viewer {
                 view.text_render.notify_status_changed();
             }
             DisplayMode::Image => {
-                if self.image_render.image_details().is_none() {
-                    // Image render not initialized yet, initialize now.
+                if !self.image_render.is_initialized() {
                     self.image_render
                         .send(ImageRenderInput::LoadFile(self.file.clone()));
                 }
