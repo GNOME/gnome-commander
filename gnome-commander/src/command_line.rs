@@ -491,6 +491,12 @@ impl CommandLine {
         working_directory: Option<&Path>,
         command: &str,
     ) -> Result<(), glib::Error> {
+        // Scroll down
+        if let Some(vadjustment) = self.imp().terminal.vadjustment() {
+            vadjustment.set_value(vadjustment.upper());
+        }
+
+        // Print "command line prompt"
         self.imp().terminal.feed(b"\x1B[1m"); // bold
         if let Some(cwd) = working_directory {
             self.imp().terminal.feed(cwd.as_os_str().as_encoded_bytes());
@@ -499,9 +505,9 @@ impl CommandLine {
         self.imp().terminal.feed(command.as_bytes());
         self.imp().terminal.feed(b"\r\n");
 
-        let shell = std::env::var("SHELL").unwrap_or_else(|_| "/bin/sh".to_owned());
-
+        // Run command
         self.pre_exec();
+        let shell = std::env::var("SHELL").unwrap_or_else(|_| "/bin/sh".to_owned());
         let result = match self
             .imp()
             .terminal
