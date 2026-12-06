@@ -6,7 +6,6 @@
 use crate::{
     history_entry::HistoryEntry,
     main_win::ExecutionTarget,
-    options::GeneralOptions,
     shortcuts::{Area, Shortcuts},
     user_actions::UserAction,
     utils::{MenuBuilderExt, NO_MOD, SenderExt},
@@ -35,7 +34,7 @@ mod imp {
         pub cwd: gtk::Label,
         pub entry: HistoryEntry,
         pub(super) output_widget: gtk::Box,
-        pub(super) focus_controllers: [gtk::EventControllerFocus; 2],
+        pub(super) focus_controller: gtk::EventControllerFocus,
         #[property(get, set = Self::set_autohide_output)]
         autohide_output: Cell<bool>,
         autohide_timeout: RefCell<Option<glib::SourceId>>,
@@ -87,11 +86,8 @@ mod imp {
                 terminal_busy: Default::default(),
                 cwd: gtk::Label::builder().selectable(true).build(),
                 entry: HistoryEntry::default(),
-                focus_controllers: [
-                    gtk::EventControllerFocus::new(),
-                    gtk::EventControllerFocus::new(),
-                ],
-                autohide_output: Cell::new(true),
+                focus_controller: gtk::EventControllerFocus::new(),
+                autohide_output: Cell::new(false),
                 autohide_timeout: Default::default(),
             }
         }
@@ -105,18 +101,10 @@ mod imp {
             let obj = self.obj();
             obj.add_css_class("flat");
 
-            let hbox = gtk::Box::builder()
-                .orientation(gtk::Orientation::Horizontal)
-                .css_classes(["command-line"])
+            let vbox = gtk::Box::builder()
+                .orientation(gtk::Orientation::Vertical)
                 .build();
-            obj.set_child(Some(&hbox));
-
-            // This label is for accessibility only and can be hidden.
-            let label = gtk::Label::builder()
-                .label(gettext("Command Line"))
-                .visible(false)
-                .build();
-            obj.set_label_widget(Some(&label));
+            obj.set_child(Some(&vbox));
 
             let terminal_scrolled = gtk::ScrolledWindow::builder()
                 .child(&self.terminal)
@@ -125,6 +113,20 @@ mod imp {
             self.output_widget.append(&terminal_scrolled);
             self.output_widget.append(&self.command_exited);
             self.output_widget.append(&self.command_exited_with_error);
+            vbox.append(&self.output_widget);
+
+            let hbox = gtk::Box::builder()
+                .orientation(gtk::Orientation::Horizontal)
+                .css_classes(["command-line"])
+                .build();
+            vbox.append(&hbox);
+
+            // This label is for accessibility only and can be hidden.
+            let label = gtk::Label::builder()
+                .label(gettext("Command Line"))
+                .visible(false)
+                .build();
+            obj.set_label_widget(Some(&label));
 
             self.setup_actions();
 
@@ -170,23 +172,17 @@ mod imp {
                 .feed(gettext("If you run a command its output will appear here.").as_bytes());
             self.terminal.feed("\r\n".as_bytes());
 
-            for (focus_controller, widget) in self.focus_controllers.iter().zip([
-                obj.upcast_ref::<gtk::Widget>(),
-                self.output_widget.upcast_ref(),
-            ]) {
-                focus_controller.connect_enter(glib::clone!(
-                    #[weak(rename_to = imp)]
-                    self,
-                    move |_| imp.stop_autohide_timeout(),
-                ));
-                focus_controller.connect_leave(glib::clone!(
-                    #[weak(rename_to = imp)]
-                    self,
-                    move |_| imp.start_autohide_timeout(),
-                ));
-                widget.add_controller(focus_controller.clone());
-            }
-            self.do_autohide(self.autohide_output.get());
+            self.focus_controller.connect_enter(glib::clone!(
+                #[weak(rename_to = imp)]
+                self,
+                move |_| imp.stop_autohide_timeout(),
+            ));
+            self.focus_controller.connect_leave(glib::clone!(
+                #[weak(rename_to = imp)]
+                self,
+                move |_| imp.start_autohide_timeout(),
+            ));
+            obj.add_controller(self.focus_controller.clone());
 
             let cwd_box = gtk::Box::builder()
                 .orientation(gtk::Orientation::Horizontal)
@@ -248,11 +244,6 @@ mod imp {
                 move |_, key, _, state| imp.on_key_pressed(key, state)
             ));
             self.entry.add_controller(key_controller);
-
-            GeneralOptions::instance()
-                .command_line_autohide_output
-                .bind(&*obj, "autohide-output")
-                .build();
         }
 
         fn signals() -> &'static [glib::subclass::Signal] {
@@ -266,6 +257,9 @@ mod imp {
                         .param_types([String::static_type(), ExecutionTarget::static_type()])
                         .build(),
                     glib::subclass::Signal::builder("lose-focus").build(),
+                    glib::subclass::Signal::builder("output-autohide")
+                        .param_types([bool::static_type()])
+                        .build(),
                 ]
             })
         }
@@ -320,11 +314,15 @@ mod imp {
             }
 
             if autohide {
-                if !self.focus_controllers.iter().any(|c| c.contains_focus()) {
+                if !self.focus_controller.contains_focus() {
                     self.output_widget.set_visible(false);
+                    self.obj()
+                        .emit_by_name::<()>("output-autohide", &[&autohide]);
                 }
             } else {
                 self.output_widget.set_visible(true);
+                self.obj()
+                    .emit_by_name::<()>("output-autohide", &[&autohide]);
             }
         }
 
@@ -396,10 +394,6 @@ impl CommandLine {
         glib::Object::builder().build()
     }
 
-    pub fn output(&self) -> &gtk::Widget {
-        self.imp().output_widget.upcast_ref()
-    }
-
     pub fn set_directory(&self, directory: &str) {
         self.imp().cwd.set_text(directory);
     }
@@ -465,6 +459,17 @@ impl CommandLine {
             "execute",
             false,
             glib::closure_local!(move |self_, command, target| (f)(self_, command, target)),
+        )
+    }
+
+    pub fn connect_output_autohide<F: Fn(&Self, bool) + 'static>(
+        &self,
+        f: F,
+    ) -> glib::SignalHandlerId {
+        self.connect_closure(
+            "output-autohide",
+            false,
+            glib::closure_local!(move |self_, autohide| (f)(self_, autohide)),
         )
     }
 
@@ -594,12 +599,7 @@ impl CommandLine {
             action.set_enabled(false);
         }
 
-        if !self
-            .imp()
-            .focus_controllers
-            .iter()
-            .any(|c| c.contains_focus())
-        {
+        if !self.imp().focus_controller.contains_focus() {
             self.imp().start_autohide_timeout();
         }
     }
