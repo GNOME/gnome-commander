@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use super::viewer::ViewerActions;
-use crate::utils::u32_enum;
+use crate::utils::{CONTROL, NO_MOD, u32_enum};
 use component_framework::{helpers::ActionListOutput, prelude::*};
 use gettextrs::{gettext, ngettext};
 use gtk::{cairo, gdk, gio, glib, prelude::*};
@@ -546,12 +546,18 @@ impl Component for ImageRender {
                     .add_controller(with!(gtk::EventControllerKey {
                         .connect_key_pressed({
                             let sender = sender.clone();
-                            move |_, key, _, _| {
-                                let (scroll_type, horizontal) = match key {
-                                    gdk::Key::Up => (gtk::ScrollType::StepBackward, false),
-                                    gdk::Key::Down => (gtk::ScrollType::StepForward, false),
-                                    gdk::Key::Left => (gtk::ScrollType::StepBackward, true),
-                                    gdk::Key::Right => (gtk::ScrollType::StepForward, true),
+                            move |_, key, _, modifiers| {
+                                let (scroll_type, horizontal) = match (modifiers, key) {
+                                    (NO_MOD, gdk::Key::Up | gdk::Key::KP_Up) => (gtk::ScrollType::StepBackward, false),
+                                    (NO_MOD, gdk::Key::Down | gdk::Key::KP_Down) => (gtk::ScrollType::StepForward, false),
+                                    (NO_MOD, gdk::Key::Left | gdk::Key::KP_Left) => (gtk::ScrollType::StepBackward, true),
+                                    (NO_MOD, gdk::Key::Right | gdk::Key::KP_Right) => (gtk::ScrollType::StepForward, true),
+                                    (CONTROL, gdk::Key::Left | gdk::Key::KP_Left) => (gtk::ScrollType::PageBackward, true),
+                                    (CONTROL, gdk::Key::Right | gdk::Key::KP_Right) => (gtk::ScrollType::PageForward, true),
+                                    (NO_MOD, gdk::Key::Home | gdk::Key::KP_Home) => (gtk::ScrollType::Start, true),
+                                    (NO_MOD, gdk::Key::End | gdk::Key::KP_End) => (gtk::ScrollType::End, true),
+                                    (CONTROL, gdk::Key::Home | gdk::Key::KP_Home) => (gtk::ScrollType::Start, false),
+                                    (CONTROL, gdk::Key::End | gdk::Key::KP_End) => (gtk::ScrollType::End, false),
                                     _ => return glib::Propagation::Proceed,
                                 };
                                 sender.input(Self::Input::Scroll(scroll_type, horizontal));
