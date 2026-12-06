@@ -321,7 +321,6 @@ pub mod imp {
             vbox.append(&self.toolbar_sep);
 
             vbox.append(&self.cmdline_paned);
-            vbox.append(&self.cmdline);
 
             self.paned
                 .set_start_child(Some(&*self.file_selector_left.borrow()));
@@ -392,8 +391,23 @@ pub mod imp {
                 .sync_create()
                 .build();
             self.cmdline_paned.set_start_child(Some(&self.paned));
-            self.cmdline_paned
-                .set_end_child(Some(self.cmdline.output()));
+            self.cmdline_paned.set_end_child(Some(&self.cmdline));
+
+            self.cmdline.connect_output_autohide(glib::clone!(
+                #[weak]
+                vbox,
+                #[weak(rename_to = cmdline_paned)]
+                self.cmdline_paned,
+                move |this, autohide| {
+                    if autohide && this.parent().as_ref() == Some(cmdline_paned.upcast_ref()) {
+                        cmdline_paned.set_end_child(gtk::Widget::NONE);
+                        vbox.insert_child_after(this, Some(&cmdline_paned));
+                    } else if !autohide && this.parent().as_ref() == Some(vbox.upcast_ref()) {
+                        vbox.remove(this);
+                        cmdline_paned.set_end_child(Some(this));
+                    }
+                }
+            ));
 
             self.create_buttonbar();
             mw.bind_property("buttonbar-visible", &self.buttonbar, "visible")
@@ -499,6 +513,10 @@ pub mod imp {
             options
                 .command_line_autohide_output
                 .bind(&*mw, "cmdline-autohide-output")
+                .build();
+            options
+                .command_line_autohide_output
+                .bind(&self.cmdline, "autohide-output")
                 .build();
 
             let command_line_split = options.command_line_split.get();
