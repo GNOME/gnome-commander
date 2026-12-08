@@ -186,6 +186,27 @@ impl<T: IsA<gtk::Window> + WidgetExt> WindowExt for T {
     }
 }
 
+pub trait EntryExt {
+    fn selected_region(&self) -> (i32, i32);
+}
+
+impl<T: IsA<gtk::Entry> + EditableExt + WidgetExt> EntryExt for T {
+    fn selected_region(&self) -> (i32, i32) {
+        // gtk::Entry selection_bound() is always identical to position(), and selection_bounds() is
+        // sorted. For correct values we have to find the underlying gtk::Text field.
+        let mut next_child = self.first_child();
+        while let Some(child) = next_child {
+            if let Some(text) = child.downcast_ref::<gtk::Text>() {
+                return (text.selection_bound(), text.position());
+            }
+            next_child = child.next_sibling();
+        }
+        // We should have found gtk::Text but if we don't returning this is better than nothing.
+        self.selection_bounds()
+            .unwrap_or_else(|| (self.position(), self.position()))
+    }
+}
+
 pub const NO_BUTTONS: &[&gtk::Button] = &[];
 
 pub fn dialog_button_box(

@@ -180,7 +180,7 @@ pub mod imp {
 
             let file_selector_left = FileSelector::new();
             file_selector_left.connect_cmdline_append(forward!(|_, text| component_channel.input(
-                MainWindowComponentInput::CommandLineMessage(CommandLineInput::AppendText(
+                MainWindowComponentInput::CommandLineMessage(CommandLineInput::InsertText(
                     text.to_owned()
                 ))
             )));
@@ -188,7 +188,7 @@ pub mod imp {
             let file_selector_right = FileSelector::new();
             file_selector_right.connect_cmdline_append(forward!(|_, text| component_channel
                 .input(MainWindowComponentInput::CommandLineMessage(
-                    CommandLineInput::AppendText(text.to_owned())
+                    CommandLineInput::InsertText(text.to_owned())
                 ))));
 
             Self {
@@ -1430,31 +1430,28 @@ impl Component for MainWindowComponent {
                         && let paned = &main_window.imp().cmdline_paned
                         && let Some(vbox) = paned.parent().and_downcast::<gtk::Box>()
                     {
+                        // Save focus and text selection before we mess with the widget structure
+                        let focused = gtk::Root::focus(main_window.upcast_ref())
+                            .filter(|focused| focused.is_ancestor(&view.cmdline));
+                        let selection = self.cmdline.save_selection(&view.cmdline);
+
+                        // Vertical size of the command line is only adjustable when terminal is
+                        // visible. Move it out of Paned if it is not.
                         if autohide && view.cmdline.parent().as_ref() == Some(paned.upcast_ref()) {
                             paned.set_end_child(gtk::Widget::NONE);
                             vbox.insert_child_after(&view.cmdline, Some(paned));
                         } else if !autohide
                             && view.cmdline.parent().as_ref() == Some(vbox.upcast_ref())
                         {
-                            let focused = gtk::Root::focus(main_window.upcast_ref())
-                                .filter(|focused| focused.is_ancestor(&view.cmdline));
-                            let selection = focused
-                                .and_downcast_ref::<gtk::Text>()
-                                .map(|entry| (entry.position(), entry.selection_bound()));
-
                             vbox.remove(&view.cmdline);
                             paned.set_end_child(Some(&view.cmdline));
-
-                            // Restore focus and selection if necessary
-                            if let Some(focused) = focused {
-                                focused.grab_focus();
-                                if let Some(focused) = focused.downcast_ref::<gtk::Text>()
-                                    && let Some((start, end)) = selection
-                                {
-                                    focused.select_region(start, end);
-                                }
-                            }
                         }
+
+                        // Restore focus and selection if necessary
+                        if let Some(focused) = focused {
+                            focused.grab_focus();
+                        }
+                        self.cmdline.restore_selection(&view.cmdline, selection);
                     }
                 }
                 CommandLineOutput::ExecDone(result) => {
