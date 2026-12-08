@@ -3,6 +3,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+use super::mkdir_dialog::resolve_name;
 use crate::{
     dir::Directory,
     file::FileOps,
@@ -11,7 +12,6 @@ use crate::{
 };
 use gettextrs::gettext;
 use gtk::{gio, prelude::*};
-use std::path::Path;
 
 fn create_empty_file(name: &str, dir: &Directory) -> Result<gio::File, ErrorMessage> {
     if name.is_empty() {
@@ -21,13 +21,7 @@ fn create_empty_file(name: &str, dir: &Directory) -> Result<gio::File, ErrorMess
         ));
     }
 
-    let file = if name.starts_with("/") {
-        let con = dir.connection();
-        gio::File::for_uri(&con.create_uri(Path::new(&name)))
-    } else {
-        dir.get_child_gfile(Path::new(&name))
-    };
-
+    let file = resolve_name(dir, name);
     if let Err(error) = file.create(gio::FileCreateFlags::NONE, gio::Cancellable::NONE) {
         return Err(ErrorMessage::with_error(
             gettext("Cannot create a file"),

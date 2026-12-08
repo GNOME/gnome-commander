@@ -254,12 +254,11 @@ async fn file_mkdir(main_win: MainWindow) {
 
     let selected_file = file_list.selected_file();
     let dir = file_list.directory();
-    let dir_file = dir.file().clone();
-    let new_dir = show_mkdir_dialog(main_win.upcast_ref(), &dir_file, selected_file.as_ref()).await;
+    let new_dir = show_mkdir_dialog(main_win.upcast_ref(), &dir, selected_file.as_ref()).await;
 
     if let Some(new_dir) = new_dir {
         // focus the created directory (if possible)
-        if new_dir.parent().is_some_and(|p| p.equal(&dir_file)) {
+        if new_dir.parent().is_some_and(|p| p.equal(&*dir.file())) {
             dir.file_created(&new_dir);
             file_list.focus_file(&new_dir.basename().unwrap());
         }

@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use crate::{
+    dir::Directory,
     file::{File, FileOps},
     utils::{ErrorMessage, SenderExt, WindowExt, dialog_button_box, display_help},
 };
@@ -11,24 +12,30 @@ use gettextrs::gettext;
 use gtk::{gio, glib, prelude::*};
 use std::path::PathBuf;
 
-fn make_path(parent: &gio::File, filename: &str) -> PathBuf {
+pub fn resolve_name(parent: &Directory, filename: &str) -> gio::File {
     let path = if let Some(rel_path) = filename.strip_prefix("~/") {
-        glib::home_dir().join(rel_path)
+        // Not calling is_native() here because it would include remote files mounted via FUSE. Only
+        // resolve home directory for actual local files.
+        if parent.file().has_uri_scheme("file") {
+            return gio::File::for_path(glib::home_dir().join(rel_path));
+        } else {
+            // Remote file, turn this into an absolute path
+            PathBuf::from(&filename[1..])
+        }
     } else {
         PathBuf::from(filename)
     };
+
     if path.is_absolute() {
-        path
-    } else if let Some(parent) = parent.path() {
-        parent.join(path)
+        gio::File::for_uri(&parent.connection().create_uri(&path))
     } else {
-        path
+        parent.get_child_gfile(&path)
     }
 }
 
 pub async fn show_mkdir_dialog(
     parent_window: &gtk::Window,
-    parent_dir: &gio::File,
+    parent_dir: &Directory,
     selected_file: Option<&File>,
 ) -> Option<gio::File> {
     let dialog = gtk::Window::builder()
@@ -125,8 +132,7 @@ pub async fn show_mkdir_dialog(
                         .show(dialog.upcast_ref())
                         .await;
                 } else {
-                    let path = make_path(parent_dir, &filename);
-                    let file = gio::File::for_path(&path);
+                    let file = resolve_name(parent_dir, &filename);
                     match file.make_directory_with_parents(gio::Cancellable::NONE) {
                         Ok(()) => {
                             break Some(file);
