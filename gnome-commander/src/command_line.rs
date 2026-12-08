@@ -20,6 +20,7 @@ use std::{path::PathBuf, time::Duration};
 #[derive(Debug, Default)]
 pub struct CommandLineView {
     root: gtk::Box,
+    terminal_box: gtk::Box,
     cwd_box: gtk::Box,
     cwd: gtk::Label,
     entry: HistoryEntry,
@@ -72,7 +73,9 @@ impl Component for CommandLine {
         with!(&view.root {
             .set_orientation(gtk::Orientation::Vertical);
 
-            self.terminal.attach(sender, Self::Input::TerminalOutput);
+            &view.terminal_box {
+                self.terminal.attach(sender, Self::Input::TerminalOutput);
+            }
 
             gtk::Frame {
                 .add_css_class("flat");
@@ -302,13 +305,8 @@ impl CommandLine {
             timeout.remove();
         }
 
-        if autohide {
-            if !view.focus_controller.contains_focus() {
-                self.terminal.send(TerminalInput::SetVisible(false));
-                sender.output(CommandLineOutput::OutputAutohide(autohide));
-            }
-        } else {
-            self.terminal.send(TerminalInput::SetVisible(true));
+        if !autohide || !view.focus_controller.contains_focus() {
+            view.terminal_box.set_visible(!autohide);
             sender.output(CommandLineOutput::OutputAutohide(autohide));
         }
     }

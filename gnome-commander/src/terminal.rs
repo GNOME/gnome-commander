@@ -43,7 +43,6 @@ pub struct TerminalView {
 pub enum TerminalInput {
     Action(Actions::Output),
     Focus,
-    SetVisible(bool),
     UpdateCopyAction,
     UpdateCurrentDirectory,
     Exec(Option<PathBuf>, String),
@@ -163,7 +162,6 @@ impl Component for Terminal {
             Self::Input::Focus => {
                 view.terminal.grab_focus();
             }
-            Self::Input::SetVisible(visible) => view.root.set_visible(visible),
             Self::Input::UpdateCopyAction => {
                 self.action_group.enable_action(
                     Actions::List::Copy,
