@@ -10,7 +10,7 @@ use crate::{
     shortcuts::{Area, Shortcuts},
     terminal::{Terminal, TerminalInput, TerminalOutput},
     user_actions::UserAction,
-    utils::MenuBuilderExt,
+    utils::{EntryExt as _, MenuBuilderExt},
 };
 use component_framework::prelude::*;
 use gettextrs::gettext;
@@ -34,7 +34,7 @@ pub enum CommandLineInput {
     FocusTerminal,
     SetCwd(String),
     ProcessCommand(ExecutionTarget),
-    AppendText(String),
+    InsertText(String),
     Clear,
     ExecInTerminal(Option<PathBuf>, String),
     SetAutohideOutput(bool),
@@ -201,25 +201,38 @@ impl Component for CommandLine {
             },
             Self::Input::ShowHistory => view.entry.show_history(),
             Self::Input::Focus => {
+                let (selection_start, selection_end) = view.entry.selected_region();
                 view.entry.grab_focus();
-                view.entry.set_position(-1);
+                view.entry.select_region(selection_start, selection_end);
             }
             Self::Input::FocusTerminal => {
                 self.terminal.send(TerminalInput::Focus);
             }
             Self::Input::SetCwd(directory) => view.cwd.set_text(&directory),
             Self::Input::ProcessCommand(target) => self.process_command(sender, view, target),
-            Self::Input::AppendText(text) => {
-                fn append(entry: &HistoryEntry, text: &str) {
-                    let mut position = entry.text_length() as i32;
-                    entry.insert_text(text, &mut position);
+            Self::Input::InsertText(mut text) => {
+                // Remove current selection, it is being replaced
+                view.entry.delete_selection();
+
+                // Add a space before and after inserted text if necessary
+                let current_text = view.entry.text();
+                let mut position = view.entry.position();
+                let (prev_char, next_char) = if position > 0 {
+                    let mut chars = current_text.chars().skip((position - 1).max(0) as usize);
+                    (chars.next(), chars.next())
+                } else {
+                    (None, current_text.chars().next())
+                };
+                if prev_char.is_some_and(|c| c != ' ') {
+                    text.insert(0, ' ');
+                }
+                if next_char.is_some_and(|c| c != ' ') {
+                    text.push(' ');
                 }
 
-                let current_text = view.entry.text();
-                if !current_text.ends_with(' ') && !current_text.is_empty() {
-                    append(&view.entry, " ");
-                }
-                append(&view.entry, &text);
+                // Insert the text at caret position
+                view.entry.insert_text(&text, &mut position);
+                view.entry.set_position(position);
                 sender.input(Self::Input::Focus);
             }
             Self::Input::Clear => {
@@ -326,4 +339,32 @@ impl CommandLine {
     pub fn terminal_busy(&self) -> bool {
         self.terminal.busy()
     }
+
+    pub fn save_selection(&self, root: &<Self as Component>::Root) -> (i32, i32) {
+        find_by_css_class(root.upcast_ref(), "command-line-entry-field")
+            .and_downcast::<gtk::Entry>()
+            .map(|entry| entry.selected_region())
+            .unwrap_or_default()
+    }
+
+    pub fn restore_selection(&self, root: &<Self as Component>::Root, selection: (i32, i32)) {
+        if let Some(entry) = find_by_css_class(root.upcast_ref(), "command-line-entry-field")
+            .and_downcast::<gtk::Entry>()
+        {
+            entry.select_region(selection.0, selection.1);
+        }
+    }
+}
+
+fn find_by_css_class(parent: &gtk::Widget, css_class: &str) -> Option<gtk::Widget> {
+    let mut next_child = parent.first_child();
+    while let Some(child) = next_child {
+        if child.has_css_class(css_class) {
+            return Some(child);
+        } else if let Some(child) = find_by_css_class(&child, css_class) {
+            return Some(child);
+        }
+        next_child = child.next_sibling();
+    }
+    None
 }
