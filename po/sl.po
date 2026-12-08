@@ -9,9 +9,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-commander master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-commander/issues/\n"
-"POT-Creation-Date: 2026-11-14 08:20+0000\n"
-"PO-Revision-Date: 2026-11-15 00:28+0100\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-commander/-/work_items\n"
+"POT-Creation-Date: 2026-12-08 14:34+0000\n"
+"PO-Revision-Date: 2026-12-08 15:55+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -23,7 +23,7 @@ msgstr ""
 "X-Poedit-SourceCharset: utf-8\n"
 
 #: data/org.gnome.gnome-commander.desktop.in:2 data/org.gnome.gnome-commander.metainfo.xml.in:16
-#: gnome-commander/src/main_win.rs:232
+#: gnome-commander/src/main_win.rs:272
 msgid "Gnome Commander"
 msgstr "Gnome Commander"
 
@@ -167,7 +167,7 @@ msgstr "Uporabi smeti"
 msgid "Defines if items should be moved to trash by default instead of really deleting them."
 msgstr "Določa, ali naj bodo predmeti privzeto premaknjeni v smeti oziroma naj bodo zares izbrisani."
 
-#: data/org.gnome.gnome-commander.gschema.xml:153
+#: data/org.gnome.gnome-commander.gschema.xml:153 gnome-commander/src/dialogs/options/general_tab.rs:222
 msgid "Command line history"
 msgstr "Zgodovina ukazne vrstice"
 
@@ -1236,13 +1236,13 @@ msgstr "Rezultati"
 #: gnome-commander/src/advanced_rename/advanced_rename_dialog.rs:502
 #: gnome-commander/src/dialogs/connect_dialog.rs:449
 #: gnome-commander/src/dialogs/file_properties_dialog.rs:126
-#: gnome-commander/src/dialogs/manage_bookmarks_dialog.rs:194 gnome-commander/src/dialogs/mkdir_dialog.rs:73
+#: gnome-commander/src/dialogs/manage_bookmarks_dialog.rs:194 gnome-commander/src/dialogs/mkdir_dialog.rs:80
 #: gnome-commander/src/dialogs/options/device_dialog.rs:98
 #: gnome-commander/src/dialogs/options/options_dialog.rs:160
 #: gnome-commander/src/dialogs/profiles/edit_profile_dialog.rs:55
 #: gnome-commander/src/dialogs/profiles/manage_profiles_dialog.rs:215
 #: gnome-commander/src/dialogs/remote_dialog.rs:152 gnome-commander/src/dialogs/shortcuts_dialog/mod.rs:155
-#: gnome-commander/src/intviewer/window.rs:640 gnome-commander/src/main_win.rs:1494
+#: gnome-commander/src/intviewer/window.rs:640 gnome-commander/src/main_win.rs:1665
 #: gnome-commander/src/search/search_dialog.rs:405
 msgid "_Help"
 msgstr "Pomo_č"
@@ -1317,7 +1317,7 @@ msgstr "_Dodaj"
 #: gnome-commander/src/dialogs/options/apps_widget.rs:74
 #: gnome-commander/src/dialogs/options/devices_widget.rs:61
 #: gnome-commander/src/dialogs/profiles/manage_profiles_dialog.rs:159
-#: gnome-commander/src/dialogs/remote_dialog.rs:57 gnome-commander/src/main_win.rs:1372
+#: gnome-commander/src/dialogs/remote_dialog.rs:57 gnome-commander/src/main_win.rs:1543
 msgid "_Edit"
 msgstr "_Uredi"
 
@@ -1588,8 +1588,8 @@ msgstr "_Obrni izbor"
 #: gnome-commander/src/dialogs/create_symlink_dialog.rs:38 gnome-commander/src/dialogs/delete_dialog.rs:72
 #: gnome-commander/src/dialogs/edit_bookmark_dialog.rs:76
 #: gnome-commander/src/dialogs/file_properties_dialog.rs:138
-#: gnome-commander/src/dialogs/make_copy_dialog.rs:52 gnome-commander/src/dialogs/mkdir_dialog.rs:83
-#: gnome-commander/src/dialogs/new_text_file.rs:67 gnome-commander/src/dialogs/open_with_other_dialog.rs:40
+#: gnome-commander/src/dialogs/make_copy_dialog.rs:52 gnome-commander/src/dialogs/mkdir_dialog.rs:90
+#: gnome-commander/src/dialogs/new_text_file.rs:61 gnome-commander/src/dialogs/open_with_other_dialog.rs:40
 #: gnome-commander/src/dialogs/options/app_dialog.rs:170
 #: gnome-commander/src/dialogs/options/device_dialog.rs:102
 #: gnome-commander/src/dialogs/options/edit_palette_dialog.rs:122
@@ -1600,9 +1600,9 @@ msgstr "_Obrni izbor"
 #: gnome-commander/src/dialogs/profiles/manage_profiles_dialog.rs:237
 #: gnome-commander/src/dialogs/shortcuts_dialog/mod.rs:162
 #: gnome-commander/src/dialogs/shortcuts_dialog/mod.rs:667
-#: gnome-commander/src/dialogs/transfer_progress_dialog.rs:73 gnome-commander/src/file_selector.rs:1682
+#: gnome-commander/src/dialogs/transfer_progress_dialog.rs:73 gnome-commander/src/file_selector.rs:1687
 #: gnome-commander/src/open_connection.rs:38 gnome-commander/src/open_file.rs:22
-#: gnome-commander/src/open_file.rs:44 gnome-commander/src/user_actions.rs:851 plugins/archives.py:388
+#: gnome-commander/src/open_file.rs:44 gnome-commander/src/user_actions.rs:848 plugins/archives.py:388
 msgid "_Cancel"
 msgstr "Pre_kliči"
 
@@ -1684,34 +1684,9 @@ msgstr "Pogled besedila:"
 msgid "Number view:"
 msgstr "Pogled številk:"
 
-#: gnome-commander/src/command_line.rs:70 gnome-commander/src/user_actions.rs:1790
-msgid "_Copy"
-msgstr "_Kopiraj"
-
-#: gnome-commander/src/command_line.rs:71 gnome-commander/src/user_actions.rs:1796
-msgid "_Paste"
-msgstr "_Prilepi"
-
-#: gnome-commander/src/command_line.rs:72
-msgid "_Select all"
-msgstr "Izberi _vse"
-
-#: gnome-commander/src/command_line.rs:77
-msgid "Command exited"
-msgstr "Ukaz zaključen"
-
-#: gnome-commander/src/command_line.rs:116 gnome-commander/src/shortcuts.rs:41
+#: gnome-commander/src/command_line.rs:82 gnome-commander/src/shortcuts.rs:41
 msgid "Command Line"
 msgstr "Ukazna vrstica"
-
-#: gnome-commander/src/command_line.rs:170
-msgid "If you run a command its output will appear here."
-msgstr "Če izvedete ukaz, se bo izhod pojavil tukaj."
-
-#: gnome-commander/src/command_line.rs:562
-#, rust-format
-msgid "Command exited with status {}"
-msgstr "Ukaz zaključen s stanjem {}"
 
 #: gnome-commander/src/connection/device.rs:178 gnome-commander/src/connection/device.rs:192
 #: gnome-commander/src/connection/device.rs:233 gnome-commander/src/connection/device.rs:254
@@ -1752,7 +1727,7 @@ msgid "Volume successfully unmounted"
 msgstr "Pogon je uspešno odklopljen"
 
 #: gnome-commander/src/connection/device.rs:381 gnome-commander/src/dialogs/shortcuts_dialog/capture.rs:252
-#: gnome-commander/src/utils.rs:256 plugins/archives.py:452 plugins/archives.py:534
+#: gnome-commander/src/utils.rs:258 plugins/archives.py:452 plugins/archives.py:534
 msgid "_Dismiss"
 msgstr "_Opusti"
 
@@ -2179,11 +2154,11 @@ msgstr "Metapodatki"
 msgid "_Save"
 msgstr "_Shrani"
 
-#: gnome-commander/src/dialogs/file_properties_dialog.rs:203 gnome-commander/src/dialogs/mkdir_dialog.rs:50
+#: gnome-commander/src/dialogs/file_properties_dialog.rs:203 gnome-commander/src/dialogs/mkdir_dialog.rs:57
 msgid "Directory name:"
 msgstr "Ime mape:"
 
-#: gnome-commander/src/dialogs/file_properties_dialog.rs:205 gnome-commander/src/dialogs/new_text_file.rs:57
+#: gnome-commander/src/dialogs/file_properties_dialog.rs:205 gnome-commander/src/dialogs/new_text_file.rs:51
 msgid "File name:"
 msgstr "Ime datoteke:"
 
@@ -2291,19 +2266,19 @@ msgstr "Pot"
 msgid "To bookmark a directory the whole search path to the directory must be in valid UTF-8 encoding"
 msgstr "Za ustvarjanje zaznamka mape mora biti celotna iskalna pot v veljavnem UTF-8 kodnem naboru"
 
-#: gnome-commander/src/dialogs/mkdir_dialog.rs:35
+#: gnome-commander/src/dialogs/mkdir_dialog.rs:42
 msgid "Make Directory"
 msgstr "Ustvari mapo"
 
-#: gnome-commander/src/dialogs/mkdir_dialog.rs:93
+#: gnome-commander/src/dialogs/mkdir_dialog.rs:100
 msgid "_Make Directory"
 msgstr "Us_tvari mapo"
 
-#: gnome-commander/src/dialogs/mkdir_dialog.rs:124
+#: gnome-commander/src/dialogs/mkdir_dialog.rs:131
 msgid "A directory name must be entered"
 msgstr "Ime mape mora biti vpisano"
 
-#: gnome-commander/src/dialogs/mkdir_dialog.rs:135
+#: gnome-commander/src/dialogs/mkdir_dialog.rs:141
 msgid "Make directory failed"
 msgstr "Ustvarjanje mape je spodletelo"
 
@@ -2311,15 +2286,15 @@ msgstr "Ustvarjanje mape je spodletelo"
 msgid "No file name entered"
 msgstr "Ime datoteke ni vneseno"
 
-#: gnome-commander/src/dialogs/new_text_file.rs:33
+#: gnome-commander/src/dialogs/new_text_file.rs:27
 msgid "Cannot create a file"
 msgstr "Datoteke ni mogoče ustvariti"
 
-#: gnome-commander/src/dialogs/new_text_file.rs:44
+#: gnome-commander/src/dialogs/new_text_file.rs:38
 msgid "New Text File"
 msgstr "Nova besedilna datoteka"
 
-#: gnome-commander/src/dialogs/new_text_file.rs:77
+#: gnome-commander/src/dialogs/new_text_file.rs:71
 msgid "Create _File"
 msgstr "Ustvari _datoteko"
 
@@ -2789,8 +2764,8 @@ msgid "Don’t start a new instance"
 msgstr "Ne zaženi novega primerka programa"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:210
-msgid "Save on exit"
-msgstr "Ob izhodu shrani"
+msgid "Save state"
+msgstr "Shrani stanje"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:215
 #: gnome-commander/src/dialogs/options/options_dialog.rs:134
@@ -2800,10 +2775,6 @@ msgstr "Zavihke"
 #: gnome-commander/src/dialogs/options/general_tab.rs:218
 msgid "Directory history"
 msgstr "Zgodovino mape"
-
-#: gnome-commander/src/dialogs/options/general_tab.rs:222
-msgid "Commandline history"
-msgstr "Zgodovino ukazne vrstice"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:226
 msgid "Search history"
@@ -3285,35 +3256,35 @@ msgstr "izbrano"
 msgid "not selected"
 msgstr "ni izbrano"
 
-#: gnome-commander/src/file_list/list.rs:375 gnome-commander/src/file_list/list.rs:1884
+#: gnome-commander/src/file_list/list.rs:375 gnome-commander/src/file_list/list.rs:1890
 msgid "name"
 msgstr "ime"
 
-#: gnome-commander/src/file_list/list.rs:381 gnome-commander/src/file_list/list.rs:1885
+#: gnome-commander/src/file_list/list.rs:381 gnome-commander/src/file_list/list.rs:1891
 msgid "ext"
 msgstr "pri"
 
-#: gnome-commander/src/file_list/list.rs:387 gnome-commander/src/file_list/list.rs:1886
+#: gnome-commander/src/file_list/list.rs:387 gnome-commander/src/file_list/list.rs:1892
 msgid "dir"
 msgstr "mapa"
 
-#: gnome-commander/src/file_list/list.rs:393 gnome-commander/src/file_list/list.rs:1887
+#: gnome-commander/src/file_list/list.rs:393 gnome-commander/src/file_list/list.rs:1893
 msgid "size"
 msgstr "velikost"
 
-#: gnome-commander/src/file_list/list.rs:399 gnome-commander/src/file_list/list.rs:1888
+#: gnome-commander/src/file_list/list.rs:399 gnome-commander/src/file_list/list.rs:1894
 msgid "date"
 msgstr "datum"
 
-#: gnome-commander/src/file_list/list.rs:405 gnome-commander/src/file_list/list.rs:1889
+#: gnome-commander/src/file_list/list.rs:405 gnome-commander/src/file_list/list.rs:1895
 msgid "perm"
 msgstr "dov"
 
-#: gnome-commander/src/file_list/list.rs:411 gnome-commander/src/file_list/list.rs:1890
+#: gnome-commander/src/file_list/list.rs:411 gnome-commander/src/file_list/list.rs:1896
 msgid "uid"
 msgstr "uid"
 
-#: gnome-commander/src/file_list/list.rs:417 gnome-commander/src/file_list/list.rs:1891
+#: gnome-commander/src/file_list/list.rs:417 gnome-commander/src/file_list/list.rs:1897
 msgid "gid"
 msgstr "gid"
 
@@ -3321,38 +3292,38 @@ msgstr "gid"
 msgid "Loading…"
 msgstr "Nalaganje …"
 
-#: gnome-commander/src/file_list/list.rs:1694
+#: gnome-commander/src/file_list/list.rs:1700
 msgid "_Copy here"
 msgstr "_Kopiraj sem"
 
-#: gnome-commander/src/file_list/list.rs:1699
+#: gnome-commander/src/file_list/list.rs:1705
 msgid "_Move here"
 msgstr "_Premakni sem"
 
-#: gnome-commander/src/file_list/list.rs:1704
+#: gnome-commander/src/file_list/list.rs:1710
 msgid "_Link here"
 msgstr "_Poveži sem"
 
-#: gnome-commander/src/file_list/list.rs:1710
+#: gnome-commander/src/file_list/list.rs:1716
 msgid "C_ancel"
 msgstr "Pre_kliči"
 
-#: gnome-commander/src/file_list/list.rs:2520
+#: gnome-commander/src/file_list/list.rs:2526
 #, rust-format
 msgid "Selected: {selected_bytes} of {total_bytes}."
 msgstr "Izbranih {selected_bytes} od {total_bytes}."
 
-#: gnome-commander/src/file_list/list.rs:2527
+#: gnome-commander/src/file_list/list.rs:2533
 #, rust-format
 msgid "Files: {selected_files} of {total_files}."
 msgstr "Datoteke: {selected_files} od {total_files}."
 
-#: gnome-commander/src/file_list/list.rs:2531
+#: gnome-commander/src/file_list/list.rs:2537
 #, rust-format
 msgid "Directories: {selected_dirs} of {total_dirs}."
 msgstr "Mape: {selected_dirs} od {total_dirs}."
 
-#: gnome-commander/src/file_list/list.rs:3145
+#: gnome-commander/src/file_list/list.rs:3157
 msgid "<DIR>"
 msgstr "<MAPA>"
 
@@ -3406,59 +3377,59 @@ msgstr "Opis"
 msgid "Failed to get file info for {path}."
 msgstr "Pridobivanje podatkov o datoteki za {path} ni uspelo."
 
-#: gnome-commander/src/file_selector.rs:1171
+#: gnome-commander/src/file_selector.rs:1176
 msgid "Add current dir"
 msgstr "Dodaj trenutno mapo"
 
-#: gnome-commander/src/file_selector.rs:1173
+#: gnome-commander/src/file_selector.rs:1178
 msgid "Manage bookmarks…"
 msgstr "Upravljanje zaznamkov …"
 
-#: gnome-commander/src/file_selector.rs:1295
+#: gnome-commander/src/file_selector.rs:1300
 msgid "%s free"
 msgstr "Prosto %s"
 
-#: gnome-commander/src/file_selector.rs:1301
+#: gnome-commander/src/file_selector.rs:1306
 msgid "Unknown disk usage"
 msgstr "Nedoločena zasedenost diska"
 
-#: gnome-commander/src/file_selector.rs:1681 gnome-commander/src/user_actions.rs:850
+#: gnome-commander/src/file_selector.rs:1686 gnome-commander/src/user_actions.rs:847
 msgid "The tab is locked, close anyway?"
 msgstr "Zavihek je zaklenjen; naj se vseeno zapre?"
 
-#: gnome-commander/src/file_selector.rs:1682 gnome-commander/src/user_actions.rs:851
+#: gnome-commander/src/file_selector.rs:1687 gnome-commander/src/user_actions.rs:848
 msgid "C_lose Tab"
 msgstr "_Zapri zavihek"
 
-#: gnome-commander/src/file_selector.rs:1723 gnome-commander/src/user_actions.rs:1984
+#: gnome-commander/src/file_selector.rs:1728 gnome-commander/src/user_actions.rs:1966
 msgid "Open in New _Tab"
 msgstr "Odpri v novem _zavihku"
 
-#: gnome-commander/src/file_selector.rs:1732
+#: gnome-commander/src/file_selector.rs:1737
 msgid "_Unlock Tab"
 msgstr "_Odkleni zavihek"
 
-#: gnome-commander/src/file_selector.rs:1734
+#: gnome-commander/src/file_selector.rs:1739
 msgid "_Lock Tab"
 msgstr "_Zakleni zavihek"
 
-#: gnome-commander/src/file_selector.rs:1746
+#: gnome-commander/src/file_selector.rs:1751
 msgid "_Refresh Tab"
 msgstr "O_sveži zavihek"
 
-#: gnome-commander/src/file_selector.rs:1755
+#: gnome-commander/src/file_selector.rs:1760
 msgid "Copy Tab to Other _Panel"
 msgstr "Kopiraj zavihek v drugo _ploščo"
 
-#: gnome-commander/src/file_selector.rs:1761 gnome-commander/src/user_actions.rs:1990
+#: gnome-commander/src/file_selector.rs:1766 gnome-commander/src/user_actions.rs:1972
 msgid "_Close Tab"
 msgstr "_Zapri zavihek"
 
-#: gnome-commander/src/file_selector.rs:1765 gnome-commander/src/user_actions.rs:1996
+#: gnome-commander/src/file_selector.rs:1770 gnome-commander/src/user_actions.rs:1978
 msgid "Close _All Tabs"
 msgstr "Zapri _vse zavihke"
 
-#: gnome-commander/src/file_selector.rs:1769
+#: gnome-commander/src/file_selector.rs:1774
 msgid "Close _Duplicate Tabs"
 msgstr "Zapri po_dvojene zavihke"
 
@@ -3499,7 +3470,7 @@ msgstr "Ni nožno prevesti v kodiranje besedila"
 msgid "_Copy Text Selection"
 msgstr "_Kopiraj izbor besedila"
 
-#: gnome-commander/src/intviewer/viewer.rs:72 gnome-commander/src/user_actions.rs:1723
+#: gnome-commander/src/intviewer/viewer.rs:72 gnome-commander/src/user_actions.rs:1705
 msgid "_Select All"
 msgstr "Izberi _vse"
 
@@ -3539,65 +3510,19 @@ msgstr "Najdi prejšnje"
 msgid "_Wrap lines"
 msgstr "_Ovij vrstice"
 
-#: gnome-commander/src/intviewer/viewer.rs:144
+#: gnome-commander/src/intviewer/viewer.rs:143
 #, rust-format
 msgid "Position: {offset} of {size}"
 msgstr "Položaj: {offset} / {size}"
 
-#: gnome-commander/src/intviewer/viewer.rs:148
+#: gnome-commander/src/intviewer/viewer.rs:147
 #, rust-format
 msgid "Column: {}"
 msgstr "Stolpec: {}"
 
-#: gnome-commander/src/intviewer/viewer.rs:153
+#: gnome-commander/src/intviewer/viewer.rs:152
 msgid "Wrap"
 msgstr "Ovij"
-
-#: gnome-commander/src/intviewer/viewer.rs:165
-msgid "Could not recognize the image file format"
-msgstr "Ni možno prepoznati vrste zapisa slikovne datoteke"
-
-#: gnome-commander/src/intviewer/viewer.rs:174
-#, rust-format
-msgid "{width} x {height} pixel"
-msgid_plural "{width} x {height} pixels"
-msgstr[0] "{width} x {height} sl. točk"
-msgstr[1] "{width} x {height} sl. točka"
-msgstr[2] "{width} x {height} sl. točki"
-msgstr[3] "{width} x {height} sl. točke"
-
-#: gnome-commander/src/intviewer/viewer.rs:181
-#, rust-format
-msgid "{} bit/sample"
-msgid_plural "{} bits/sample"
-msgstr[0] "{} bitov/vzorec"
-msgstr[1] "{} bit/vzorec"
-msgstr[2] "{} bita/vzorec"
-msgstr[3] "{} biti/vzorec"
-
-#: gnome-commander/src/intviewer/viewer.rs:190
-msgid "(fit to window)"
-msgstr "(prilagodi oknu)"
-
-#: gnome-commander/src/intviewer/viewer.rs:223 gnome-commander/src/intviewer/window.rs:608
-msgid "_Rotate Clockwise"
-msgstr "_Zasukaj v smeri urinega kazalca"
-
-#: gnome-commander/src/intviewer/viewer.rs:225 gnome-commander/src/intviewer/window.rs:610
-msgid "Rotate Counter Clockwis_e"
-msgstr "Zasukaj v obratni smeri urinega kazalca"
-
-#: gnome-commander/src/intviewer/viewer.rs:227 gnome-commander/src/intviewer/window.rs:612
-msgid "Rotate 180°"
-msgstr "Zasukaj za 180°"
-
-#: gnome-commander/src/intviewer/viewer.rs:229 gnome-commander/src/intviewer/window.rs:614
-msgid "Flip _Vertical"
-msgstr "Obrni _navpično"
-
-#: gnome-commander/src/intviewer/viewer.rs:231 gnome-commander/src/intviewer/window.rs:616
-msgid "Flip _Horizontal"
-msgstr "Obrni _vodoravno"
 
 #: gnome-commander/src/intviewer/window.rs:35
 msgid "_Quit"
@@ -3615,15 +3540,15 @@ msgstr "_Šestnajstiški odmik"
 msgid "Quick _Help"
 msgstr "Hitra po_moč"
 
-#: gnome-commander/src/intviewer/window.rs:63 gnome-commander/src/user_actions.rs:2267
+#: gnome-commander/src/intviewer/window.rs:63 gnome-commander/src/user_actions.rs:2249
 msgid "_Keyboard Shortcuts"
 msgstr "_Tipkovne bližnjice"
 
-#: gnome-commander/src/intviewer/window.rs:522 gnome-commander/src/main_win.rs:1348
+#: gnome-commander/src/intviewer/window.rs:522 gnome-commander/src/main_win.rs:1519
 msgid "_File"
 msgstr "_Datoteka"
 
-#: gnome-commander/src/intviewer/window.rs:526 gnome-commander/src/main_win.rs:1401
+#: gnome-commander/src/intviewer/window.rs:526 gnome-commander/src/main_win.rs:1572
 msgid "_View"
 msgstr "Po_gled"
 
@@ -3735,7 +3660,27 @@ msgstr "Zahodni (CP1252)"
 msgid "Western (ISO-8859-1)"
 msgstr "Zahodni (ISO-8859-1)"
 
-#: gnome-commander/src/intviewer/window.rs:620 gnome-commander/src/main_win.rs:1438
+#: gnome-commander/src/intviewer/window.rs:608
+msgid "_Rotate Clockwise"
+msgstr "_Zasukaj v smeri urinega kazalca"
+
+#: gnome-commander/src/intviewer/window.rs:610
+msgid "Rotate Counter Clockwis_e"
+msgstr "Zasukaj v obratni smeri urinega kazalca"
+
+#: gnome-commander/src/intviewer/window.rs:612
+msgid "Rotate 180°"
+msgstr "Zasukaj za 180°"
+
+#: gnome-commander/src/intviewer/window.rs:614
+msgid "Flip _Vertical"
+msgstr "Obrni _navpično"
+
+#: gnome-commander/src/intviewer/window.rs:616
+msgid "Flip _Horizontal"
+msgstr "Obrni _vodoravno"
+
+#: gnome-commander/src/intviewer/window.rs:620 gnome-commander/src/main_win.rs:1609
 msgid "_Settings"
 msgstr "_Nastavitve"
 
@@ -3763,7 +3708,7 @@ msgstr "_120 znakov/vrstico"
 msgid "1_60 chars/line"
 msgstr "1_60 znakov/vrstico"
 
-#: gnome-commander/src/main.rs:218
+#: gnome-commander/src/main.rs:219
 #, rust-format
 msgid "Failed to create the directory {directory}: {error}"
 msgstr "Ustvarjanje mape {directory} je spodletelo: {error}"
@@ -3780,75 +3725,75 @@ msgstr "Določite začetno mapo za levo podokno"
 msgid "Specify the start directory for the right panel"
 msgstr "Določite začetno mapo za desno podokno"
 
-#: gnome-commander/src/main_win.rs:196
+#: gnome-commander/src/main_win.rs:233
 msgid "F3 View"
 msgstr "F3 Poglej"
 
-#: gnome-commander/src/main_win.rs:197
+#: gnome-commander/src/main_win.rs:234
 msgid "F4 Edit"
 msgstr "F4 Uredi"
 
-#: gnome-commander/src/main_win.rs:198
+#: gnome-commander/src/main_win.rs:235
 msgid "F5 Copy"
 msgstr "F5 Kopiraj"
 
-#: gnome-commander/src/main_win.rs:199
+#: gnome-commander/src/main_win.rs:236
 msgid "F6 Move"
 msgstr "F6 Premakni"
 
-#: gnome-commander/src/main_win.rs:200
+#: gnome-commander/src/main_win.rs:237
 msgid "F7 Mkdir"
 msgstr "F7 Nova mapa"
 
-#: gnome-commander/src/main_win.rs:201
+#: gnome-commander/src/main_win.rs:238
 msgid "F8 Delete"
 msgstr "F8 Izbriši"
 
-#: gnome-commander/src/main_win.rs:202
+#: gnome-commander/src/main_win.rs:239
 msgid "F9 Search"
 msgstr "F9 Poišči"
 
-#: gnome-commander/src/main_win.rs:230
+#: gnome-commander/src/main_win.rs:270
 msgid "Gnome Commander — ROOT PRIVILEGES"
 msgstr "Gnome Commander - SKRBNIŠKI NAČIN"
 
-#: gnome-commander/src/main_win.rs:644
+#: gnome-commander/src/main_win.rs:657
 msgid "SHIFT for full paths"
 msgstr "SHIFT/DVIGALKA za polne poti"
 
-#: gnome-commander/src/main_win.rs:645
+#: gnome-commander/src/main_win.rs:658
 msgid "ALT for URIs"
 msgstr "ALT/IZMENJALKA za URI-je"
 
-#: gnome-commander/src/main_win.rs:667
+#: gnome-commander/src/main_win.rs:680
 msgid "SHIFT for new document"
 msgstr "SHIFT/DVIGALKA za nov dokument"
 
-#: gnome-commander/src/main_win.rs:711
+#: gnome-commander/src/main_win.rs:724
 msgid "Drop connection"
 msgstr "Prekini povezavo"
 
-#: gnome-commander/src/main_win.rs:1264
-msgid "Embedded terminal is busy"
-msgstr "Vgrajeni terminal je zelo zaseden"
-
-#: gnome-commander/src/main_win.rs:1269
+#: gnome-commander/src/main_win.rs:1462
 msgid "Failed starting shell"
 msgstr "Neuspeli zagon lupine"
 
-#: gnome-commander/src/main_win.rs:1384
+#: gnome-commander/src/main_win.rs:1488
+msgid "Embedded terminal is busy"
+msgstr "Vgrajeni terminal je zelo zaseden"
+
+#: gnome-commander/src/main_win.rs:1555
 msgid "_Mark"
 msgstr "_Označi"
 
-#: gnome-commander/src/main_win.rs:1446
+#: gnome-commander/src/main_win.rs:1617
 msgid "_Connections"
 msgstr "_Povezave"
 
-#: gnome-commander/src/main_win.rs:1458
+#: gnome-commander/src/main_win.rs:1629
 msgid "_Bookmarks"
 msgstr "_Zaznamki"
 
-#: gnome-commander/src/main_win.rs:1478
+#: gnome-commander/src/main_win.rs:1649
 msgid "_Plugins"
 msgstr "_Vstavki"
 
@@ -3874,7 +3819,7 @@ msgstr "Datoteka »{}« je izršljiva besedilna datoteka. Ali jo želite zagnati
 msgid "_Display"
 msgstr "_Pokaži"
 
-#: gnome-commander/src/open_file.rs:44 gnome-commander/src/user_actions.rs:2316
+#: gnome-commander/src/open_file.rs:44 gnome-commander/src/user_actions.rs:2298
 msgid "_Run"
 msgstr "_Zaženi"
 
@@ -4095,7 +4040,7 @@ msgstr "Ni navedenega veljavnega ukaza."
 msgid "Bad command template."
 msgstr "Slaba predloga ukaza."
 
-#: gnome-commander/src/spawn.rs:132 gnome-commander/src/user_actions.rs:201
+#: gnome-commander/src/spawn.rs:132 gnome-commander/src/user_actions.rs:202
 msgid "Unable to execute command."
 msgstr "Ni mogoče izvesti ukaza."
 
@@ -4184,31 +4129,31 @@ msgstr "Vsebina datoteke, filtrirana kot golo besedilo."
 msgid "Folder"
 msgstr "Mapa"
 
-#: gnome-commander/src/tags/image.rs:40 plugins/image-metadata.py:37
+#: gnome-commander/src/tags/image.rs:39 plugins/image-metadata.py:37
 msgid "Image"
 msgstr "Slika"
 
-#: gnome-commander/src/tags/image.rs:45
+#: gnome-commander/src/tags/image.rs:44
 msgid "Width"
 msgstr "Širina"
 
-#: gnome-commander/src/tags/image.rs:46
+#: gnome-commander/src/tags/image.rs:45
 msgid "Height"
 msgstr "Višina"
 
-#: gnome-commander/src/tags/image.rs:47
+#: gnome-commander/src/tags/image.rs:46
 msgid "Image size"
 msgstr "Velikost slike"
 
-#: gnome-commander/src/tags/image.rs:53
+#: gnome-commander/src/tags/image.rs:52
 msgid "Width in pixels."
 msgstr "Širina v točkah."
 
-#: gnome-commander/src/tags/image.rs:54
+#: gnome-commander/src/tags/image.rs:53
 msgid "Height in pixels."
 msgstr "Višina v točkah."
 
-#: gnome-commander/src/tags/image.rs:55
+#: gnome-commander/src/tags/image.rs:54
 msgid "Width and height in pixels."
 msgstr "Širina in višina v slikovnih točkah."
 
@@ -4316,11 +4261,11 @@ msgctxt "A template for a file name. In a case of a conflict with an existing on
 msgid "{name} (Copy {number})"
 msgstr "{name} (kopija {number})"
 
-#: gnome-commander/src/user_actions.rs:187
+#: gnome-commander/src/user_actions.rs:188
 msgid "No search command given."
 msgstr "Ni podanega veljavnega ukaza za iskanje."
 
-#: gnome-commander/src/user_actions.rs:188
+#: gnome-commander/src/user_actions.rs:189
 msgid "You can set a command for a search tool in the program options."
 msgstr "Ukaz za iskalnik je mogoče nastaviti med možnostmi programa."
 
@@ -4369,506 +4314,514 @@ msgstr ""
 msgid "Terminal command is not configured properly."
 msgstr "Ukaz terminala ni pravilno nastavljen."
 
-#: gnome-commander/src/user_actions.rs:1218
+#: gnome-commander/src/user_actions.rs:1215
 msgid "There was an error opening home page."
 msgstr "Prišlo je do napake pri odpiranju domače strani."
 
-#: gnome-commander/src/user_actions.rs:1229
+#: gnome-commander/src/user_actions.rs:1226
 msgid "There was an error reporting problem."
 msgstr "Prišlo je do napake pri poročanju o napaki."
 
-#: gnome-commander/src/user_actions.rs:1268
+#: gnome-commander/src/user_actions.rs:1265
 msgid "A fast and powerful file manager"
 msgstr "Hiter in zmogljiv urejevalnik datotek"
 
-#: gnome-commander/src/user_actions.rs:1274
+#: gnome-commander/src/user_actions.rs:1271
 msgid "translator-credits"
 msgstr ""
 "Matej Urbančič <mateju@src.gnome.org>\n"
 "Martin Srebotnjak <miles@filmsi.net>"
 
-#: gnome-commander/src/user_actions.rs:1566
+#: gnome-commander/src/user_actions.rs:1548
 msgid "Copy Files"
 msgstr "Kopiraj datoteke"
 
-#: gnome-commander/src/user_actions.rs:1572
+#: gnome-commander/src/user_actions.rs:1554
 msgid "Copy File in Current Directory"
 msgstr "Kopiraj datoteko v trenutno mapo"
 
-#: gnome-commander/src/user_actions.rs:1578
+#: gnome-commander/src/user_actions.rs:1560
 msgid "Move Files"
 msgstr "Premakni datoteke"
 
-#: gnome-commander/src/user_actions.rs:1584
+#: gnome-commander/src/user_actions.rs:1566
 msgid "_Delete"
 msgstr "_Izbriši"
 
-#: gnome-commander/src/user_actions.rs:1590
+#: gnome-commander/src/user_actions.rs:1572
 msgid "Delete Permanently"
 msgstr "Izbriši trajno"
 
-#: gnome-commander/src/user_actions.rs:1596
+#: gnome-commander/src/user_actions.rs:1578
 msgid "View File"
 msgstr "Pokaži datoteko"
 
-#: gnome-commander/src/user_actions.rs:1602
+#: gnome-commander/src/user_actions.rs:1584
 msgid "View With Internal Viewer"
 msgstr "Poglej datoteko z vgrajenim pregledovalnikom"
 
-#: gnome-commander/src/user_actions.rs:1608
+#: gnome-commander/src/user_actions.rs:1590
 msgid "View With External Viewer"
 msgstr "Poglej datoteko z zunanjim pregledovalnikom"
 
-#: gnome-commander/src/user_actions.rs:1614
+#: gnome-commander/src/user_actions.rs:1596
 msgid "Edit"
 msgstr "Uredi"
 
-#: gnome-commander/src/user_actions.rs:1620
+#: gnome-commander/src/user_actions.rs:1602
 msgid "New _Text File"
 msgstr "Nova _besedilna datoteka"
 
-#: gnome-commander/src/user_actions.rs:1626
+#: gnome-commander/src/user_actions.rs:1608
 msgid "_Search…"
 msgstr "_Poišči …"
 
-#: gnome-commander/src/user_actions.rs:1632
+#: gnome-commander/src/user_actions.rs:1614
 msgid "_Quick Search…"
 msgstr "_Hitro iskanje …"
 
-#: gnome-commander/src/user_actions.rs:1638
+#: gnome-commander/src/user_actions.rs:1620
 msgid "Quick _Filter…"
 msgstr "_Hitro iskanje …"
 
-#: gnome-commander/src/user_actions.rs:1644
+#: gnome-commander/src/user_actions.rs:1626
 msgid "Change Per_missions"
 msgstr "Spremeni _dovoljenja"
 
-#: gnome-commander/src/user_actions.rs:1650
+#: gnome-commander/src/user_actions.rs:1632
 msgid "Change _Owner/Group"
 msgstr "Spremeni _lastništvo"
 
-#: gnome-commander/src/user_actions.rs:1656
+#: gnome-commander/src/user_actions.rs:1638
 msgid "New _Directory"
 msgstr "Nova _mapa"
 
-#: gnome-commander/src/user_actions.rs:1662
+#: gnome-commander/src/user_actions.rs:1644
 msgid "_Properties…"
 msgstr "_Lastnosti …"
 
-#: gnome-commander/src/user_actions.rs:1668
+#: gnome-commander/src/user_actions.rs:1650
 msgid "_Diff"
 msgstr "_Primerjava"
 
-#: gnome-commander/src/user_actions.rs:1674
+#: gnome-commander/src/user_actions.rs:1656
 msgid "S_ynchronize Directories"
 msgstr "_Uskladi mapi"
 
-#: gnome-commander/src/user_actions.rs:1680
+#: gnome-commander/src/user_actions.rs:1662
 msgid "_Rename"
 msgstr "P_reimenuj"
 
-#: gnome-commander/src/user_actions.rs:1686
+#: gnome-commander/src/user_actions.rs:1668
 msgid "Create Symbolic _Link"
 msgstr "Ustvari simbo_lno povezavo"
 
-#: gnome-commander/src/user_actions.rs:1692
+#: gnome-commander/src/user_actions.rs:1674
 msgid "Advanced _Rename Tool"
 msgstr "Napre_dno preimenovanje"
 
-#: gnome-commander/src/user_actions.rs:1698
+#: gnome-commander/src/user_actions.rs:1680
 msgid "_Send Files"
 msgstr "Pošlji _datoteke"
 
-#: gnome-commander/src/user_actions.rs:1704
+#: gnome-commander/src/user_actions.rs:1686
 msgid "Qui_t"
 msgstr "Iz_hod"
 
-#: gnome-commander/src/user_actions.rs:1711
+#: gnome-commander/src/user_actions.rs:1693
 msgid "Toggle Selection"
 msgstr "Preklopi izbor"
 
-#: gnome-commander/src/user_actions.rs:1717
+#: gnome-commander/src/user_actions.rs:1699
 msgid "Toggle Selection and Move Down"
 msgstr "Preklopi izbor in premakni nižje"
 
-#: gnome-commander/src/user_actions.rs:1729
+#: gnome-commander/src/user_actions.rs:1711
 msgid "_Unselect All"
 msgstr "P_očisti vse"
 
-#: gnome-commander/src/user_actions.rs:1735
+#: gnome-commander/src/user_actions.rs:1717
 msgid "Select all _Files"
 msgstr "Izberi _vse datoteke"
 
-#: gnome-commander/src/user_actions.rs:1741
+#: gnome-commander/src/user_actions.rs:1723
 msgid "Unselect all Fi_les"
 msgstr "Počisti izbor vse_h datotek"
 
-#: gnome-commander/src/user_actions.rs:1747
+#: gnome-commander/src/user_actions.rs:1729
 msgid "Select With _Pattern"
 msgstr "Izberi z _vzorcem"
 
-#: gnome-commander/src/user_actions.rs:1753
+#: gnome-commander/src/user_actions.rs:1735
 msgid "Unselect With P_attern"
 msgstr "Počisti izbor z v_zorcem"
 
-#: gnome-commander/src/user_actions.rs:1759
+#: gnome-commander/src/user_actions.rs:1741
 msgid "_Invert Selection"
 msgstr "Preo_brni izbor"
 
-#: gnome-commander/src/user_actions.rs:1765
+#: gnome-commander/src/user_actions.rs:1747
 msgid "Select Files With Same _Extension"
 msgstr "Izberi datoteke z isto _pripono"
 
-#: gnome-commander/src/user_actions.rs:1771
+#: gnome-commander/src/user_actions.rs:1753
 msgid "Unselect Files With Same E_xtension"
 msgstr "Počisti izbor datotek z isto _pripono"
 
-#: gnome-commander/src/user_actions.rs:1777
+#: gnome-commander/src/user_actions.rs:1759
 msgid "_Compare Directories"
 msgstr "_Primerjava map"
 
-#: gnome-commander/src/user_actions.rs:1784
+#: gnome-commander/src/user_actions.rs:1766
 msgid "Cu_t"
 msgstr "I_zreži"
 
-#: gnome-commander/src/user_actions.rs:1802
+#: gnome-commander/src/user_actions.rs:1772
+msgid "_Copy"
+msgstr "_Kopiraj"
+
+#: gnome-commander/src/user_actions.rs:1778
+msgid "_Paste"
+msgstr "_Prilepi"
+
+#: gnome-commander/src/user_actions.rs:1784
 msgid "Copy _File Names"
 msgstr "Kopiraj imena _datotek"
 
-#: gnome-commander/src/user_actions.rs:1808
+#: gnome-commander/src/user_actions.rs:1790
 msgid "Copy File Paths"
 msgstr "Kopiraj poti datotek"
 
-#: gnome-commander/src/user_actions.rs:1814
+#: gnome-commander/src/user_actions.rs:1796
 msgid "Copy File URIs"
 msgstr "Kopiraj URI-je datotek"
 
-#: gnome-commander/src/user_actions.rs:1827
+#: gnome-commander/src/user_actions.rs:1809
 msgid "Open _Terminal"
 msgstr "Odpri _terminal"
 
-#: gnome-commander/src/user_actions.rs:1834
+#: gnome-commander/src/user_actions.rs:1816
 msgid "Show Device Buttons"
 msgstr "Pokaži gumbe naprav"
 
-#: gnome-commander/src/user_actions.rs:1840
+#: gnome-commander/src/user_actions.rs:1822
 msgid "Show Device List"
 msgstr "Pokaži seznam naprav"
 
-#: gnome-commander/src/user_actions.rs:1846
+#: gnome-commander/src/user_actions.rs:1828
 msgid "Show Toolbar"
 msgstr "Pokaži orodno vrstico"
 
-#: gnome-commander/src/user_actions.rs:1852
+#: gnome-commander/src/user_actions.rs:1834
 msgid "Show Buttonbar"
 msgstr "Pokaži funkcijske tipke"
 
-#: gnome-commander/src/user_actions.rs:1858
+#: gnome-commander/src/user_actions.rs:1840
 msgid "Show Command Line"
 msgstr "Pokaži ukazno vrstico"
 
-#: gnome-commander/src/user_actions.rs:1864
+#: gnome-commander/src/user_actions.rs:1846
 msgid "Show Directory History"
 msgstr "Pokaži zgodovino mape"
 
-#: gnome-commander/src/user_actions.rs:1870
+#: gnome-commander/src/user_actions.rs:1852
 msgid "Show Command Line History"
 msgstr "Pokaži zgodovino ukazne vrstice"
 
-#: gnome-commander/src/user_actions.rs:1876
+#: gnome-commander/src/user_actions.rs:1858
 msgid "Show Hidden Files"
 msgstr "Pokaži skrite datoteke"
 
-#: gnome-commander/src/user_actions.rs:1882
+#: gnome-commander/src/user_actions.rs:1864
 msgid "Show Backup Files"
 msgstr "Pokaži varnostne kopije"
 
-#: gnome-commander/src/user_actions.rs:1888
+#: gnome-commander/src/user_actions.rs:1870
 msgid "Hide Command Line Output When Inactive"
 msgstr "Skrij izhod ukazne vrstice ob nedejavnosti"
 
-#: gnome-commander/src/user_actions.rs:1894
+#: gnome-commander/src/user_actions.rs:1876
 msgid "Up one Directory"
 msgstr "Odpri mapo višje"
 
-#: gnome-commander/src/user_actions.rs:1900
+#: gnome-commander/src/user_actions.rs:1882
 msgid "Back to Oldest"
 msgstr "Nazaj na najstarejše"
 
-#: gnome-commander/src/user_actions.rs:1906
+#: gnome-commander/src/user_actions.rs:1888
 msgid "_Back"
 msgstr "_Nazaj"
 
-#: gnome-commander/src/user_actions.rs:1912
+#: gnome-commander/src/user_actions.rs:1894
 msgid "_Forward"
 msgstr "_Naprej"
 
-#: gnome-commander/src/user_actions.rs:1918
+#: gnome-commander/src/user_actions.rs:1900
 msgid "Forward to Latest"
 msgstr "Naprej na najnovejše"
 
-#: gnome-commander/src/user_actions.rs:1924
+#: gnome-commander/src/user_actions.rs:1906
 msgid "_Refresh"
 msgstr "_Osveži"
 
-#: gnome-commander/src/user_actions.rs:1930
+#: gnome-commander/src/user_actions.rs:1912
 msgid "_Equal Panel Size"
 msgstr "_Enako veliki plošči"
 
-#: gnome-commander/src/user_actions.rs:1936
+#: gnome-commander/src/user_actions.rs:1918
 msgid "_Maximize Panel Size"
 msgstr "_Razpni velikost plošče"
 
-#: gnome-commander/src/user_actions.rs:1942
+#: gnome-commander/src/user_actions.rs:1924
 msgid "Open Directory in the Left Panel"
 msgstr "Odpre mapo v levem podoknu"
 
-#: gnome-commander/src/user_actions.rs:1948
+#: gnome-commander/src/user_actions.rs:1930
 msgid "Open Directory in the Right Panel"
 msgstr "Odpre mapo v desnem podoknu"
 
-#: gnome-commander/src/user_actions.rs:1954
+#: gnome-commander/src/user_actions.rs:1936
 msgid "Open Directory in the Active Panel"
 msgstr "Odpre mapo v dejavnem podoknu"
 
-#: gnome-commander/src/user_actions.rs:1960
+#: gnome-commander/src/user_actions.rs:1942
 msgid "Open Directory in the Inactive Panel"
 msgstr "Odpre mapo v nedejavnem podoknu"
 
-#: gnome-commander/src/user_actions.rs:1966
+#: gnome-commander/src/user_actions.rs:1948
 msgid "Change to Directory"
 msgstr "Spremeni mapo"
 
-#: gnome-commander/src/user_actions.rs:1972
+#: gnome-commander/src/user_actions.rs:1954
 msgid "Home Directory"
 msgstr "Domača mapa"
 
-#: gnome-commander/src/user_actions.rs:1978
+#: gnome-commander/src/user_actions.rs:1960
 msgid "Root Directory"
 msgstr "Korenska mapa"
 
-#: gnome-commander/src/user_actions.rs:2002
+#: gnome-commander/src/user_actions.rs:1984
 msgid "Close Duplicate Tabs"
 msgstr "Zapri podvojene zavihke"
 
-#: gnome-commander/src/user_actions.rs:2008
+#: gnome-commander/src/user_actions.rs:1990
 msgid "Previous Tab"
 msgstr "Predhodni zavihek"
 
-#: gnome-commander/src/user_actions.rs:2014
+#: gnome-commander/src/user_actions.rs:1996
 msgid "Next Tab"
 msgstr "Naslednji zavihek"
 
-#: gnome-commander/src/user_actions.rs:2020
+#: gnome-commander/src/user_actions.rs:2002
 msgid "Open Directory in a New Tab"
 msgstr "Odpri mapo v novem zavihku"
 
-#: gnome-commander/src/user_actions.rs:2026
+#: gnome-commander/src/user_actions.rs:2008
 msgid "Open Directory in a New Tab (Inactive Panel)"
 msgstr "Odpri mapo v novem zavihku (nedejavna plošča)"
 
-#: gnome-commander/src/user_actions.rs:2032
+#: gnome-commander/src/user_actions.rs:2014
 msgid "Lock/Unlock tab"
 msgstr "Zakleni/odkleni zavihek"
 
-#: gnome-commander/src/user_actions.rs:2038
+#: gnome-commander/src/user_actions.rs:2020
 msgid "_Horizontal Orientation"
 msgstr "_Vodoravna postavitev"
 
-#: gnome-commander/src/user_actions.rs:2044
+#: gnome-commander/src/user_actions.rs:2026
 msgid "Show Main Menu"
 msgstr "Pokaži glavni meni"
 
-#: gnome-commander/src/user_actions.rs:2050
+#: gnome-commander/src/user_actions.rs:2032
 msgid "Move Up"
 msgstr "Premakni navzgor"
 
-#: gnome-commander/src/user_actions.rs:2056
+#: gnome-commander/src/user_actions.rs:2038
 msgid "Move Down"
 msgstr "Premakni navzdol"
 
-#: gnome-commander/src/user_actions.rs:2062
+#: gnome-commander/src/user_actions.rs:2044
 msgid "Reset Column _Width"
 msgstr "Ponastavi _širino stolpca"
 
-#: gnome-commander/src/user_actions.rs:2068
+#: gnome-commander/src/user_actions.rs:2050
 msgid "Apply Column _Options to all Tabs"
 msgstr "Uveljavi _možnosti stolpca na vseh zavihkih"
 
-#: gnome-commander/src/user_actions.rs:2074
+#: gnome-commander/src/user_actions.rs:2056
 msgid "Show File Menu"
 msgstr "Pokaži meni Datoteka"
 
-#: gnome-commander/src/user_actions.rs:2080
+#: gnome-commander/src/user_actions.rs:2062
 msgid "Show List Menu"
 msgstr "Pokaži meni Seznam"
 
-#: gnome-commander/src/user_actions.rs:2086
+#: gnome-commander/src/user_actions.rs:2068
 msgid "Switch to Opposite Panel"
 msgstr "Preklopi na nasprotni pult"
 
-#: gnome-commander/src/user_actions.rs:2092
+#: gnome-commander/src/user_actions.rs:2074
 msgid "Swap Panels"
 msgstr "Zamenjaj plošče"
 
-#: gnome-commander/src/user_actions.rs:2098
+#: gnome-commander/src/user_actions.rs:2080
 msgid "Show Panel Size Selector"
 msgstr "Prikaži izbirnik velikosti plošče"
 
-#: gnome-commander/src/user_actions.rs:2110
+#: gnome-commander/src/user_actions.rs:2092
 msgid "Calculate Size for all Directories"
 msgstr "Izračunaj velikost vseh map"
 
-#: gnome-commander/src/user_actions.rs:2116
+#: gnome-commander/src/user_actions.rs:2098
 msgid "Sort by Name"
 msgstr "Ime države"
 
-#: gnome-commander/src/user_actions.rs:2122
+#: gnome-commander/src/user_actions.rs:2104
 msgid "Sort by Extension"
 msgstr "Razvrsti po končnici"
 
-#: gnome-commander/src/user_actions.rs:2128
+#: gnome-commander/src/user_actions.rs:2110
 msgid "Sort by Date"
 msgstr "Razvrsti po datumu"
 
-#: gnome-commander/src/user_actions.rs:2134
+#: gnome-commander/src/user_actions.rs:2116
 msgid "Sort by Size"
 msgstr "Razvrsti po velikosti"
 
-#: gnome-commander/src/user_actions.rs:2140
+#: gnome-commander/src/user_actions.rs:2122
 msgid "Sort by Permissions"
 msgstr "Razvsti po dovoljenjih"
 
-#: gnome-commander/src/user_actions.rs:2146
+#: gnome-commander/src/user_actions.rs:2128
 msgid "Sort by Owner"
 msgstr "Razvrsti po lastniku"
 
-#: gnome-commander/src/user_actions.rs:2152
+#: gnome-commander/src/user_actions.rs:2134
 msgid "Sort by Group"
 msgstr "Razvrsti po skupini"
 
-#: gnome-commander/src/user_actions.rs:2159
+#: gnome-commander/src/user_actions.rs:2141
 msgid "_Bookmark This Directory…"
 msgstr "_Ustvari zaznamek mape …"
 
-#: gnome-commander/src/user_actions.rs:2165
+#: gnome-commander/src/user_actions.rs:2147
 msgid "_Manage Bookmarks…"
 msgstr "_Upravljaj zaznamke …"
 
-#: gnome-commander/src/user_actions.rs:2177
+#: gnome-commander/src/user_actions.rs:2159
 msgid "Show Bookmarks for Current Device"
 msgstr "Pokaži zaznamke trenutne naprave"
 
-#: gnome-commander/src/user_actions.rs:2184
+#: gnome-commander/src/user_actions.rs:2166
 msgid "_Options…"
 msgstr "_Možnosti …"
 
-#: gnome-commander/src/user_actions.rs:2190
+#: gnome-commander/src/user_actions.rs:2172
 msgid "_Keyboard Shortcuts…"
 msgstr "_Tipkovne bližnjice …"
 
-#: gnome-commander/src/user_actions.rs:2197
+#: gnome-commander/src/user_actions.rs:2179
 msgid "_Remote Server…"
 msgstr "_Oddaljeni strežnik …"
 
-#: gnome-commander/src/user_actions.rs:2203
+#: gnome-commander/src/user_actions.rs:2185
 msgid "_New Connection…"
 msgstr "_Nova povezava …"
 
-#: gnome-commander/src/user_actions.rs:2209
+#: gnome-commander/src/user_actions.rs:2191
 msgid "Set Connection"
 msgstr "Nastavi povezavo"
 
-#: gnome-commander/src/user_actions.rs:2217
+#: gnome-commander/src/user_actions.rs:2199
 msgid "Connect to First Remote Server"
 msgstr "Poveži se s prvim oddaljenim strežnikom"
 
-#: gnome-commander/src/user_actions.rs:2223
+#: gnome-commander/src/user_actions.rs:2205
 msgid "Change Left Connection"
 msgstr "Spremeni povezavo na levi"
 
-#: gnome-commander/src/user_actions.rs:2229
+#: gnome-commander/src/user_actions.rs:2211
 msgid "Change Right Connection"
 msgstr "Spremeni povezavo na desni"
 
-#: gnome-commander/src/user_actions.rs:2235
+#: gnome-commander/src/user_actions.rs:2217
 msgid "Close Connection"
 msgstr "Zapri povezavo"
 
-#: gnome-commander/src/user_actions.rs:2241
+#: gnome-commander/src/user_actions.rs:2223
 msgid "Drop Connection"
 msgstr "Prekini povezavo"
 
-#: gnome-commander/src/user_actions.rs:2248
+#: gnome-commander/src/user_actions.rs:2230
 msgid "_Configure Plugins…"
 msgstr "_Prilagodi vstavke …"
 
-#: gnome-commander/src/user_actions.rs:2261
+#: gnome-commander/src/user_actions.rs:2243
 msgid "_Documentation"
 msgstr "_Dokumentacija"
 
-#: gnome-commander/src/user_actions.rs:2273
+#: gnome-commander/src/user_actions.rs:2255
 msgid "Gnome Commander on the _Web"
 msgstr "Program Gnome Commander na _spletu"
 
-#: gnome-commander/src/user_actions.rs:2279
+#: gnome-commander/src/user_actions.rs:2261
 msgid "Report a _Problem"
 msgstr "Prijavi _težavo"
 
-#: gnome-commander/src/user_actions.rs:2285
+#: gnome-commander/src/user_actions.rs:2267
 msgid "_About"
 msgstr "_O Programu"
 
-#: gnome-commander/src/user_actions.rs:2292
+#: gnome-commander/src/user_actions.rs:2274
 msgid "Jump to Panels"
 msgstr "Skoči na pulte"
 
-#: gnome-commander/src/user_actions.rs:2298
+#: gnome-commander/src/user_actions.rs:2280
 msgid "Jump to Command Line"
 msgstr "Skoči v ukazno vrstico"
 
-#: gnome-commander/src/user_actions.rs:2304
+#: gnome-commander/src/user_actions.rs:2286
 msgid "Jump to Command Output"
 msgstr "Skoči na izhod ukaza"
 
-#: gnome-commander/src/user_actions.rs:2310
+#: gnome-commander/src/user_actions.rs:2292
 msgid "Clear Command Line"
 msgstr "Počisti ukazno vrstico"
 
-#: gnome-commander/src/user_actions.rs:2322
+#: gnome-commander/src/user_actions.rs:2304
 msgid "Run in _Terminal"
 msgstr "Izvedi v _terminalu"
 
-#: gnome-commander/src/user_actions.rs:2328
+#: gnome-commander/src/user_actions.rs:2310
 msgid "Run _Ignoring Output"
 msgstr "Izvedi _ob prezrtju izhoda"
 
-#: gnome-commander/src/user_actions.rs:2334
+#: gnome-commander/src/user_actions.rs:2316
 msgid "Open Current File"
 msgstr "Odpre trenutno datoteko"
 
-#: gnome-commander/src/user_actions.rs:2340
+#: gnome-commander/src/user_actions.rs:2322
 msgid "Add Current Directory to Command Line"
 msgstr "Dodaj trenutno mapo v ukazno vrstico"
 
-#: gnome-commander/src/user_actions.rs:2346
+#: gnome-commander/src/user_actions.rs:2328
 msgid "Add Current File Name to Command Line"
 msgstr "Dodaj ime trenutne datoteke v ukazno vrstico"
 
-#: gnome-commander/src/user_actions.rs:2352
+#: gnome-commander/src/user_actions.rs:2334
 msgid "Add Current File Path to Command Line"
 msgstr "Dodaj pot trenutne datoteke v ukazno vrstico"
 
-#: gnome-commander/src/utils.rs:106
+#: gnome-commander/src/utils.rs:108
 msgid "Cannot create a temporary file."
 msgstr "Začasne datoteke ni mogoče ustvariti."
 
-#: gnome-commander/src/utils.rs:290
+#: gnome-commander/src/utils.rs:307
 #, rust-format
 msgid "There was an error while opening help uri {uri}."
 msgstr "Pri odpiranju uri {uri} za vsebino pomoči je prišlo do napake."
 
-#: gnome-commander/src/utils.rs:391
+#: gnome-commander/src/utils.rs:408
 #, rust-format
 msgid "{} PiB"
 msgid_plural "{} PiB"
@@ -4877,7 +4830,7 @@ msgstr[1] "{} PiB"
 msgstr[2] "{} PiB"
 msgstr[3] "{} PiB"
 
-#: gnome-commander/src/utils.rs:394
+#: gnome-commander/src/utils.rs:411
 #, rust-format
 msgid "{} TiB"
 msgid_plural "{} TiB"
@@ -4886,7 +4839,7 @@ msgstr[1] "{} PiB"
 msgstr[2] "{} PiB"
 msgstr[3] "{} PiB"
 
-#: gnome-commander/src/utils.rs:397
+#: gnome-commander/src/utils.rs:414
 #, rust-format
 msgid "{} GiB"
 msgid_plural "{} GiB"
@@ -4895,7 +4848,7 @@ msgstr[1] "{} PiB"
 msgstr[2] "{} PiB"
 msgstr[3] "{} PiB"
 
-#: gnome-commander/src/utils.rs:400
+#: gnome-commander/src/utils.rs:417
 #, rust-format
 msgid "{} MiB"
 msgid_plural "{} MiB"
@@ -4904,7 +4857,7 @@ msgstr[1] "{} MiB"
 msgstr[2] "{} MiB"
 msgstr[3] "{} MiB"
 
-#: gnome-commander/src/utils.rs:403
+#: gnome-commander/src/utils.rs:420
 #, rust-format
 msgid "{} KiB"
 msgid_plural "{} KiB"
@@ -4913,7 +4866,7 @@ msgstr[1] "{} KiB"
 msgstr[2] "{} KiB"
 msgstr[3] "{} KiB"
 
-#: gnome-commander/src/utils.rs:406 gnome-commander/src/utils.rs:417 gnome-commander/src/utils.rs:421
+#: gnome-commander/src/utils.rs:423 gnome-commander/src/utils.rs:434 gnome-commander/src/utils.rs:438
 #, rust-format
 msgid "{} byte"
 msgid_plural "{} bytes"
@@ -4922,7 +4875,7 @@ msgstr[1] "{} bajt"
 msgstr[2] "{} bajta"
 msgstr[3] "{} bajti"
 
-#: gnome-commander/src/utils.rs:570
+#: gnome-commander/src/utils.rs:587
 msgid "Closing of a file enumerator failed"
 msgstr "Zapiranje oštevilčevalnika datotek ni uspelo"
 
@@ -7187,11 +7140,11 @@ msgstr "Vstavek za pridobivanje metapodatkov iz slik."
 msgid "Python3 package exifread has to be installed on your system for this plugin to work."
 msgstr "Da ta vstavek deluje, mora biti na vašem sistemu nameščen paket exifread."
 
-#: plugins/image-metadata.py:1116
+#: plugins/image-metadata.py:1117
 msgid "Required exifread module not found. Please install exifread for Python3 on your system."
 msgstr "Zahtevani modul exifread ni bil najden. Namestite exifread za Python3 na svoj sistem."
 
-#: plugins/image-metadata.py:1162 plugins/image-metadata.py:1172
+#: plugins/image-metadata.py:1176 plugins/image-metadata.py:1186
 msgid "EXIF"
 msgstr "EXIF"
 
@@ -8230,6 +8183,6 @@ msgstr "Paket mutagen za Python3 mora biti nameščen na vašem sistemu, da ta v
 msgid "Required mutagen module not found. Please install mutagen for Python3 on your system."
 msgstr "Zahtevani modul mutagen ni najden. Namestite mutagen za Python3 na svoj sistem."
 
-#: plugins/plugin_helper.py:224 plugins/plugin_helper.py:231
+#: plugins/plugin_helper.py:222 plugins/plugin_helper.py:229
 msgid "Unsupported application protocol"
 msgstr "Nepodprti protokol programa"
