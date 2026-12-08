@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use crate::{
+    command_line::{CommandLine, CommandLineInput, CommandLineOutput},
     connection::{Connection, ConnectionExt, list::ConnectionList, remote::ConnectionRemote},
     dir::Directory,
     file::{File, FileOps},
@@ -20,9 +21,20 @@ use crate::{
     user_actions::{BookmarkActionVariant, PluginActionVariant, UserAction},
     utils::{ErrorMessage, MenuBuilderExt, sleep},
 };
+use component_framework::prelude::*;
 use gettextrs::gettext;
 use gtk::{gdk, gio, glib, graphene, prelude::*, subclass::prelude::*};
-use std::{cell::RefCell, ffi::OsString, path::Path, rc::Rc};
+use std::{
+    cell::RefCell,
+    collections::HashMap,
+    ffi::OsString,
+    path::{Path, PathBuf},
+    rc::Rc,
+    sync::{
+        RwLock,
+        atomic::{AtomicUsize, Ordering},
+    },
+};
 
 #[derive(Debug, Default, Copy, Clone, PartialEq, Eq, glib::ValueDelegate)]
 #[value_delegate(from = u32)]
@@ -65,26 +77,28 @@ impl From<u32> for ExecutionTarget {
 pub mod imp {
     use super::*;
     use crate::{
-        command_line::CommandLine,
         dir::Directory,
         options::{FiltersOptions, utils::remember_window_state},
         pwd::uid,
         utils::get_modifiers_state,
     };
-    use std::{cell::Cell, path::PathBuf, time::Duration};
+    use std::{cell::Cell, time::Duration};
 
     #[derive(glib::Properties)]
     #[properties(wrapper_type = super::MainWindow)]
     pub struct MainWindow {
+        // Used to communicate with the main window parts already converted to the component framework.
+        pub(super) execution_results:
+            Rc<RwLock<HashMap<usize, async_channel::Sender<Option<ErrorMessage>>>>>,
+        pub(super) component_channel: ComponentSender<MainWindowComponent>,
+
         menubar: gtk::PopoverMenuBar,
 
         toolbar: gtk::Box,
         con_drop: gtk::Button,
         con_drop_image: gtk::Image,
         toolbar_sep: gtk::Separator,
-        cmdline_paned: gtk::Paned,
-        #[property(get)]
-        pub cmdline: CommandLine,
+        pub(super) cmdline_paned: gtk::Paned,
         buttonbar: gtk::Box,
         buttonbar_sep: gtk::Separator,
         view_btn: gtk::Button,
@@ -148,15 +162,39 @@ pub mod imp {
         fn new() -> Self {
             let (con_drop, con_drop_image) = build_con_drop_button();
 
-            let cmdline = CommandLine::new();
+            let mut component = MainWindowComponent::default().build();
+            let component_channel = component.sender().clone();
+            let execution_results = Rc::new(RwLock::new(HashMap::<
+                usize,
+                async_channel::Sender<Option<ErrorMessage>>,
+            >::new()));
+            let execution_results_cloned = execution_results.clone();
+            glib::spawn_future_local(async move {
+                while let Ok((id, result)) = component.receive().await {
+                    let sender = execution_results_cloned.write().unwrap().remove(&id);
+                    if let Some(sender) = sender {
+                        let _ = sender.send(result).await;
+                    }
+                }
+            });
 
             let file_selector_left = FileSelector::new();
-            file_selector_left.set_command_line(Some(&cmdline));
+            file_selector_left.connect_cmdline_append(forward!(|_, text| component_channel.input(
+                MainWindowComponentInput::CommandLineMessage(CommandLineInput::AppendText(
+                    text.to_owned()
+                ))
+            )));
 
             let file_selector_right = FileSelector::new();
-            file_selector_right.set_command_line(Some(&cmdline));
+            file_selector_right.connect_cmdline_append(forward!(|_, text| component_channel
+                .input(MainWindowComponentInput::CommandLineMessage(
+                    CommandLineInput::AppendText(text.to_owned())
+                ))));
 
             Self {
+                execution_results,
+                component_channel,
+
                 menubar: gtk::PopoverMenuBar::builder().build(),
 
                 toolbar: gtk::Box::builder()
@@ -185,7 +223,6 @@ pub mod imp {
                     .shrink_start_child(false)
                     .shrink_end_child(false)
                     .build(),
-                cmdline,
                 buttonbar: gtk::Box::builder()
                     .orientation(gtk::Orientation::Horizontal)
                     .css_classes(["buttonbar"])
@@ -223,6 +260,9 @@ pub mod imp {
             self.parent_constructed();
 
             let mw = self.obj();
+
+            self.component_channel
+                .input(MainWindowComponentInput::SetMainWindow(mw.clone()));
 
             self.handle_plugin_host_requests();
 
@@ -366,48 +406,7 @@ pub mod imp {
             ));
             self.paned.add_controller(paned_click_gesture);
 
-            self.cmdline.connect_lose_focus(glib::clone!(
-                #[weak]
-                mw,
-                move |_| mw.focus_file_lists()
-            ));
-            self.cmdline.connect_change_directory(glib::clone!(
-                #[weak(rename_to = imp)]
-                self,
-                move |_, dir| imp.on_cmdline_change_directory(dir)
-            ));
-            self.cmdline.connect_execute(glib::clone!(
-                #[weak]
-                mw,
-                move |_, command, target| {
-                    let command = command.to_owned();
-                    glib::spawn_future_local(async move {
-                        mw.execute_command_with_message(&command, target).await;
-                    });
-                }
-            ));
-
-            mw.bind_property("command-line-visible", &self.cmdline, "visible")
-                .sync_create()
-                .build();
             self.cmdline_paned.set_start_child(Some(&self.paned));
-            self.cmdline_paned.set_end_child(Some(&self.cmdline));
-
-            self.cmdline.connect_output_autohide(glib::clone!(
-                #[weak]
-                vbox,
-                #[weak(rename_to = cmdline_paned)]
-                self.cmdline_paned,
-                move |this, autohide| {
-                    if autohide && this.parent().as_ref() == Some(cmdline_paned.upcast_ref()) {
-                        cmdline_paned.set_end_child(gtk::Widget::NONE);
-                        vbox.insert_child_after(this, Some(&cmdline_paned));
-                    } else if !autohide && this.parent().as_ref() == Some(vbox.upcast_ref()) {
-                        vbox.remove(this);
-                        cmdline_paned.set_end_child(Some(this));
-                    }
-                }
-            ));
 
             self.create_buttonbar();
             mw.bind_property("buttonbar-visible", &self.buttonbar, "visible")
@@ -513,10 +512,6 @@ pub mod imp {
             options
                 .command_line_autohide_output
                 .bind(&*mw, "cmdline-autohide-output")
-                .build();
-            options
-                .command_line_autohide_output
-                .bind(&self.cmdline, "autohide-output")
                 .build();
 
             let command_line_split = options.command_line_split.get();
@@ -817,7 +812,7 @@ pub mod imp {
             self.obj().focus_file_lists();
         }
 
-        fn on_cmdline_change_directory(&self, dest_dir: &str) {
+        pub(super) fn on_cmdline_change_directory(&self, dest_dir: &str) {
             let file_selector = self.obj().file_selector(FileSelectorID::Active);
             let file_list = file_selector.file_list();
 
@@ -935,7 +930,8 @@ pub mod imp {
                 .file_list()
                 .directory()
                 .display_path();
-            self.cmdline.set_directory(&directory);
+            self.component_channel
+                .input(MainWindowComponentInput::CommandLineSetCwd(directory));
         }
     }
 
@@ -1173,25 +1169,6 @@ impl MainWindow {
         options.file_list_tabs.set(tabs)
     }
 
-    pub fn load_command_line_history(&self, options: &GeneralOptions) {
-        self.imp()
-            .cmdline
-            .set_max_history_size(options.command_line_history_length.get() as usize);
-        self.imp()
-            .cmdline
-            .set_history(&options.command_line_history.get());
-    }
-
-    pub fn save_command_line_history(&self, options: &GeneralOptions) -> WriteResult {
-        if options.save_command_line_history_on_exit.get() {
-            options
-                .command_line_history
-                .set(self.imp().cmdline.history())
-        } else {
-            options.command_line_history.set(&[])
-        }
-    }
-
     pub fn save_state(&self) -> WriteResult {
         let options = GeneralOptions::instance();
 
@@ -1200,7 +1177,9 @@ impl MainWindow {
             options.save_dirs_on_exit.get(),
             options.save_directory_history_on_exit.get(),
         )?;
-        self.save_command_line_history(&options)?;
+        if !options.save_command_line_history_on_exit.get() {
+            options.command_line_history.set(&[])?;
+        }
 
         gio::Settings::sync();
 
@@ -1259,39 +1238,46 @@ impl MainWindow {
         }
     }
 
+    pub fn cmdline_message(&self, msg: CommandLineInput) {
+        self.imp()
+            .component_channel
+            .input(MainWindowComponentInput::CommandLineMessage(msg));
+    }
+
     pub async fn execute_command(
         &self,
         command: &str,
-        mut target: ExecutionTarget,
+        target: ExecutionTarget,
     ) -> Result<(), ErrorMessage> {
-        let file_list = self.file_selector(FileSelectorID::Active).file_list();
+        static MAX_ID: AtomicUsize = AtomicUsize::new(0);
 
+        let file_list = self.file_selector(FileSelectorID::Active).file_list();
         let working_directory = file_list.directory().local_path();
 
-        if target == ExecutionTarget::AnyTerminal {
-            target = if self.imp().cmdline.terminal_available() {
-                ExecutionTarget::EmbeddedTerminal
-            } else {
-                ExecutionTarget::ExternalTerminal
-            };
-        }
+        let id = MAX_ID.fetch_add(1, Ordering::SeqCst);
 
-        if target == ExecutionTarget::EmbeddedTerminal {
-            let cmdline = &self.imp().cmdline;
-            if !cmdline.terminal_available() {
-                return Err(ErrorMessage::brief(gettext("Embedded terminal is busy")));
-            }
-            cmdline
-                .exec(working_directory.as_deref(), command)
-                .await
-                .map_err(|error| ErrorMessage::with_error(gettext("Failed starting shell"), &error))
-        } else {
-            run_command_indir(
-                working_directory.as_deref(),
-                &OsString::from(command),
-                target == ExecutionTarget::ExternalTerminal,
-            )
-            .map_err(SpawnError::into_message)
+        let (sender, receiver) = async_channel::bounded(1);
+        self.imp()
+            .execution_results
+            .write()
+            .unwrap()
+            .insert(id, sender);
+        self.imp()
+            .component_channel
+            .input(MainWindowComponentInput::ExecuteCommand(
+                id,
+                working_directory,
+                command.to_owned(),
+                target,
+            ));
+
+        match receiver.recv().await {
+            Ok(None) => Ok(()),
+            Ok(Some(error)) => Err(error),
+            Err(error) => Err(ErrorMessage::new(
+                "Receiving execution result failed",
+                Some(&error.to_string()),
+            )),
         }
     }
 
@@ -1357,6 +1343,173 @@ impl MainWindow {
         if let Some(handle_rect) = self.imp().paned.handle_rect() {
             self.imp().show_slide_popup_at(&handle_rect.center());
         }
+    }
+}
+
+#[derive(Debug)]
+struct MainWindowComponentView {
+    cmdline: <CommandLine as Component>::Root,
+}
+
+#[derive(Debug)]
+enum MainWindowComponentInput {
+    SetMainWindow(MainWindow),
+    CommandLineOutput(CommandLineOutput),
+    CommandLineMessage(CommandLineInput),
+    CommandLineSetCwd(String),
+    ExecuteCommand(usize, Option<PathBuf>, String, ExecutionTarget),
+}
+
+// This contains parts of the main window already converted to the component framework.
+#[derive(Debug, Default)]
+struct MainWindowComponent {
+    main_window: Option<MainWindow>,
+    cmdline: ComponentController<CommandLine>,
+    current_exec_id: usize,
+}
+
+impl Component for MainWindowComponent {
+    type View = MainWindowComponentView;
+    type Input = MainWindowComponentInput;
+    type Output = (usize, Option<ErrorMessage>);
+    type Root = <CommandLine as Component>::Root;
+
+    fn init(&mut self, sender: &ComponentSender<Self>) -> Self::View {
+        MainWindowComponentView {
+            cmdline: self
+                .cmdline
+                .attach(sender, Self::Input::CommandLineOutput)
+                .clone(),
+        }
+    }
+
+    fn root<'a>(&self, view: &'a Self::View) -> &'a Self::Root {
+        &view.cmdline
+    }
+
+    async fn update(
+        &mut self,
+        msg: Self::Input,
+        sender: &ComponentSender<Self>,
+        view: &mut Self::View,
+    ) {
+        match msg {
+            Self::Input::SetMainWindow(main_window) => {
+                main_window
+                    .bind_property("command-line-visible", &view.cmdline, "visible")
+                    .sync_create()
+                    .build();
+                main_window
+                    .imp()
+                    .cmdline_paned
+                    .set_end_child(Some(&view.cmdline));
+                self.main_window = Some(main_window);
+            }
+            Self::Input::CommandLineOutput(msg) => match msg {
+                CommandLineOutput::LoseFocus => {
+                    if let Some(main_window) = self.main_window.as_ref() {
+                        main_window.focus_file_lists();
+                    }
+                }
+                CommandLineOutput::ChangeDirectory(directory) => {
+                    if let Some(main_window) = self.main_window.as_ref() {
+                        main_window.imp().on_cmdline_change_directory(&directory);
+                    }
+                }
+                CommandLineOutput::Execute(command, target) => {
+                    if let Some(main_window) = self.main_window.clone() {
+                        glib::spawn_future_local(async move {
+                            main_window
+                                .execute_command_with_message(&command, target)
+                                .await;
+                        });
+                    }
+                }
+                CommandLineOutput::OutputAutohide(autohide) => {
+                    if let Some(main_window) = self.main_window.as_ref()
+                        && let paned = &main_window.imp().cmdline_paned
+                        && let Some(vbox) = paned.parent().and_downcast::<gtk::Box>()
+                    {
+                        if autohide && view.cmdline.parent().as_ref() == Some(paned.upcast_ref()) {
+                            paned.set_end_child(gtk::Widget::NONE);
+                            vbox.insert_child_after(&view.cmdline, Some(paned));
+                        } else if !autohide
+                            && view.cmdline.parent().as_ref() == Some(vbox.upcast_ref())
+                        {
+                            let focused = gtk::Root::focus(main_window.upcast_ref())
+                                .filter(|focused| focused.is_ancestor(&view.cmdline));
+                            let selection = focused
+                                .and_downcast_ref::<gtk::Text>()
+                                .map(|entry| (entry.position(), entry.selection_bound()));
+
+                            vbox.remove(&view.cmdline);
+                            paned.set_end_child(Some(&view.cmdline));
+
+                            // Restore focus and selection if necessary
+                            if let Some(focused) = focused {
+                                focused.grab_focus();
+                                if let Some(focused) = focused.downcast_ref::<gtk::Text>()
+                                    && let Some((start, end)) = selection
+                                {
+                                    focused.select_region(start, end);
+                                }
+                            }
+                        }
+                    }
+                }
+                CommandLineOutput::ExecDone(result) => {
+                    let result = result.map(|error| {
+                        ErrorMessage::with_error(gettext("Failed starting shell"), &error)
+                    });
+                    sender.output((self.current_exec_id, result));
+                }
+            },
+            Self::Input::CommandLineMessage(msg) => {
+                if view.cmdline.is_visible() {
+                    self.cmdline.send(msg);
+                }
+            }
+            Self::Input::CommandLineSetCwd(directory) => {
+                self.cmdline.send(CommandLineInput::SetCwd(directory));
+            }
+            Self::Input::ExecuteCommand(id, working_directory, command, mut target) => {
+                if target == ExecutionTarget::AnyTerminal {
+                    target = if view.cmdline.is_visible() && !self.cmdline.terminal_busy() {
+                        ExecutionTarget::EmbeddedTerminal
+                    } else {
+                        ExecutionTarget::ExternalTerminal
+                    };
+                }
+
+                if target == ExecutionTarget::EmbeddedTerminal {
+                    if !view.cmdline.is_visible() || self.cmdline.terminal_busy() {
+                        sender.output((
+                            id,
+                            Some(ErrorMessage::brief(gettext("Embedded terminal is busy"))),
+                        ));
+                        return;
+                    }
+                    self.current_exec_id = id;
+                    self.cmdline
+                        .send(CommandLineInput::ExecInTerminal(working_directory, command));
+                } else {
+                    sender.output((
+                        id,
+                        run_command_indir(
+                            working_directory.as_deref(),
+                            &OsString::from(command),
+                            target == ExecutionTarget::ExternalTerminal,
+                        )
+                        .err()
+                        .map(SpawnError::into_message),
+                    ));
+                }
+            }
+        }
+    }
+
+    async fn handle_subcomponents(&mut self) {
+        self.cmdline.handle_incoming().await
     }
 }
 

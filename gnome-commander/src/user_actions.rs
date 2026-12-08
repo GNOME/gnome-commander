@@ -5,6 +5,7 @@
 
 use crate::{
     advanced_rename::advanced_rename_dialog_show,
+    command_line::CommandLineInput,
     config::{PACKAGE_BUGREPORT, PACKAGE_NAME, PACKAGE_REVISION, PACKAGE_URL, PACKAGE_VERSION},
     connection::{
         Connection, ConnectionExt,
@@ -740,10 +741,7 @@ async fn view_dir_history(main_win: MainWindow) {
 }
 
 async fn view_cmdline_history(main_win: MainWindow) {
-    let cmdline = main_win.cmdline();
-    if cmdline.is_visible() {
-        cmdline.show_history();
-    }
+    main_win.cmdline_message(CommandLineInput::ShowHistory);
 }
 
 async fn view_up(main_win: MainWindow) {
@@ -1283,48 +1281,33 @@ async fn go_to_panels(main_win: MainWindow) {
 }
 
 async fn go_to_cmdline(main_win: MainWindow) {
-    let cmdline = main_win.cmdline();
-    if cmdline.is_visible() {
-        cmdline.grab_focus();
-    }
+    main_win.cmdline_message(CommandLineInput::Focus);
 }
 
 async fn go_to_terminal(main_win: MainWindow) {
-    let cmdline = main_win.cmdline();
-    if cmdline.is_visible() {
-        cmdline.terminal().grab_focus();
-    }
+    main_win.cmdline_message(CommandLineInput::FocusTerminal);
 }
 
 async fn clear_cmdline(main_win: MainWindow) {
-    let cmdline = main_win.cmdline();
-    if cmdline.is_visible() {
-        cmdline.set_text("");
-        if RootExt::focus(&main_win).is_some_and(|focus| focus.is_ancestor(&cmdline)) {
-            main_win.focus_file_lists();
-        }
-    }
+    main_win.cmdline_message(CommandLineInput::Clear);
 }
 
 async fn cmdline_run_embedded(main_win: MainWindow) {
-    let cmdline = main_win.cmdline();
-    if cmdline.is_visible() {
-        cmdline.process_command(ExecutionTarget::EmbeddedTerminal);
-    }
+    main_win.cmdline_message(CommandLineInput::ProcessCommand(
+        ExecutionTarget::EmbeddedTerminal,
+    ));
 }
 
 async fn cmdline_run_external(main_win: MainWindow) {
-    let cmdline = main_win.cmdline();
-    if cmdline.is_visible() {
-        cmdline.process_command(ExecutionTarget::ExternalTerminal);
-    }
+    main_win.cmdline_message(CommandLineInput::ProcessCommand(
+        ExecutionTarget::ExternalTerminal,
+    ));
 }
 
 async fn cmdline_run_nocapture(main_win: MainWindow) {
-    let cmdline = main_win.cmdline();
-    if cmdline.is_visible() {
-        cmdline.process_command(ExecutionTarget::Background);
-    }
+    main_win.cmdline_message(CommandLineInput::ProcessCommand(
+        ExecutionTarget::Background,
+    ));
 }
 
 async fn open_file(main_win: MainWindow) {

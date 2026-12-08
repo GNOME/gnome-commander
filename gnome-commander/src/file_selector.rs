@@ -29,7 +29,6 @@ use std::{
 mod imp {
     use super::*;
     use crate::{
-        command_line::CommandLine,
         connection::{device::ConnectionDevice, smb::ConnectionSmb},
         connection_bar::ConnectionBar,
         dialogs::manage_bookmarks_dialog::bookmark_directory,
@@ -58,9 +57,6 @@ mod imp {
         pub notebook: gtk::Notebook,
         pub info_label: gtk::Label,
         pub(super) quick_search_box: gtk::Box,
-
-        #[property(get, set, nullable)]
-        pub command_line: RefCell<Option<CommandLine>>,
 
         #[property(get, set = Self::set_always_show_tabs)]
         always_show_tabs: Cell<bool>,
@@ -206,8 +202,6 @@ mod imp {
                 quick_search_box: gtk::Box::builder()
                     .orientation(gtk::Orientation::Vertical)
                     .build(),
-
-                command_line: Default::default(),
 
                 always_show_tabs: Default::default(),
                 active: Default::default(),
@@ -363,6 +357,9 @@ mod imp {
                     glib::subclass::Signal::builder("activate-request").build(),
                     glib::subclass::Signal::builder("execute-file")
                         .param_types([File::static_type()])
+                        .build(),
+                    glib::subclass::Signal::builder("cmdline-append")
+                        .param_types([String::static_type()])
                         .build(),
                 ]
             })
@@ -698,10 +695,7 @@ impl FileSelector {
             #[weak(rename_to = this)]
             self,
             move |_, text| {
-                if let Some(command_line) = this.command_line().filter(|cl| cl.is_visible()) {
-                    command_line.append_text(text);
-                    command_line.grab_focus();
-                }
+                this.emit_by_name::<()>("cmdline-append", &[&text]);
             }
         ));
         fl.connect_list_clicked(glib::clone!(
@@ -1146,6 +1140,17 @@ impl FileSelector {
             "execute-file",
             false,
             glib::closure_local!(move |this: &Self, file: File| { (callback)(this, file) }),
+        )
+    }
+
+    pub fn connect_cmdline_append<F>(&self, callback: F) -> glib::SignalHandlerId
+    where
+        F: Fn(&Self, &str) + 'static,
+    {
+        self.connect_closure(
+            "cmdline-append",
+            false,
+            glib::closure_local!(move |this, text| { (callback)(this, text) }),
         )
     }
 

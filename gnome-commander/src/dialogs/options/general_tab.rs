@@ -207,7 +207,7 @@ impl GeneralTab {
             .orientation(gtk::Orientation::Vertical)
             .spacing(6)
             .build();
-        vbox.append(&create_category(&gettext("Save on exit"), &save_on_exit));
+        vbox.append(&create_category(&gettext("Save state"), &save_on_exit));
         let save_dirs = gtk::CheckButton::builder()
             .label(gettext("Directories"))
             .build();
@@ -219,7 +219,7 @@ impl GeneralTab {
             .build();
         save_on_exit.append(&save_dir_history);
         let save_cmdline_history = gtk::CheckButton::builder()
-            .label(gettext("Commandline history"))
+            .label(gettext("Command line history"))
             .build();
         save_on_exit.append(&save_cmdline_history);
         let save_search_history = gtk::CheckButton::builder()
