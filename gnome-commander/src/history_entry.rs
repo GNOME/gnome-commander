@@ -3,17 +3,19 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+use crate::options::types::StrvOption;
 use gtk::{gdk, glib, prelude::*, subclass::prelude::*};
 
 mod imp {
     use super::*;
-    use std::cell::Cell;
+    use std::cell::{Cell, RefCell};
 
     pub struct HistoryEntry {
         pub selection: gtk::SingleSelection,
         pub popover: gtk::Popover,
         pub history: gtk::StringList,
         pub max_history_size: Cell<usize>,
+        pub option: RefCell<Option<StrvOption>>,
     }
 
     #[glib::object_subclass]
@@ -32,6 +34,7 @@ mod imp {
                     .build(),
                 history,
                 max_history_size: Cell::new(16),
+                option: Default::default(),
             }
         }
     }
@@ -147,6 +150,11 @@ impl Default for HistoryEntry {
 }
 
 impl HistoryEntry {
+    pub fn sync_with(&self, option: &StrvOption) {
+        self.imp().option.borrow_mut().replace(option.clone());
+        self.set_history(&option.get());
+    }
+
     pub fn add_to_history(&self, value: &str) {
         let history = &self.imp().history;
         for i in (0..history.n_items()).rev() {
@@ -156,6 +164,12 @@ impl HistoryEntry {
         }
         history.splice(0, 0, &[value]);
         self.imp().truncate();
+
+        if let Some(option) = self.imp().option.borrow().as_ref()
+            && let Err(error) = option.set(self.history())
+        {
+            eprintln!("Error saving history to options: {error}");
+        }
     }
 
     pub fn history(&self) -> Vec<String> {

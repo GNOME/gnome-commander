@@ -44,6 +44,7 @@ pub mod shortcuts;
 pub mod spawn;
 pub mod tab_label;
 pub mod tags;
+pub mod terminal;
 pub mod transfer;
 pub mod types;
 pub mod user_actions;

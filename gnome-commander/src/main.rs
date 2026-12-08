@@ -45,6 +45,7 @@ mod shortcuts;
 mod spawn;
 mod tab_label;
 mod tags;
+mod terminal;
 mod transfer;
 mod types;
 mod user_actions;
@@ -260,7 +261,6 @@ fn app_activate(app: &gtk::Application) {
             main_win.load_tabs(start_left_dir.as_deref(), start_right_dir.as_deref());
         });
     });
-    main_win.load_command_line_history(&GeneralOptions::instance());
     main_win.present();
 }
 
