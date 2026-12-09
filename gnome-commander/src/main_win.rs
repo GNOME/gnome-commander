@@ -98,7 +98,6 @@ pub mod imp {
         con_drop: gtk::Button,
         con_drop_image: gtk::Image,
         toolbar_sep: gtk::Separator,
-        pub(super) cmdline_paned: gtk::Paned,
         buttonbar: gtk::Box,
         buttonbar_sep: gtk::Separator,
         view_btn: gtk::Button,
@@ -116,6 +115,7 @@ pub mod imp {
         pub focus_controller_right: gtk::EventControllerFocus,
         #[property(get, set = Self::set_current_panel)]
         current_panel: Cell<u32>,
+        cmdline: <MainWindowComponent as Component>::Root,
 
         #[property(get, set)]
         menu_visible: Cell<bool>,
@@ -164,6 +164,7 @@ pub mod imp {
 
             let mut component = MainWindowComponent::default().build();
             let component_channel = component.sender().clone();
+            let cmdline = component.root().clone();
             let execution_results = Rc::new(RwLock::new(HashMap::<
                 usize,
                 async_channel::Sender<Option<ErrorMessage>>,
@@ -217,12 +218,7 @@ pub mod imp {
                 file_selector_right: RefCell::new(file_selector_right),
                 focus_controller_left: gtk::EventControllerFocus::new(),
                 focus_controller_right: gtk::EventControllerFocus::new(),
-                cmdline_paned: gtk::Paned::builder()
-                    .orientation(gtk::Orientation::Vertical)
-                    .vexpand(true)
-                    .shrink_start_child(false)
-                    .shrink_end_child(false)
-                    .build(),
+                cmdline,
                 buttonbar: gtk::Box::builder()
                     .orientation(gtk::Orientation::Horizontal)
                     .css_classes(["buttonbar"])
@@ -360,7 +356,11 @@ pub mod imp {
             vbox.append(&self.toolbar);
             vbox.append(&self.toolbar_sep);
 
-            vbox.append(&self.cmdline_paned);
+            let cmdline_box = gtk::Box::builder()
+                .orientation(gtk::Orientation::Vertical)
+                .vexpand(true)
+                .build();
+            vbox.append(&cmdline_box);
 
             self.paned
                 .set_start_child(Some(&*self.file_selector_left.borrow()));
@@ -406,7 +406,8 @@ pub mod imp {
             ));
             self.paned.add_controller(paned_click_gesture);
 
-            self.cmdline_paned.set_start_child(Some(&self.paned));
+            cmdline_box.append(&self.paned);
+            cmdline_box.append(&self.cmdline);
 
             self.create_buttonbar();
             mw.bind_property("buttonbar-visible", &self.buttonbar, "visible")
@@ -512,30 +513,6 @@ pub mod imp {
             options
                 .command_line_autohide_output
                 .bind(&*mw, "cmdline-autohide-output")
-                .build();
-
-            let command_line_split = options.command_line_split.get();
-            if command_line_split > 0 {
-                self.cmdline_paned.set_position(command_line_split);
-            } else {
-                // Allocate 10% of the overall height for the command line by default
-                let handler_id = Rc::new(Cell::new(None));
-                let handler_id_cloned = handler_id.clone();
-                handler_id.replace(Some(self.cmdline_paned.connect_position_notify(
-                    move |this| {
-                        if let Some(handler_id) = handler_id_cloned.take() {
-                            this.disconnect(handler_id);
-                        }
-                        if let Some(rect) = this.compute_bounds(this) {
-                            this.set_position((rect.height() * 0.9) as i32);
-                        }
-                    },
-                )));
-            }
-            options
-                .command_line_split
-                .bind(&self.cmdline_paned, "position")
-                .set_only()
                 .build();
 
             let shortcuts = Shortcuts::global();
@@ -1399,10 +1376,6 @@ impl Component for MainWindowComponent {
                     .bind_property("command-line-visible", &view.cmdline, "visible")
                     .sync_create()
                     .build();
-                main_window
-                    .imp()
-                    .cmdline_paned
-                    .set_end_child(Some(&view.cmdline));
                 self.main_window = Some(main_window);
             }
             Self::Input::CommandLineOutput(msg) => match msg {
@@ -1423,35 +1396,6 @@ impl Component for MainWindowComponent {
                                 .execute_command_with_message(&command, target)
                                 .await;
                         });
-                    }
-                }
-                CommandLineOutput::OutputAutohide(autohide) => {
-                    if let Some(main_window) = self.main_window.as_ref()
-                        && let paned = &main_window.imp().cmdline_paned
-                        && let Some(vbox) = paned.parent().and_downcast::<gtk::Box>()
-                    {
-                        // Save focus and text selection before we mess with the widget structure
-                        let focused = gtk::Root::focus(main_window.upcast_ref())
-                            .filter(|focused| focused.is_ancestor(&view.cmdline));
-                        let selection = self.cmdline.save_selection(&view.cmdline);
-
-                        // Vertical size of the command line is only adjustable when terminal is
-                        // visible. Move it out of Paned if it is not.
-                        if autohide && view.cmdline.parent().as_ref() == Some(paned.upcast_ref()) {
-                            paned.set_end_child(gtk::Widget::NONE);
-                            vbox.insert_child_after(&view.cmdline, Some(paned));
-                        } else if !autohide
-                            && view.cmdline.parent().as_ref() == Some(vbox.upcast_ref())
-                        {
-                            vbox.remove(&view.cmdline);
-                            paned.set_end_child(Some(&view.cmdline));
-                        }
-
-                        // Restore focus and selection if necessary
-                        if let Some(focused) = focused {
-                            focused.grab_focus();
-                        }
-                        self.cmdline.restore_selection(&view.cmdline, selection);
                     }
                 }
                 CommandLineOutput::ExecDone(result) => {
