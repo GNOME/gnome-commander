@@ -17,14 +17,29 @@ use gettextrs::gettext;
 use gtk::{gdk, gio, glib, prelude::*};
 use std::{path::PathBuf, time::Duration};
 
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub struct CommandLineView {
     root: gtk::Box,
+    separator: gtk::Box,
     terminal_box: gtk::Box,
     cwd_box: gtk::Box,
     cwd: gtk::Label,
     entry: HistoryEntry,
     focus_controller: gtk::EventControllerFocus,
+}
+
+impl Default for CommandLineView {
+    fn default() -> Self {
+        Self {
+            root: gtk::Box::builder().css_name("paned").build(),
+            separator: gtk::Box::builder().css_name("separator").build(),
+            terminal_box: Default::default(),
+            cwd_box: Default::default(),
+            cwd: Default::default(),
+            entry: Default::default(),
+            focus_controller: Default::default(),
+        }
+    }
 }
 
 #[derive(Debug)]
@@ -38,6 +53,9 @@ pub enum CommandLineInput {
     InsertText(String),
     Clear,
     ExecInTerminal(Option<PathBuf>, String),
+    DragStart(f64),
+    DragUpdate(f64),
+    DragEnd,
     SetAutohideOutput(bool),
     StartAutohideTimeout,
     StopAutohideTimeout,
@@ -49,12 +67,12 @@ pub enum CommandLineOutput {
     LoseFocus,
     ChangeDirectory(String),
     Execute(String, ExecutionTarget),
-    OutputAutohide(bool),
     ExecDone(Option<glib::Error>),
 }
 
 #[derive(Debug, Default)]
 pub struct CommandLine {
+    drag_start: Option<(i32, f64)>,
     autohide_output: bool,
     autohide_timeout: Option<glib::SourceId>,
     terminal: ComponentController<Terminal>,
@@ -72,6 +90,31 @@ impl Component for CommandLine {
         let options = GeneralOptions::instance();
         with!(&view.root {
             .set_orientation(gtk::Orientation::Vertical);
+            .set_vexpand_set(true);
+
+            &view.separator {
+                .add_css_class("wide");
+                .set_cursor_from_name(Some("row-resize"));
+                .add_controller(with!(gtk::GesturePan {
+                    .set_orientation(gtk::Orientation::Vertical);
+                    .connect_drag_begin({
+                        let sender = sender.clone();
+                        let root = view.root.clone();
+                        move |_, _, pos| sender.input(
+                            Self::Input::DragStart(Self::to_parent_y(&root, pos))
+                        )
+                    });
+                    .connect_drag_update({
+                        let sender = sender.clone();
+                        let root = view.root.clone();
+                        move |_, _, pos| sender.input(
+                            // Our coordinates shift as we drag, translate to parent's coordinates
+                            Self::Input::DragUpdate(Self::to_parent_y(&root, pos))
+                        )
+                    });
+                    .connect_drag_end(forward!(|_, _, _| sender.input(Self::Input::DragEnd)));
+                }));
+            }
 
             &view.terminal_box {
                 self.terminal.attach(sender, Self::Input::TerminalOutput);
@@ -247,6 +290,17 @@ impl Component for CommandLine {
             Self::Input::ExecInTerminal(working_directory, command) => self
                 .terminal
                 .send(TerminalInput::Exec(working_directory, command)),
+            Self::Input::DragStart(pos) => {
+                self.drag_start = Some((view.root.height_request(), pos));
+            }
+            Self::Input::DragUpdate(pos) => {
+                if let Some((start_height, start_pos)) = self.drag_start {
+                    self.set_height(view, start_height + (start_pos - pos) as i32);
+                }
+            }
+            Self::Input::DragEnd => {
+                self.drag_start = None;
+            }
             Self::Input::SetAutohideOutput(value) => self.set_autohide_output(sender, view, value),
             Self::Input::StartAutohideTimeout => self.start_autohide_timeout(sender),
             Self::Input::StopAutohideTimeout => self.stop_autohide_timeout(sender, view),
@@ -263,15 +317,29 @@ impl Component for CommandLine {
 }
 
 impl CommandLine {
+    fn to_parent_y(widget: &impl IsA<gtk::Widget>, pos: f64) -> f64 {
+        widget
+            .parent()
+            .and_then(|parent| widget.compute_bounds(&parent))
+            .map(|rect| rect.y() as f64 + pos)
+            .unwrap_or(pos)
+    }
+
+    fn set_height(&mut self, view: &CommandLineView, height: i32) {
+        view.root.set_height_request(height.max(0));
+        if let Some(parent) = view.root.parent() {
+            let _ = GeneralOptions::instance()
+                .command_line_split
+                .set(parent.height() - height);
+        }
+    }
+
     fn set_autohide_output(
         &mut self,
         sender: &ComponentSender<Self>,
         view: &CommandLineView,
         value: bool,
     ) {
-        if self.autohide_output == value {
-            return;
-        }
         self.autohide_output = value;
         self.do_autohide(sender, view, value);
     }
@@ -305,9 +373,39 @@ impl CommandLine {
             timeout.remove();
         }
 
-        if !autohide || !view.focus_controller.contains_focus() {
-            view.terminal_box.set_visible(!autohide);
-            sender.output(CommandLineOutput::OutputAutohide(autohide));
+        if autohide && view.focus_controller.contains_focus() {
+            return;
+        }
+
+        view.separator.set_visible(!autohide);
+        view.terminal_box.set_visible(!autohide);
+
+        if autohide {
+            view.root.set_height_request(-1);
+        } else {
+            if view.root.width() == 0 {
+                // Sizes aren't known yet, delay processing.
+                let sender = sender.clone();
+                glib::timeout_add_local_once(Duration::from_millis(10), move || {
+                    sender.input(CommandLineInput::Autohide(autohide));
+                });
+                return;
+            }
+
+            let Some(parent) = view.root.parent() else {
+                return;
+            };
+
+            let command_line_split = GeneralOptions::instance().command_line_split.get();
+            self.set_height(
+                view,
+                if command_line_split > 0 {
+                    parent.height() - command_line_split
+                } else {
+                    // Allocate 10% of the overall height for the command line by default
+                    parent.height() / 10
+                },
+            );
         }
     }
 
@@ -337,32 +435,4 @@ impl CommandLine {
     pub fn terminal_busy(&self) -> bool {
         self.terminal.busy()
     }
-
-    pub fn save_selection(&self, root: &<Self as Component>::Root) -> (i32, i32) {
-        find_by_css_class(root.upcast_ref(), "command-line-entry-field")
-            .and_downcast::<gtk::Entry>()
-            .map(|entry| entry.selected_region())
-            .unwrap_or_default()
-    }
-
-    pub fn restore_selection(&self, root: &<Self as Component>::Root, selection: (i32, i32)) {
-        if let Some(entry) = find_by_css_class(root.upcast_ref(), "command-line-entry-field")
-            .and_downcast::<gtk::Entry>()
-        {
-            entry.select_region(selection.0, selection.1);
-        }
-    }
-}
-
-fn find_by_css_class(parent: &gtk::Widget, css_class: &str) -> Option<gtk::Widget> {
-    let mut next_child = parent.first_child();
-    while let Some(child) = next_child {
-        if child.has_css_class(css_class) {
-            return Some(child);
-        } else if let Some(child) = find_by_css_class(&child, css_class) {
-            return Some(child);
-        }
-        next_child = child.next_sibling();
-    }
-    None
 }
