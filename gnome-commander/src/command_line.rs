@@ -21,7 +21,7 @@ use std::{path::PathBuf, time::Duration};
 pub struct CommandLineView {
     root: gtk::Box,
     separator: gtk::Box,
-    terminal_box: gtk::Box,
+    terminal_revealer: gtk::Revealer,
     cwd_box: gtk::Box,
     cwd: gtk::Label,
     entry: HistoryEntry,
@@ -33,7 +33,7 @@ impl Default for CommandLineView {
         Self {
             root: gtk::Box::builder().css_name("paned").build(),
             separator: gtk::Box::builder().css_name("separator").build(),
-            terminal_box: Default::default(),
+            terminal_revealer: Default::default(),
             cwd_box: Default::default(),
             cwd: Default::default(),
             entry: Default::default(),
@@ -116,7 +116,8 @@ impl Component for CommandLine {
                 }));
             }
 
-            &view.terminal_box {
+            &view.terminal_revealer {
+                .set_transition_type(gtk::RevealerTransitionType::SlideUp);
                 self.terminal.attach(sender, Self::Input::TerminalOutput);
             }
 
@@ -378,7 +379,7 @@ impl CommandLine {
         }
 
         view.separator.set_visible(!autohide);
-        view.terminal_box.set_visible(!autohide);
+        view.terminal_revealer.set_reveal_child(!autohide);
 
         if autohide {
             view.root.set_height_request(-1);
