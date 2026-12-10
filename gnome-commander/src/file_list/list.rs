@@ -283,9 +283,7 @@ mod imp {
 
                 focus_later: Default::default(),
 
-                directory: RefCell::new(Directory::create_virtual(
-                    ConnectionList::get().home().upcast_ref(),
-                )),
+                directory: Default::default(),
                 directory_handlers: Default::default(),
                 connection_handlers: Default::default(),
                 history: History::new(20),

@@ -6,7 +6,7 @@ use super::{
     ApiCall, ApiInfo, ApiRequestToPlugin, ApiResponseFromPlugin, GenericDialog, PluginInstance,
     protocol::{ApiRequestToHost, ApiResponseFromHost},
 };
-use crate::{main_win::ExecutionTarget, options::PluginsOptions, utils::u32_enum};
+use crate::{command_line::ExecutionTarget, options::PluginsOptions, utils::u32_enum};
 use std::io::Error;
 
 pub enum IncomingResult {

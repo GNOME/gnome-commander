@@ -4,18 +4,34 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use crate::{
+    dir::Directory,
+    file::FileOps,
     history_entry::HistoryEntry,
-    main_win::ExecutionTarget,
     options::GeneralOptions,
     shortcuts::{Area, Shortcuts},
+    spawn::{SpawnError, run_command_indir},
     terminal::{Terminal, TerminalInput, TerminalOutput},
     user_actions::UserAction,
-    utils::{EntryExt as _, MenuBuilderExt},
+    utils::{EntryExt as _, ErrorMessage, MenuBuilderExt},
 };
 use component_framework::prelude::*;
 use gettextrs::gettext;
 use gtk::{gdk, gio, glib, prelude::*};
-use std::{path::PathBuf, time::Duration};
+use std::{
+    ffi::OsString,
+    path::PathBuf,
+    sync::atomic::{AtomicUsize, Ordering},
+    time::Duration,
+};
+
+#[derive(Debug, Default, Copy, Clone, PartialEq, Eq)]
+pub enum ExecutionTarget {
+    #[default]
+    Background,
+    AnyTerminal,
+    EmbeddedTerminal,
+    ExternalTerminal,
+}
 
 #[derive(Debug)]
 pub struct CommandLineView {
@@ -48,11 +64,11 @@ pub enum CommandLineInput {
     ShowHistory,
     Focus,
     FocusTerminal,
-    SetCwd(String),
+    SetCwd(Directory),
     ProcessCommand(ExecutionTarget),
+    ExecuteCommand(usize, Option<PathBuf>, String, ExecutionTarget),
     InsertText(String),
     Clear,
-    ExecInTerminal(Option<PathBuf>, String),
     DragStart(f64),
     DragUpdate(f64),
     DragEnd,
@@ -66,16 +82,17 @@ pub enum CommandLineInput {
 pub enum CommandLineOutput {
     LoseFocus,
     ChangeDirectory(String),
-    Execute(String, ExecutionTarget),
-    ExecDone(Option<glib::Error>),
+    ExecDone(usize, Option<ErrorMessage>),
 }
 
 #[derive(Debug, Default)]
 pub struct CommandLine {
+    working_directory: Directory,
     drag_start: Option<(i32, f64)>,
     autohide_output: bool,
     autohide_timeout: Option<glib::SourceId>,
     terminal: ComponentController<Terminal>,
+    current_exec_id: usize,
 }
 
 impl Component for CommandLine {
@@ -244,7 +261,12 @@ impl Component for CommandLine {
                         entry.remove_css_class("bell");
                     });
                 }
-                TerminalOutput::ExecDone(result) => sender.output(Self::Output::ExecDone(result)),
+                TerminalOutput::ExecDone(result) => {
+                    let result = result.map(|error| {
+                        ErrorMessage::with_error(gettext("Failed starting shell"), &error)
+                    });
+                    sender.output(Self::Output::ExecDone(self.current_exec_id, result));
+                }
             },
             Self::Input::ShowHistory => view.entry.show_history(),
             Self::Input::Focus => {
@@ -255,8 +277,44 @@ impl Component for CommandLine {
             Self::Input::FocusTerminal => {
                 self.terminal.send(TerminalInput::Focus);
             }
-            Self::Input::SetCwd(directory) => view.cwd.set_text(&directory),
+            Self::Input::SetCwd(directory) => {
+                view.cwd.set_text(&directory.display_path());
+                self.working_directory = directory;
+            }
             Self::Input::ProcessCommand(target) => self.process_command(sender, view, target),
+            Self::Input::ExecuteCommand(id, working_directory, command, mut target) => {
+                if target == ExecutionTarget::AnyTerminal {
+                    target = if view.root.is_visible() && !self.terminal_busy() {
+                        ExecutionTarget::EmbeddedTerminal
+                    } else {
+                        ExecutionTarget::ExternalTerminal
+                    };
+                }
+
+                if target == ExecutionTarget::EmbeddedTerminal {
+                    if !view.root.is_visible() || self.terminal_busy() {
+                        sender.output(Self::Output::ExecDone(
+                            id,
+                            Some(ErrorMessage::brief(gettext("Embedded terminal is busy"))),
+                        ));
+                        return;
+                    }
+                    self.current_exec_id = id;
+                    self.terminal
+                        .send(TerminalInput::Exec(working_directory, command));
+                } else {
+                    sender.output(Self::Output::ExecDone(
+                        id,
+                        run_command_indir(
+                            working_directory.as_deref(),
+                            &OsString::from(command),
+                            target == ExecutionTarget::ExternalTerminal,
+                        )
+                        .err()
+                        .map(SpawnError::into_message),
+                    ));
+                }
+            }
             Self::Input::InsertText(mut text) => {
                 // Remove current selection, it is being replaced
                 view.entry.delete_selection();
@@ -288,9 +346,6 @@ impl Component for CommandLine {
                     sender.output(Self::Output::LoseFocus);
                 }
             }
-            Self::Input::ExecInTerminal(working_directory, command) => self
-                .terminal
-                .send(TerminalInput::Exec(working_directory, command)),
             Self::Input::DragStart(pos) => {
                 self.drag_start = Some((view.root.height_request(), pos));
             }
@@ -410,6 +465,11 @@ impl CommandLine {
         }
     }
 
+    pub fn new_exec_id() -> usize {
+        static MAX_ID: AtomicUsize = AtomicUsize::new(0);
+        MAX_ID.fetch_add(1, Ordering::SeqCst)
+    }
+
     pub fn process_command(
         &self,
         sender: &ComponentSender<Self>,
@@ -429,7 +489,12 @@ impl CommandLine {
         } else if command == "cd" {
             sender.output(CommandLineOutput::ChangeDirectory("~".to_owned()));
         } else {
-            sender.output(CommandLineOutput::Execute(command, target));
+            sender.input(CommandLineInput::ExecuteCommand(
+                Self::new_exec_id(),
+                self.working_directory.local_path(),
+                command,
+                target,
+            ));
         }
     }
 

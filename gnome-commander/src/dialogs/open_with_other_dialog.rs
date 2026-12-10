@@ -4,8 +4,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use crate::{
+    command_line::ExecutionTarget,
     file::{File, FileOps},
-    main_win::{ExecutionTarget, MainWindow},
+    main_win::MainWindow,
     utils::{ErrorMessage, NO_BUTTONS, SenderExt, WindowExt, dialog_button_box},
 };
 use gettextrs::gettext;
