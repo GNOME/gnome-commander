@@ -5,7 +5,7 @@
 
 use crate::{
     advanced_rename::advanced_rename_dialog_show,
-    command_line::CommandLineInput,
+    command_line::{CommandLineInput, ExecutionTarget},
     config::{PACKAGE_BUGREPORT, PACKAGE_NAME, PACKAGE_REVISION, PACKAGE_URL, PACKAGE_VERSION},
     connection::{
         Connection, ConnectionExt,
@@ -39,7 +39,7 @@ use crate::{
     },
     file_selector::{FileSelector, TabOptions},
     file_view::file_view,
-    main_win::{ExecutionTarget, MainWindow},
+    main_win::MainWindow,
     options::{GeneralOptions, NetworkOptions, ProgramsOptions},
     plugins::{
         ApiRequestToPlugin, MessageToPluginHost, ModifierState, plugin_channel, show_plugin_manager,

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use super::{ApiRequestToPlugin, ApiResponseFromPlugin, PluginMetadata};
-use crate::{main_win::ExecutionTarget, utils::ErrorMessage};
+use crate::{command_line::ExecutionTarget, utils::ErrorMessage};
 use async_broadcast::{
     InactiveReceiver as InactiveBroadcastReceiver, Receiver as BroadcastReceiver,
 };

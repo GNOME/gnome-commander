@@ -116,6 +116,12 @@ glib::wrapper! {
     pub struct Directory(ObjectSubclass<imp::Directory>);
 }
 
+impl Default for Directory {
+    fn default() -> Self {
+        Self::create_virtual(ConnectionList::get().home().upcast_ref())
+    }
+}
+
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum DirectoryState {
     #[default]

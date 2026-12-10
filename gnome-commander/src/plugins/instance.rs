@@ -8,9 +8,9 @@ use super::{
     protocol::{MessageFromPlugin, MessageToPlugin},
 };
 use crate::{
+    command_line::ExecutionTarget,
     config::{PACKAGE, locale_dir},
     debug::debug,
-    main_win::ExecutionTarget,
     options::PluginsOptions,
 };
 use async_io::Timer;
