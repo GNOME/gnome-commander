@@ -47,14 +47,6 @@ desktop_file = i18n.merge_file(
   type: 'desktop'
 )
 
-# Create Gentoo ebuild
-configure_file(
-  input: meson.project_name() + '.ebuild.in',
-  output: meson.project_name() + '-' + meson.project_version() + '.ebuild',
-  install: false,
-  configuration: configuration_data()
-)
-
 # Validate desktop file
 desktop_file_validate = find_program('desktop-file-validate', required: false)
 if (desktop_file_validate.found())
