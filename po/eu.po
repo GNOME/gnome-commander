@@ -10,8 +10,8 @@
 msgid ""
 msgstr "Project-Id-Version: gnome-commander master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-commander/-/work_items\n"
-"POT-Creation-Date: 2026-12-08 14:43+0000\n"
-"PO-Revision-Date: 2026-12-19 10:00+0100\n"
+"POT-Creation-Date: 2026-12-10 19:25+0000\n"
+"PO-Revision-Date: 2026-12-13 10:00+0100\n"
 "Last-Translator: Asier Saratsua Garmendia <asiersarasua@ni.eus>\n"
 "Language-Team: Basque <librezale@librezale.eus>\n"
 "Language: eu\n"
@@ -23,7 +23,7 @@ msgstr "Project-Id-Version: gnome-commander master\n"
 
 #: data/org.gnome.gnome-commander.desktop.in:2
 #: data/org.gnome.gnome-commander.metainfo.xml.in:16
-#: gnome-commander/src/main_win.rs:232
+#: gnome-commander/src/main_win.rs:208
 msgid "Gnome Commander"
 msgstr "Gnome Commander"
 
@@ -178,6 +178,7 @@ msgid ""
 msgstr "Elementuak ezabatu ordez, zakarrontzira eraman behar diren ala ez definitzen du."
 
 #: data/org.gnome.gnome-commander.gschema.xml:153
+#: gnome-commander/src/dialogs/options/general_tab.rs:222
 msgid "Command line history"
 msgstr "Komando-lerroaren historia"
 
@@ -1310,7 +1311,7 @@ msgstr "Emaitzak"
 #: gnome-commander/src/dialogs/remote_dialog.rs:152
 #: gnome-commander/src/dialogs/shortcuts_dialog/mod.rs:155
 #: gnome-commander/src/intviewer/window.rs:640
-#: gnome-commander/src/main_win.rs:1493
+#: gnome-commander/src/main_win.rs:1508
 #: gnome-commander/src/search/search_dialog.rs:405
 msgid "_Help"
 msgstr "_Laguntza"
@@ -1389,7 +1390,7 @@ msgstr "G_ehitu"
 #: gnome-commander/src/dialogs/options/devices_widget.rs:61
 #: gnome-commander/src/dialogs/profiles/manage_profiles_dialog.rs:159
 #: gnome-commander/src/dialogs/remote_dialog.rs:57
-#: gnome-commander/src/main_win.rs:1372
+#: gnome-commander/src/main_win.rs:1386
 msgid "_Edit"
 msgstr "_Editatu"
 
@@ -1669,7 +1670,7 @@ msgstr "_Alderantzikatu hautapena"
 #: gnome-commander/src/dialogs/make_copy_dialog.rs:52
 #: gnome-commander/src/dialogs/mkdir_dialog.rs:90
 #: gnome-commander/src/dialogs/new_text_file.rs:61
-#: gnome-commander/src/dialogs/open_with_other_dialog.rs:40
+#: gnome-commander/src/dialogs/open_with_other_dialog.rs:41
 #: gnome-commander/src/dialogs/options/app_dialog.rs:170
 #: gnome-commander/src/dialogs/options/device_dialog.rs:102
 #: gnome-commander/src/dialogs/options/edit_palette_dialog.rs:122
@@ -1681,10 +1682,10 @@ msgstr "_Alderantzikatu hautapena"
 #: gnome-commander/src/dialogs/shortcuts_dialog/mod.rs:162
 #: gnome-commander/src/dialogs/shortcuts_dialog/mod.rs:667
 #: gnome-commander/src/dialogs/transfer_progress_dialog.rs:73
-#: gnome-commander/src/file_selector.rs:1682
+#: gnome-commander/src/file_selector.rs:1687
 #: gnome-commander/src/open_connection.rs:38
 #: gnome-commander/src/open_file.rs:22 gnome-commander/src/open_file.rs:44
-#: gnome-commander/src/user_actions.rs:850 plugins/archives.py:388
+#: gnome-commander/src/user_actions.rs:848 plugins/archives.py:388
 msgid "_Cancel"
 msgstr "_Utzi"
 
@@ -1768,36 +1769,17 @@ msgstr "Testu-ikuspegia:"
 msgid "Number view:"
 msgstr "Zenbaki-ikuspegia:"
 
-#: gnome-commander/src/command_line.rs:70
-#: gnome-commander/src/user_actions.rs:1789
-msgid "_Copy"
-msgstr "_Kopiatu"
-
-#: gnome-commander/src/command_line.rs:71
-#: gnome-commander/src/user_actions.rs:1795
-msgid "_Paste"
-msgstr "_Itsatsi"
-
-#: gnome-commander/src/command_line.rs:72
-msgid "_Select all"
-msgstr "_Hautatu denak"
-
-#: gnome-commander/src/command_line.rs:77
-msgid "Command exited"
-msgstr "Komandoa bukatu da"
-
-#: gnome-commander/src/command_line.rs:116 gnome-commander/src/shortcuts.rs:41
+#: gnome-commander/src/command_line.rs:146 gnome-commander/src/shortcuts.rs:41
 msgid "Command Line"
 msgstr "Komando-lerroa"
 
-#: gnome-commander/src/command_line.rs:170
-msgid "If you run a command its output will appear here."
-msgstr "Komando bat exekutatzen baduzu, irteera hemen agertuko da."
+#: gnome-commander/src/command_line.rs:266
+msgid "Failed starting shell"
+msgstr "Hutsegitea shell-a abiaraztean"
 
-#: gnome-commander/src/command_line.rs:562
-#, rust-format
-msgid "Command exited with status {}"
-msgstr "Komandoa {} egoerarekin bukatu da"
+#: gnome-commander/src/command_line.rs:298
+msgid "Embedded terminal is busy"
+msgstr "Terminal kapsulatua lanpetuta dago"
 
 #: gnome-commander/src/connection/device.rs:178
 #: gnome-commander/src/connection/device.rs:192
@@ -1841,7 +1823,7 @@ msgstr "Bolumena ongi desmuntatu da"
 
 #: gnome-commander/src/connection/device.rs:381
 #: gnome-commander/src/dialogs/shortcuts_dialog/capture.rs:252
-#: gnome-commander/src/utils.rs:258 plugins/archives.py:452
+#: gnome-commander/src/utils.rs:279 plugins/archives.py:452
 #: plugins/archives.py:534
 msgid "_Dismiss"
 msgstr "_Baztertu"
@@ -2146,8 +2128,8 @@ msgstr "Benetan ezabatu nahi duzu “{}”?"
 #: gnome-commander/src/dialogs/delete_dialog.rs:176
 #: gnome-commander/src/dialogs/delete_dialog.rs:500
 #: gnome-commander/src/dialogs/shortcuts_dialog/capture.rs:132
-#: gnome-commander/src/user_actions.rs:403
-#: gnome-commander/src/user_actions.rs:447
+#: gnome-commander/src/user_actions.rs:404
+#: gnome-commander/src/user_actions.rs:448
 msgid "Cancel"
 msgstr "Utzi"
 
@@ -2159,7 +2141,7 @@ msgstr "Utzi"
 #: gnome-commander/src/dialogs/prepare_move_dialog.rs:62
 #: gnome-commander/src/transfer.rs:444 gnome-commander/src/transfer.rs:484
 #: gnome-commander/src/transfer.rs:545 gnome-commander/src/transfer.rs:658
-#: gnome-commander/src/user_actions.rs:401
+#: gnome-commander/src/user_actions.rs:402
 msgid "Skip"
 msgstr "Saltatu"
 
@@ -2195,7 +2177,7 @@ msgstr "Abortatu"
 #: gnome-commander/src/transfer.rs:444 gnome-commander/src/transfer.rs:480
 #: gnome-commander/src/transfer.rs:497 gnome-commander/src/transfer.rs:542
 #: gnome-commander/src/transfer.rs:560 gnome-commander/src/transfer.rs:655
-#: gnome-commander/src/transfer.rs:673 gnome-commander/src/user_actions.rs:404
+#: gnome-commander/src/transfer.rs:673 gnome-commander/src/user_actions.rs:405
 msgid "Retry"
 msgstr "Saiatu berriro"
 
@@ -2428,19 +2410,19 @@ msgstr "Testu-fitxategi berria"
 msgid "Create _File"
 msgstr "Sortu _fitxategia"
 
-#: gnome-commander/src/dialogs/open_with_other_dialog.rs:18
+#: gnome-commander/src/dialogs/open_with_other_dialog.rs:19
 msgid "Open with other…"
 msgstr "Ireki beste honekin…"
 
-#: gnome-commander/src/dialogs/open_with_other_dialog.rs:28
+#: gnome-commander/src/dialogs/open_with_other_dialog.rs:29
 msgid "Application:"
 msgstr "Aplikazioa:"
 
-#: gnome-commander/src/dialogs/open_with_other_dialog.rs:45
+#: gnome-commander/src/dialogs/open_with_other_dialog.rs:46
 msgid "_Open"
 msgstr "_Ireki"
 
-#: gnome-commander/src/dialogs/open_with_other_dialog.rs:81
+#: gnome-commander/src/dialogs/open_with_other_dialog.rs:82
 msgid "Invalid command"
 msgstr "Komando baliogabea"
 
@@ -2808,7 +2790,7 @@ msgstr "Egin klik bikoitza elementuak irekitzeko"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:82
 msgid "Single click unselects files"
-msgstr "Egin klik bakarra ditxategiak desautatzeko"
+msgstr "Egin klik bakarra fitxategiak desautatzeko"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:91
 msgid "Middle mouse button"
@@ -2820,7 +2802,7 @@ msgstr "Igo direktorio bat"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:99
 msgid "Opens new tab"
-msgstr "Fitxa berria irekitzen du"
+msgstr "Ireki fitxa berria "
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:109
 msgid "Right mouse button"
@@ -2828,15 +2810,15 @@ msgstr "Saguaren eskuineko botoia"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:113
 msgid "Shows popup menu"
-msgstr "Laster-menua erakusten du"
+msgstr "Erakutsi laster-menua"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:117
 msgid "Selects files"
-msgstr "Fitxategiak hautatzen ditu"
+msgstr "Hautatu fitxategiak"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:126
 msgid "Deletion"
-msgstr "Ezabaketak"
+msgstr "Ezabatzeak"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:128
 msgid "Move to trash"
@@ -2870,15 +2852,15 @@ msgstr "Iragazi"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:167
 msgid "CTRL+ALT+letters"
-msgstr "CTRL+ALT+letrak"
+msgstr "Ctrl+Alt+letrak"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:171
 msgid "ALT+letters (menu access with F10)"
-msgstr "ALT+letrak (menura sartzeko: F10)"
+msgstr "Alt+letrak (menura sartzeko: F10)"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:177
 msgid "Just letters (command line access with CTRL+ALT+C)"
-msgstr "Letrak soilik (komando-lerroaren bidezko sarbidea CTRL+ALT+C bidez)"
+msgstr "Letrak soilik (komando-lerroaren bidez sartzeko: Ctrl+Alt+C)"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:187
 msgid "Search Window"
@@ -2890,15 +2872,15 @@ msgstr "Bilaketa-leihoa beti goian dago"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:198
 msgid "Multiple instances"
-msgstr "Hainbat instantzia"
+msgstr "Instantzia anitz"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:202
 msgid "Don’t start a new instance"
 msgstr "Ez hasi instantzia berria"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:210
-msgid "Save on exit"
-msgstr "Gorde irtetean"
+msgid "Save state"
+msgstr "Gorde egoera"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:215
 #: gnome-commander/src/dialogs/options/options_dialog.rs:134
@@ -2907,11 +2889,7 @@ msgstr "Fitxak"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:218
 msgid "Directory history"
-msgstr "Direktorioaren historia"
-
-#: gnome-commander/src/dialogs/options/general_tab.rs:222
-msgid "Commandline history"
-msgstr "Komando-lerroaren historia"
+msgstr "Direktorioen historia"
 
 #: gnome-commander/src/dialogs/options/general_tab.rs:226
 msgid "Search history"
@@ -3016,7 +2994,7 @@ msgstr "Orokorra"
 #: gnome-commander/src/dialogs/options/options_dialog.rs:126
 #: gnome-commander/src/tags/basic.rs:71 plugins/document-metadata.py:365
 msgid "Format"
-msgstr "Formateatu"
+msgstr "Formatua"
 
 #: gnome-commander/src/dialogs/options/options_dialog.rs:130
 msgid "Layout"
@@ -3341,7 +3319,7 @@ msgctxt "percentage copied"
 msgid "{}% copied"
 msgstr "%{} kopiatuta"
 
-#: gnome-commander/src/dir.rs:293
+#: gnome-commander/src/dir.rs:299
 msgid "Directory listing failed."
 msgstr "Huts egin du direktorioa zerrendatzean."
 
@@ -3383,82 +3361,82 @@ msgstr "hautatuta"
 msgid "not selected"
 msgstr "hautatu gabea"
 
-#: gnome-commander/src/file_list/list.rs:375
-#: gnome-commander/src/file_list/list.rs:1890
+#: gnome-commander/src/file_list/list.rs:373
+#: gnome-commander/src/file_list/list.rs:1888
 msgid "name"
 msgstr "Izena"
 
-#: gnome-commander/src/file_list/list.rs:381
-#: gnome-commander/src/file_list/list.rs:1891
+#: gnome-commander/src/file_list/list.rs:379
+#: gnome-commander/src/file_list/list.rs:1889
 msgid "ext"
 msgstr "luzp"
 
-#: gnome-commander/src/file_list/list.rs:387
-#: gnome-commander/src/file_list/list.rs:1892
+#: gnome-commander/src/file_list/list.rs:385
+#: gnome-commander/src/file_list/list.rs:1890
 msgid "dir"
 msgstr "dir"
 
-#: gnome-commander/src/file_list/list.rs:393
-#: gnome-commander/src/file_list/list.rs:1893
+#: gnome-commander/src/file_list/list.rs:391
+#: gnome-commander/src/file_list/list.rs:1891
 msgid "size"
 msgstr "tamaina"
 
-#: gnome-commander/src/file_list/list.rs:399
-#: gnome-commander/src/file_list/list.rs:1894
+#: gnome-commander/src/file_list/list.rs:397
+#: gnome-commander/src/file_list/list.rs:1892
 msgid "date"
 msgstr "data"
 
-#: gnome-commander/src/file_list/list.rs:405
-#: gnome-commander/src/file_list/list.rs:1895
+#: gnome-commander/src/file_list/list.rs:403
+#: gnome-commander/src/file_list/list.rs:1893
 msgid "perm"
 msgstr "baim"
 
-#: gnome-commander/src/file_list/list.rs:411
-#: gnome-commander/src/file_list/list.rs:1896
+#: gnome-commander/src/file_list/list.rs:409
+#: gnome-commander/src/file_list/list.rs:1894
 msgid "uid"
 msgstr "uid"
 
-#: gnome-commander/src/file_list/list.rs:417
-#: gnome-commander/src/file_list/list.rs:1897
+#: gnome-commander/src/file_list/list.rs:415
+#: gnome-commander/src/file_list/list.rs:1895
 msgid "gid"
 msgstr "gid"
 
-#: gnome-commander/src/file_list/list.rs:1042
+#: gnome-commander/src/file_list/list.rs:1040
 msgid "Loading…"
 msgstr "Kargatzen…"
 
-#: gnome-commander/src/file_list/list.rs:1700
+#: gnome-commander/src/file_list/list.rs:1698
 msgid "_Copy here"
 msgstr "_Kopiatu hemen"
 
-#: gnome-commander/src/file_list/list.rs:1705
+#: gnome-commander/src/file_list/list.rs:1703
 msgid "_Move here"
 msgstr "_Eraman hona"
 
-#: gnome-commander/src/file_list/list.rs:1710
+#: gnome-commander/src/file_list/list.rs:1708
 msgid "_Link here"
 msgstr "E_stekatu hemen"
 
-#: gnome-commander/src/file_list/list.rs:1716
+#: gnome-commander/src/file_list/list.rs:1714
 msgid "C_ancel"
 msgstr "_Utzi"
 
-#: gnome-commander/src/file_list/list.rs:2526
+#: gnome-commander/src/file_list/list.rs:2524
 #, rust-format
 msgid "Selected: {selected_bytes} of {total_bytes}."
 msgstr "Hautatuta: {selected_bytes} / {total_bytes}."
 
-#: gnome-commander/src/file_list/list.rs:2533
+#: gnome-commander/src/file_list/list.rs:2531
 #, rust-format
 msgid "Files: {selected_files} of {total_files}."
 msgstr "Fitxategiak: {selected_files} / {total_files}."
 
-#: gnome-commander/src/file_list/list.rs:2537
+#: gnome-commander/src/file_list/list.rs:2535
 #, rust-format
 msgid "Directories: {selected_dirs} of {total_dirs}."
 msgstr "Direktorioak: {selected_dirs} / {total_dirs}."
 
-#: gnome-commander/src/file_list/list.rs:3157
+#: gnome-commander/src/file_list/list.rs:3155
 msgid "<DIR>"
 msgstr "<DIR>"
 
@@ -3487,7 +3465,7 @@ msgstr "_Berria"
 
 #: gnome-commander/src/file_list/popup.rs:231
 msgid "List _Columns"
-msgstr "Zerrendatu _zutabeak"
+msgstr ""
 
 #: gnome-commander/src/file_list/quick_search.rs:83
 #: gnome-commander/src/intviewer/search_bar.rs:322
@@ -3515,64 +3493,64 @@ msgstr "Azalpena"
 msgid "Failed to get file info for {path}."
 msgstr "Huts egin du fitxategi-informazioa eskuratzek {path} bide-izenerako."
 
-#: gnome-commander/src/file_selector.rs:1171
+#: gnome-commander/src/file_selector.rs:1176
 msgid "Add current dir"
 msgstr "Gehitu uneko direktorioa"
 
-#: gnome-commander/src/file_selector.rs:1173
+#: gnome-commander/src/file_selector.rs:1178
 msgid "Manage bookmarks…"
 msgstr "Kudeatu laster-markak…"
 
-#: gnome-commander/src/file_selector.rs:1295
+#: gnome-commander/src/file_selector.rs:1300
 msgid "%s free"
 msgstr "%s libre"
 
-#: gnome-commander/src/file_selector.rs:1301
+#: gnome-commander/src/file_selector.rs:1306
 msgid "Unknown disk usage"
 msgstr "Diskoaren erabilpen ezezaguna"
 
-#: gnome-commander/src/file_selector.rs:1681
-#: gnome-commander/src/user_actions.rs:849
+#: gnome-commander/src/file_selector.rs:1686
+#: gnome-commander/src/user_actions.rs:847
 msgid "The tab is locked, close anyway?"
 msgstr "Fitxa blokeatuta dago. Itxi dena den?"
 
-#: gnome-commander/src/file_selector.rs:1682
-#: gnome-commander/src/user_actions.rs:850
+#: gnome-commander/src/file_selector.rs:1687
+#: gnome-commander/src/user_actions.rs:848
 msgid "C_lose Tab"
 msgstr "I_txi fitxa"
 
-#: gnome-commander/src/file_selector.rs:1723
-#: gnome-commander/src/user_actions.rs:1983
+#: gnome-commander/src/file_selector.rs:1728
+#: gnome-commander/src/user_actions.rs:1966
 msgid "Open in New _Tab"
 msgstr "Ireki _fitxa berrian"
 
-#: gnome-commander/src/file_selector.rs:1732
+#: gnome-commander/src/file_selector.rs:1737
 msgid "_Unlock Tab"
 msgstr "_Desblokeatu fitxa"
 
-#: gnome-commander/src/file_selector.rs:1734
+#: gnome-commander/src/file_selector.rs:1739
 msgid "_Lock Tab"
 msgstr "_Blokeatu fitxa"
 
-#: gnome-commander/src/file_selector.rs:1746
+#: gnome-commander/src/file_selector.rs:1751
 msgid "_Refresh Tab"
 msgstr "_Freskatu fitxa"
 
-#: gnome-commander/src/file_selector.rs:1755
+#: gnome-commander/src/file_selector.rs:1760
 msgid "Copy Tab to Other _Panel"
 msgstr "Kopiatu fitxa beste _panelean"
 
-#: gnome-commander/src/file_selector.rs:1761
-#: gnome-commander/src/user_actions.rs:1989
+#: gnome-commander/src/file_selector.rs:1766
+#: gnome-commander/src/user_actions.rs:1972
 msgid "_Close Tab"
 msgstr "It_xi fitxa"
 
-#: gnome-commander/src/file_selector.rs:1765
-#: gnome-commander/src/user_actions.rs:1995
+#: gnome-commander/src/file_selector.rs:1770
+#: gnome-commander/src/user_actions.rs:1978
 msgid "Close _All Tabs"
 msgstr "Itxi fitxa _guztiak"
 
-#: gnome-commander/src/file_selector.rs:1769
+#: gnome-commander/src/file_selector.rs:1774
 msgid "Close _Duplicate Tabs"
 msgstr "Itxi _bikoiztutako fitxak"
 
@@ -3616,7 +3594,7 @@ msgid "_Copy Text Selection"
 msgstr "_Kopiatu testua hautapenera"
 
 #: gnome-commander/src/intviewer/viewer.rs:72
-#: gnome-commander/src/user_actions.rs:1722
+#: gnome-commander/src/user_actions.rs:1705
 msgid "_Select All"
 msgstr "_Hautatu denak"
 
@@ -3656,66 +3634,19 @@ msgstr "Aurkitu aurrekoa"
 msgid "_Wrap lines"
 msgstr "_Egokitu lerroak"
 
-#: gnome-commander/src/intviewer/viewer.rs:144
+#: gnome-commander/src/intviewer/viewer.rs:143
 #, rust-format
 msgid "Position: {offset} of {size}"
 msgstr "Kokalekua: {offset} / {size}"
 
-#: gnome-commander/src/intviewer/viewer.rs:148
+#: gnome-commander/src/intviewer/viewer.rs:147
 #, rust-format
 msgid "Column: {}"
 msgstr "Zutabea: {}"
 
-#: gnome-commander/src/intviewer/viewer.rs:153
+#: gnome-commander/src/intviewer/viewer.rs:152
 msgid "Wrap"
 msgstr "Egokitu"
-
-#: gnome-commander/src/intviewer/viewer.rs:165
-msgid "Could not recognize the image file format"
-msgstr "Ez da irudiaren fitxategi-formatua ezagutzen"
-
-#: gnome-commander/src/intviewer/viewer.rs:174
-#, rust-format
-msgid "{width} x {height} pixel"
-msgid_plural "{width} x {height} pixels"
-msgstr[0] "{width} x {height} pixel"
-msgstr[1] "{width} x {height} pixel"
-
-#: gnome-commander/src/intviewer/viewer.rs:181
-#, rust-format
-msgid "{} bit/sample"
-msgid_plural "{} bits/sample"
-msgstr[0] "{} bit/lagineko"
-msgstr[1] "{} bit/lagineko"
-
-#: gnome-commander/src/intviewer/viewer.rs:190
-msgid "(fit to window)"
-msgstr "(doitu leihora)"
-
-#: gnome-commander/src/intviewer/viewer.rs:223
-#: gnome-commander/src/intviewer/window.rs:608
-msgid "_Rotate Clockwise"
-msgstr "Biratu erlojuaren _noranzkoan"
-
-#: gnome-commander/src/intviewer/viewer.rs:225
-#: gnome-commander/src/intviewer/window.rs:610
-msgid "Rotate Counter Clockwis_e"
-msgstr "Biratu erlojuaren noranzkoaren _aurka"
-
-#: gnome-commander/src/intviewer/viewer.rs:227
-#: gnome-commander/src/intviewer/window.rs:612
-msgid "Rotate 180°"
-msgstr "Biratu 180°"
-
-#: gnome-commander/src/intviewer/viewer.rs:229
-#: gnome-commander/src/intviewer/window.rs:614
-msgid "Flip _Vertical"
-msgstr "Irauli _bertikalean"
-
-#: gnome-commander/src/intviewer/viewer.rs:231
-#: gnome-commander/src/intviewer/window.rs:616
-msgid "Flip _Horizontal"
-msgstr "Irauli _horizontalean"
 
 #: gnome-commander/src/intviewer/window.rs:35
 msgid "_Quit"
@@ -3734,17 +3665,17 @@ msgid "Quick _Help"
 msgstr "_Laguntza bizkorra"
 
 #: gnome-commander/src/intviewer/window.rs:63
-#: gnome-commander/src/user_actions.rs:2266
+#: gnome-commander/src/user_actions.rs:2249
 msgid "_Keyboard Shortcuts"
 msgstr "Las_ter-teklak"
 
 #: gnome-commander/src/intviewer/window.rs:522
-#: gnome-commander/src/main_win.rs:1348
+#: gnome-commander/src/main_win.rs:1362
 msgid "_File"
 msgstr "_Fitxategia"
 
 #: gnome-commander/src/intviewer/window.rs:526
-#: gnome-commander/src/main_win.rs:1401
+#: gnome-commander/src/main_win.rs:1415
 msgid "_View"
 msgstr "_Ikusi"
 
@@ -3858,8 +3789,28 @@ msgstr "Mendebaldekoa (CP1252)"
 msgid "Western (ISO-8859-1)"
 msgstr "Mendebaldekoa (ISO-8859-1)"
 
+#: gnome-commander/src/intviewer/window.rs:608
+msgid "_Rotate Clockwise"
+msgstr "Biratu erlojuaren _noranzkoan"
+
+#: gnome-commander/src/intviewer/window.rs:610
+msgid "Rotate Counter Clockwis_e"
+msgstr "Biratu erlojuaren noranzkoaren _aurka"
+
+#: gnome-commander/src/intviewer/window.rs:612
+msgid "Rotate 180°"
+msgstr "Biratu 180°"
+
+#: gnome-commander/src/intviewer/window.rs:614
+msgid "Flip _Vertical"
+msgstr "Irauli _bertikalean"
+
+#: gnome-commander/src/intviewer/window.rs:616
+msgid "Flip _Horizontal"
+msgstr "Irauli _horizontalean"
+
 #: gnome-commander/src/intviewer/window.rs:620
-#: gnome-commander/src/main_win.rs:1437
+#: gnome-commander/src/main_win.rs:1452
 msgid "_Settings"
 msgstr "_Ezarpenak"
 
@@ -3887,7 +3838,7 @@ msgstr "_120 karak/lerroko"
 msgid "1_60 chars/line"
 msgstr "1_60 karak/lerroko"
 
-#: gnome-commander/src/main.rs:218
+#: gnome-commander/src/main.rs:219
 #, rust-format
 msgid "Failed to create the directory {directory}: {error}"
 msgstr "Huts egin du {directory} direktorioa sortzeak: {error}"
@@ -3904,75 +3855,67 @@ msgstr "Zehaztu ezkerreko panelaren hasierako direktorioa"
 msgid "Specify the start directory for the right panel"
 msgstr "Zehaztu eskuineko panelaren hasierako direktorioa"
 
-#: gnome-commander/src/main_win.rs:196
+#: gnome-commander/src/main_win.rs:169
 msgid "F3 View"
 msgstr "F3 Ikusi"
 
-#: gnome-commander/src/main_win.rs:197
+#: gnome-commander/src/main_win.rs:170
 msgid "F4 Edit"
 msgstr "F4 Editatu"
 
-#: gnome-commander/src/main_win.rs:198
+#: gnome-commander/src/main_win.rs:171
 msgid "F5 Copy"
 msgstr "F5 Kopiatu"
 
-#: gnome-commander/src/main_win.rs:199
+#: gnome-commander/src/main_win.rs:172
 msgid "F6 Move"
 msgstr "F6 Eraman"
 
-#: gnome-commander/src/main_win.rs:200
+#: gnome-commander/src/main_win.rs:173
 msgid "F7 Mkdir"
 msgstr "F7 Sortu dir."
 
-#: gnome-commander/src/main_win.rs:201
+#: gnome-commander/src/main_win.rs:174
 msgid "F8 Delete"
 msgstr "F8 Ezabatu"
 
-#: gnome-commander/src/main_win.rs:202
+#: gnome-commander/src/main_win.rs:175
 msgid "F9 Search"
 msgstr "F9 Bilatu"
 
-#: gnome-commander/src/main_win.rs:230
+#: gnome-commander/src/main_win.rs:206
 msgid "Gnome Commander — ROOT PRIVILEGES"
 msgstr "GNOME Commander — ERRO-PRIBILEGIOAK"
 
-#: gnome-commander/src/main_win.rs:644
+#: gnome-commander/src/main_win.rs:573
 msgid "SHIFT for full paths"
 msgstr "SHIFT bide-izen osoetarako"
 
-#: gnome-commander/src/main_win.rs:645
+#: gnome-commander/src/main_win.rs:574
 msgid "ALT for URIs"
 msgstr "ALT URIetarako"
 
-#: gnome-commander/src/main_win.rs:667
+#: gnome-commander/src/main_win.rs:596
 msgid "SHIFT for new document"
 msgstr "SHIFT dokumentu berrirako"
 
-#: gnome-commander/src/main_win.rs:711
+#: gnome-commander/src/main_win.rs:640
 msgid "Drop connection"
 msgstr "Deskonektatu"
 
-#: gnome-commander/src/main_win.rs:1264
-msgid "Embedded terminal is busy"
-msgstr "Terminal kapsulatua lanpetuta dago"
-
-#: gnome-commander/src/main_win.rs:1269
-msgid "Failed starting shell"
-msgstr "Hutsegitea shell-a abiaraztean"
-
-#: gnome-commander/src/main_win.rs:1384
+#: gnome-commander/src/main_win.rs:1398
 msgid "_Mark"
 msgstr "_Markatu"
 
-#: gnome-commander/src/main_win.rs:1445
+#: gnome-commander/src/main_win.rs:1460
 msgid "_Connections"
 msgstr "_Konexioak"
 
-#: gnome-commander/src/main_win.rs:1457
+#: gnome-commander/src/main_win.rs:1472
 msgid "_Bookmarks"
 msgstr "Laster-_markak"
 
-#: gnome-commander/src/main_win.rs:1477
+#: gnome-commander/src/main_win.rs:1492
 msgid "_Plugins"
 msgstr "_Pluginak"
 
@@ -3998,7 +3941,7 @@ msgstr "“{}” testu-fitxategi exekutagarria da. Exekutatu nahi duzu, ala eduk
 msgid "_Display"
 msgstr "_Bistaratu"
 
-#: gnome-commander/src/open_file.rs:44 gnome-commander/src/user_actions.rs:2315
+#: gnome-commander/src/open_file.rs:44 gnome-commander/src/user_actions.rs:2298
 msgid "_Run"
 msgstr "_Exekutatu"
 
@@ -4037,17 +3980,17 @@ msgstr "Ez dago uzteko botoirik elkarrizketa-koadro batean"
 
 #: gnome-commander/src/plugins/instance.rs:302
 msgid "API registration received after initialization"
-msgstr "API erregistroa hasieratzearen ondoren jaso da"
+msgstr "API erregistroa jaso da hasieratzearen ondoren"
 
 #: gnome-commander/src/plugins/instance.rs:311
 #, rust-format
 msgid "Multiple registrations for API {}"
-msgstr "Erregistro anitz {} APIrako"
+msgstr ""
 
 #: gnome-commander/src/plugins/instance.rs:321
 #, rust-format
 msgid "Registration for unknown API {}"
-msgstr "Erregistroa {} API ezezagunerako"
+msgstr ""
 
 #: gnome-commander/src/plugins/instance.rs:360
 #, rust-format
@@ -4068,15 +4011,15 @@ msgstr ""
 #: gnome-commander/src/plugins/instance.rs:415
 #: gnome-commander/src/plugins/instance.rs:478
 msgid "Child process terminated unexpectedly"
-msgstr "Prozesu haurra espero gabeko moduan amaitu da"
+msgstr "Prozesu haurra ustekabean amaitu da"
 
 #: gnome-commander/src/plugins/instance.rs:442
 msgid "Incoming message exceeded maximum size"
-msgstr "Sarrerako mezuak gehieneko tamaina gainditu du"
+msgstr ""
 
 #: gnome-commander/src/plugins/instance.rs:508
 msgid "Plugin didn't start up within maximum time"
-msgstr "Plugina ez da abiarazi denbora-mugaren barruan"
+msgstr ""
 
 #: gnome-commander/src/plugins/instance.rs:525
 #, rust-format
@@ -4214,7 +4157,7 @@ msgstr "Ez da baliozko komandorik eman."
 msgid "Bad command template."
 msgstr "Okerreko komando-txantiloia."
 
-#: gnome-commander/src/spawn.rs:132 gnome-commander/src/user_actions.rs:201
+#: gnome-commander/src/spawn.rs:132 gnome-commander/src/user_actions.rs:202
 msgid "Unable to execute command."
 msgstr "Ezin da komandoa exekutatu."
 
@@ -4309,31 +4252,31 @@ msgstr "Fitxategiaren edukiak testu soileko moduan iragaziak."
 msgid "Folder"
 msgstr "Karpeta"
 
-#: gnome-commander/src/tags/image.rs:40 plugins/image-metadata.py:37
+#: gnome-commander/src/tags/image.rs:39 plugins/image-metadata.py:37
 msgid "Image"
 msgstr "Irudia"
 
-#: gnome-commander/src/tags/image.rs:45
+#: gnome-commander/src/tags/image.rs:44
 msgid "Width"
 msgstr "Zabalera"
 
-#: gnome-commander/src/tags/image.rs:46
+#: gnome-commander/src/tags/image.rs:45
 msgid "Height"
 msgstr "Altuera"
 
-#: gnome-commander/src/tags/image.rs:47
+#: gnome-commander/src/tags/image.rs:46
 msgid "Image size"
 msgstr "Irudi-tamaina"
 
-#: gnome-commander/src/tags/image.rs:53
+#: gnome-commander/src/tags/image.rs:52
 msgid "Width in pixels."
 msgstr "Zabalera pixeletan."
 
-#: gnome-commander/src/tags/image.rs:54
+#: gnome-commander/src/tags/image.rs:53
 msgid "Height in pixels."
 msgstr "Altuera pixeletan."
 
-#: gnome-commander/src/tags/image.rs:55
+#: gnome-commander/src/tags/image.rs:54
 msgid "Width and height in pixels."
 msgstr "Zabalera eta altuera pixeletan."
 
@@ -4368,7 +4311,7 @@ msgid "Rename all"
 msgstr "Aldatu denen izenak"
 
 #: gnome-commander/src/transfer.rs:485 gnome-commander/src/transfer.rs:548
-#: gnome-commander/src/transfer.rs:661 gnome-commander/src/user_actions.rs:402
+#: gnome-commander/src/transfer.rs:661 gnome-commander/src/user_actions.rs:403
 msgid "Skip all"
 msgstr "Saltatu denak"
 
@@ -4441,540 +4384,548 @@ msgctxt ""
 msgid "{name} (Copy {number})"
 msgstr "{name} ({number}. kopia)"
 
-#: gnome-commander/src/user_actions.rs:187
+#: gnome-commander/src/user_actions.rs:188
 msgid "No search command given."
 msgstr "Ez da bilaketa-komandorik eman."
 
-#: gnome-commander/src/user_actions.rs:188
+#: gnome-commander/src/user_actions.rs:189
 msgid "You can set a command for a search tool in the program options."
 msgstr "Bilaketa-tresna baten komandoa ezarri daiteke programaren aukeretan."
 
-#: gnome-commander/src/user_actions.rs:286
+#: gnome-commander/src/user_actions.rs:287
 msgid "Operation not supported on remote file systems"
 msgstr "Eragiketa ez dago onartuta urruneko fitxategi-sistemetan"
 
-#: gnome-commander/src/user_actions.rs:308
+#: gnome-commander/src/user_actions.rs:309
 msgid "No file selected"
 msgstr "Ez da fitxategirik hautatu"
 
-#: gnome-commander/src/user_actions.rs:325
+#: gnome-commander/src/user_actions.rs:326
 msgid "Too many selected files"
 msgstr "Hautatutako fitxategi gehiegi"
 
-#: gnome-commander/src/user_actions.rs:365
+#: gnome-commander/src/user_actions.rs:366
 msgid "link to %s"
 msgstr "Estekatu hona: %s"
 
-#: gnome-commander/src/user_actions.rs:437
+#: gnome-commander/src/user_actions.rs:438
 #, rust-format
 msgid "Create symbolic links of {count} file in {dir}?"
 msgid_plural "Create symbolic links of {count} files in {dir}?"
 msgstr[0] "Sortu esteka sinbolikoak {dir} direktorioko fitxategi {count}ean?"
 msgstr[1] "Sortu esteka sinbolikoak {dir} direktorioko {count} fitxategitan?"
 
-#: gnome-commander/src/user_actions.rs:447
+#: gnome-commander/src/user_actions.rs:448
 msgid "Create"
 msgstr "Sortu"
 
-#: gnome-commander/src/user_actions.rs:487
+#: gnome-commander/src/user_actions.rs:488
 msgid "Warning"
 msgstr "Abisua"
 
-#: gnome-commander/src/user_actions.rs:487
+#: gnome-commander/src/user_actions.rs:488
 msgid ""
 "The default send-to command only supports one selected file at a time. You "
 "can change the command in the program options."
 msgstr "send-to komando lehenetsiak hautatutako fitxategi bakar bat onartzen du ekintza bakoitzean. Programaren aukeretan komando hori aldatu daiteke."
 
-#: gnome-commander/src/user_actions.rs:718
+#: gnome-commander/src/user_actions.rs:719
 msgid "Terminal command is not configured properly."
 msgstr "Terminal-komandoa ez dago ongi konfiguratuta."
 
-#: gnome-commander/src/user_actions.rs:1217
+#: gnome-commander/src/user_actions.rs:1215
 msgid "There was an error opening home page."
 msgstr "Errorea gertatu da gune nagusia irekitzean."
 
-#: gnome-commander/src/user_actions.rs:1228
+#: gnome-commander/src/user_actions.rs:1226
 msgid "There was an error reporting problem."
 msgstr "Errorea gertatu da arazoari buruz berri ematean."
 
-#: gnome-commander/src/user_actions.rs:1267
+#: gnome-commander/src/user_actions.rs:1265
 msgid "A fast and powerful file manager"
 msgstr "Fitxategi-kudeatzaile azkar eta boteretsua"
 
-#: gnome-commander/src/user_actions.rs:1273
+#: gnome-commander/src/user_actions.rs:1271
 msgid "translator-credits"
 msgstr "Asier Sarasua Garmendia <asiersarasua@ni.eus>"
 
-#: gnome-commander/src/user_actions.rs:1565
+#: gnome-commander/src/user_actions.rs:1548
 msgid "Copy Files"
 msgstr "Kopiatu fitxategiak"
 
-#: gnome-commander/src/user_actions.rs:1571
+#: gnome-commander/src/user_actions.rs:1554
 msgid "Copy File in Current Directory"
 msgstr "Kopiatu fitxategia uneko direktorioan"
 
-#: gnome-commander/src/user_actions.rs:1577
+#: gnome-commander/src/user_actions.rs:1560
 msgid "Move Files"
 msgstr "Lekuz aldatu fitxategiak"
 
-#: gnome-commander/src/user_actions.rs:1583
+#: gnome-commander/src/user_actions.rs:1566
 msgid "_Delete"
 msgstr "Ez_abatu"
 
-#: gnome-commander/src/user_actions.rs:1589
+#: gnome-commander/src/user_actions.rs:1572
 msgid "Delete Permanently"
 msgstr "Ezabatu betiko"
 
-#: gnome-commander/src/user_actions.rs:1595
+#: gnome-commander/src/user_actions.rs:1578
 msgid "View File"
 msgstr "Ikusi fitxategia"
 
-#: gnome-commander/src/user_actions.rs:1601
+#: gnome-commander/src/user_actions.rs:1584
 msgid "View With Internal Viewer"
 msgstr "Ikusi barneko ikustailearekin"
 
-#: gnome-commander/src/user_actions.rs:1607
+#: gnome-commander/src/user_actions.rs:1590
 msgid "View With External Viewer"
 msgstr "Ikusi kanpoko ikustailearekin"
 
-#: gnome-commander/src/user_actions.rs:1613
+#: gnome-commander/src/user_actions.rs:1596
 msgid "Edit"
 msgstr "Editatu"
 
-#: gnome-commander/src/user_actions.rs:1619
+#: gnome-commander/src/user_actions.rs:1602
 msgid "New _Text File"
 msgstr "_Testu-fitxategi berria"
 
-#: gnome-commander/src/user_actions.rs:1625
+#: gnome-commander/src/user_actions.rs:1608
 msgid "_Search…"
 msgstr "_Bilatu…"
 
-#: gnome-commander/src/user_actions.rs:1631
+#: gnome-commander/src/user_actions.rs:1614
 msgid "_Quick Search…"
 msgstr "Bi_laketa azkarra…"
 
-#: gnome-commander/src/user_actions.rs:1637
+#: gnome-commander/src/user_actions.rs:1620
 msgid "Quick _Filter…"
 msgstr "Iragazki _bizkorra…"
 
-#: gnome-commander/src/user_actions.rs:1643
+#: gnome-commander/src/user_actions.rs:1626
 msgid "Change Per_missions"
 msgstr "Aldatu bai_menak"
 
-#: gnome-commander/src/user_actions.rs:1649
+#: gnome-commander/src/user_actions.rs:1632
 msgid "Change _Owner/Group"
 msgstr "Aldatu _Jabea/Taldea"
 
-#: gnome-commander/src/user_actions.rs:1655
+#: gnome-commander/src/user_actions.rs:1638
 msgid "New _Directory"
 msgstr "_Direktorio berria"
 
-#: gnome-commander/src/user_actions.rs:1661
+#: gnome-commander/src/user_actions.rs:1644
 msgid "_Properties…"
 msgstr "_Propietateak…"
 
-#: gnome-commander/src/user_actions.rs:1667
+#: gnome-commander/src/user_actions.rs:1650
 msgid "_Diff"
 msgstr "_Diff"
 
-#: gnome-commander/src/user_actions.rs:1673
+#: gnome-commander/src/user_actions.rs:1656
 msgid "S_ynchronize Directories"
 msgstr "_Sinkronizatu direktorioak"
 
-#: gnome-commander/src/user_actions.rs:1679
+#: gnome-commander/src/user_actions.rs:1662
 msgid "_Rename"
 msgstr "_Aldatu izena"
 
-#: gnome-commander/src/user_actions.rs:1685
+#: gnome-commander/src/user_actions.rs:1668
 msgid "Create Symbolic _Link"
 msgstr "Sortu esteka sin_bolikoa"
 
-#: gnome-commander/src/user_actions.rs:1691
+#: gnome-commander/src/user_actions.rs:1674
 msgid "Advanced _Rename Tool"
 msgstr "I_zena aldatzeko tresna aurreratua"
 
-#: gnome-commander/src/user_actions.rs:1697
+#: gnome-commander/src/user_actions.rs:1680
 msgid "_Send Files"
 msgstr "_Bidali fitxategiak"
 
-#: gnome-commander/src/user_actions.rs:1703
+#: gnome-commander/src/user_actions.rs:1686
 msgid "Qui_t"
 msgstr "_Irten"
 
-#: gnome-commander/src/user_actions.rs:1710
+#: gnome-commander/src/user_actions.rs:1693
 msgid "Toggle Selection"
 msgstr "Txandakatu hautapena"
 
-#: gnome-commander/src/user_actions.rs:1716
+#: gnome-commander/src/user_actions.rs:1699
 msgid "Toggle Selection and Move Down"
 msgstr "Txandakatu hautapena eta eraman behera"
 
-#: gnome-commander/src/user_actions.rs:1728
+#: gnome-commander/src/user_actions.rs:1711
 msgid "_Unselect All"
 msgstr "_Desautatu denak"
 
-#: gnome-commander/src/user_actions.rs:1734
+#: gnome-commander/src/user_actions.rs:1717
 msgid "Select all _Files"
 msgstr "Hautatu _fitxategi guztiak"
 
-#: gnome-commander/src/user_actions.rs:1740
+#: gnome-commander/src/user_actions.rs:1723
 msgid "Unselect all Fi_les"
 msgstr "Desautatu f_itxategi guztiak"
 
-#: gnome-commander/src/user_actions.rs:1746
+#: gnome-commander/src/user_actions.rs:1729
 msgid "Select With _Pattern"
 msgstr "Hautatu _ereduarekin"
 
-#: gnome-commander/src/user_actions.rs:1752
+#: gnome-commander/src/user_actions.rs:1735
 msgid "Unselect With P_attern"
 msgstr "Desautatu e_reduarekin"
 
-#: gnome-commander/src/user_actions.rs:1758
+#: gnome-commander/src/user_actions.rs:1741
 msgid "_Invert Selection"
 msgstr "_Alderantzikatu hautapena"
 
-#: gnome-commander/src/user_actions.rs:1764
+#: gnome-commander/src/user_actions.rs:1747
 msgid "Select Files With Same _Extension"
 msgstr "Hautatu lu_zapen berarekin"
 
-#: gnome-commander/src/user_actions.rs:1770
+#: gnome-commander/src/user_actions.rs:1753
 msgid "Unselect Files With Same E_xtension"
 msgstr "Desautatu l_uzapen bera duten fitxategiak"
 
-#: gnome-commander/src/user_actions.rs:1776
+#: gnome-commander/src/user_actions.rs:1759
 msgid "_Compare Directories"
 msgstr "_Konparatu direktorioak"
 
-#: gnome-commander/src/user_actions.rs:1783
+#: gnome-commander/src/user_actions.rs:1766
 msgid "Cu_t"
 msgstr "_Moztu"
 
-#: gnome-commander/src/user_actions.rs:1801
+#: gnome-commander/src/user_actions.rs:1772
+msgid "_Copy"
+msgstr "_Kopiatu"
+
+#: gnome-commander/src/user_actions.rs:1778
+msgid "_Paste"
+msgstr "_Itsatsi"
+
+#: gnome-commander/src/user_actions.rs:1784
 msgid "Copy _File Names"
 msgstr "Kopiatu _fitxategi-izenak"
 
-#: gnome-commander/src/user_actions.rs:1807
+#: gnome-commander/src/user_actions.rs:1790
 msgid "Copy File Paths"
 msgstr "Kopiatu fitxategi-bideak"
 
-#: gnome-commander/src/user_actions.rs:1813
+#: gnome-commander/src/user_actions.rs:1796
 msgid "Copy File URIs"
 msgstr "Kopiatu fitxategien URIak"
 
-#: gnome-commander/src/user_actions.rs:1826
+#: gnome-commander/src/user_actions.rs:1809
 msgid "Open _Terminal"
 msgstr "Ireki _terminala"
 
-#: gnome-commander/src/user_actions.rs:1833
+#: gnome-commander/src/user_actions.rs:1816
 msgid "Show Device Buttons"
 msgstr "Erakutsi gailuaren botoiak"
 
-#: gnome-commander/src/user_actions.rs:1839
+#: gnome-commander/src/user_actions.rs:1822
 msgid "Show Device List"
 msgstr "Erakutsi gailuen zerrenda"
 
-#: gnome-commander/src/user_actions.rs:1845
+#: gnome-commander/src/user_actions.rs:1828
 msgid "Show Toolbar"
 msgstr "Erakutsi tresna-barra"
 
-#: gnome-commander/src/user_actions.rs:1851
+#: gnome-commander/src/user_actions.rs:1834
 msgid "Show Buttonbar"
 msgstr "Erakutsi botoi-barra"
 
-#: gnome-commander/src/user_actions.rs:1857
+#: gnome-commander/src/user_actions.rs:1840
 msgid "Show Command Line"
 msgstr "Erakutsi komando-lerroa"
 
-#: gnome-commander/src/user_actions.rs:1863
+#: gnome-commander/src/user_actions.rs:1846
 msgid "Show Directory History"
 msgstr "Erakutsi direktorioaren historia"
 
-#: gnome-commander/src/user_actions.rs:1869
+#: gnome-commander/src/user_actions.rs:1852
 msgid "Show Command Line History"
 msgstr "Erakutsi komando-lerroaren historia"
 
-#: gnome-commander/src/user_actions.rs:1875
+#: gnome-commander/src/user_actions.rs:1858
 msgid "Show Hidden Files"
 msgstr "Erakutsi ezkutuko fitxategiak"
 
-#: gnome-commander/src/user_actions.rs:1881
+#: gnome-commander/src/user_actions.rs:1864
 msgid "Show Backup Files"
 msgstr "Erakutsi babeskopia-fitxategiak"
 
-#: gnome-commander/src/user_actions.rs:1887
+#: gnome-commander/src/user_actions.rs:1870
 msgid "Hide Command Line Output When Inactive"
 msgstr "Ezkutatu komando-lerroaren irteera inaktibo dagoenean"
 
-#: gnome-commander/src/user_actions.rs:1893
+#: gnome-commander/src/user_actions.rs:1876
 msgid "Up one Directory"
 msgstr "Igo direktorio bat"
 
-#: gnome-commander/src/user_actions.rs:1899
+#: gnome-commander/src/user_actions.rs:1882
 msgid "Back to Oldest"
 msgstr "Atzera zaharrenera"
 
-#: gnome-commander/src/user_actions.rs:1905
+#: gnome-commander/src/user_actions.rs:1888
 msgid "_Back"
 msgstr "At_zera"
 
-#: gnome-commander/src/user_actions.rs:1911
+#: gnome-commander/src/user_actions.rs:1894
 msgid "_Forward"
 msgstr "A_urrera"
 
-#: gnome-commander/src/user_actions.rs:1917
+#: gnome-commander/src/user_actions.rs:1900
 msgid "Forward to Latest"
 msgstr "Aurrera berrienera"
 
-#: gnome-commander/src/user_actions.rs:1923
+#: gnome-commander/src/user_actions.rs:1906
 msgid "_Refresh"
 msgstr "_Freskatu"
 
-#: gnome-commander/src/user_actions.rs:1929
+#: gnome-commander/src/user_actions.rs:1912
 msgid "_Equal Panel Size"
 msgstr "Panel _berdinaren tamaina"
 
-#: gnome-commander/src/user_actions.rs:1935
+#: gnome-commander/src/user_actions.rs:1918
 msgid "_Maximize Panel Size"
 msgstr "_Maximizatu panel-tamaina"
 
-#: gnome-commander/src/user_actions.rs:1941
+#: gnome-commander/src/user_actions.rs:1924
 msgid "Open Directory in the Left Panel"
 msgstr "Ireki direktorioa ezkerreko panelean"
 
-#: gnome-commander/src/user_actions.rs:1947
+#: gnome-commander/src/user_actions.rs:1930
 msgid "Open Directory in the Right Panel"
 msgstr "Ireki direktorioa eskuineko panelean"
 
-#: gnome-commander/src/user_actions.rs:1953
+#: gnome-commander/src/user_actions.rs:1936
 msgid "Open Directory in the Active Panel"
 msgstr "Ireki direktorioa panel aktiboan"
 
-#: gnome-commander/src/user_actions.rs:1959
+#: gnome-commander/src/user_actions.rs:1942
 msgid "Open Directory in the Inactive Panel"
 msgstr "Ireki direktorioa panel inaktiboan"
 
-#: gnome-commander/src/user_actions.rs:1965
+#: gnome-commander/src/user_actions.rs:1948
 msgid "Change to Directory"
 msgstr "Aldatu direktorioa"
 
-#: gnome-commander/src/user_actions.rs:1971
+#: gnome-commander/src/user_actions.rs:1954
 msgid "Home Directory"
 msgstr "DIrektorio nagusia"
 
-#: gnome-commander/src/user_actions.rs:1977
+#: gnome-commander/src/user_actions.rs:1960
 msgid "Root Directory"
 msgstr "Erroko direktorioa"
 
-#: gnome-commander/src/user_actions.rs:2001
+#: gnome-commander/src/user_actions.rs:1984
 msgid "Close Duplicate Tabs"
 msgstr "Itxi bikoiztutako fitxak"
 
-#: gnome-commander/src/user_actions.rs:2007
+#: gnome-commander/src/user_actions.rs:1990
 msgid "Previous Tab"
 msgstr "Aurreko fitxa"
 
-#: gnome-commander/src/user_actions.rs:2013
+#: gnome-commander/src/user_actions.rs:1996
 msgid "Next Tab"
 msgstr "Hurrengo fitxa"
 
-#: gnome-commander/src/user_actions.rs:2019
+#: gnome-commander/src/user_actions.rs:2002
 msgid "Open Directory in a New Tab"
 msgstr "Ireki direktorioa fitxa berri batean"
 
-#: gnome-commander/src/user_actions.rs:2025
+#: gnome-commander/src/user_actions.rs:2008
 msgid "Open Directory in a New Tab (Inactive Panel)"
 msgstr "Ireki direktorioa fitxa berrian (panel inaktiboa)"
 
-#: gnome-commander/src/user_actions.rs:2031
+#: gnome-commander/src/user_actions.rs:2014
 msgid "Lock/Unlock tab"
 msgstr "Blokeatu/Desblokeatu fitxa"
 
-#: gnome-commander/src/user_actions.rs:2037
+#: gnome-commander/src/user_actions.rs:2020
 msgid "_Horizontal Orientation"
 msgstr "Orientazio _horizontala"
 
-#: gnome-commander/src/user_actions.rs:2043
-msgid "Display Main Menu"
-msgstr "Bistaratu menu nagusia"
+#: gnome-commander/src/user_actions.rs:2026
+msgid "Show Main Menu"
+msgstr "Erakutsi menu nagusia"
 
-#: gnome-commander/src/user_actions.rs:2049
+#: gnome-commander/src/user_actions.rs:2032
 msgid "Move Up"
 msgstr "Mugitu gora"
 
-#: gnome-commander/src/user_actions.rs:2055
+#: gnome-commander/src/user_actions.rs:2038
 msgid "Move Down"
 msgstr "Mugitu behera"
 
-#: gnome-commander/src/user_actions.rs:2061
+#: gnome-commander/src/user_actions.rs:2044
 msgid "Reset Column _Width"
 msgstr "Berrezarri _zutabe-zabalera"
 
-#: gnome-commander/src/user_actions.rs:2067
+#: gnome-commander/src/user_actions.rs:2050
 msgid "Apply Column _Options to all Tabs"
-msgstr "_Aplikatu zutabe-aukerak fitxa guztiei"
+msgstr "Aplikatu zutabe-a_ukerak fitxa guztietan"
 
-#: gnome-commander/src/user_actions.rs:2073
+#: gnome-commander/src/user_actions.rs:2056
 msgid "Show File Menu"
 msgstr "Erakutsi fitxategi-menua"
 
-#: gnome-commander/src/user_actions.rs:2079
+#: gnome-commander/src/user_actions.rs:2062
 msgid "Show List Menu"
 msgstr "Erakutsi zerrenda-menua"
 
-#: gnome-commander/src/user_actions.rs:2085
+#: gnome-commander/src/user_actions.rs:2068
 msgid "Switch to Opposite Panel"
 msgstr "Aldatu aurkako panelera"
 
-#: gnome-commander/src/user_actions.rs:2091
+#: gnome-commander/src/user_actions.rs:2074
 msgid "Swap Panels"
 msgstr "Erakutsi panelak"
 
-#: gnome-commander/src/user_actions.rs:2097
+#: gnome-commander/src/user_actions.rs:2080
 msgid "Show Panel Size Selector"
 msgstr "Erakutsi panel-tamainaren hautatzailea"
 
-#: gnome-commander/src/user_actions.rs:2109
+#: gnome-commander/src/user_actions.rs:2092
 msgid "Calculate Size for all Directories"
 msgstr "Kalkulatu direktorio guztien tamaina"
 
-#: gnome-commander/src/user_actions.rs:2115
+#: gnome-commander/src/user_actions.rs:2098
 msgid "Sort by Name"
 msgstr "Ordenatu izenaren arabera"
 
-#: gnome-commander/src/user_actions.rs:2121
+#: gnome-commander/src/user_actions.rs:2104
 msgid "Sort by Extension"
 msgstr "Ordenatu luzapenaren arabera"
 
-#: gnome-commander/src/user_actions.rs:2127
+#: gnome-commander/src/user_actions.rs:2110
 msgid "Sort by Date"
 msgstr "Ordenatu dataren arabera"
 
-#: gnome-commander/src/user_actions.rs:2133
+#: gnome-commander/src/user_actions.rs:2116
 msgid "Sort by Size"
 msgstr "Ordenatu tamainaren arabera"
 
-#: gnome-commander/src/user_actions.rs:2139
+#: gnome-commander/src/user_actions.rs:2122
 msgid "Sort by Permissions"
 msgstr "Ordenatu baimenen arabera"
 
-#: gnome-commander/src/user_actions.rs:2145
+#: gnome-commander/src/user_actions.rs:2128
 msgid "Sort by Owner"
 msgstr "Ordenatu jabearen arabera"
 
-#: gnome-commander/src/user_actions.rs:2151
+#: gnome-commander/src/user_actions.rs:2134
 msgid "Sort by Group"
 msgstr "Ordenatu taldearen arabera"
 
-#: gnome-commander/src/user_actions.rs:2158
+#: gnome-commander/src/user_actions.rs:2141
 msgid "_Bookmark This Directory…"
 msgstr "Ezarri _laster-marka direktorio honi…"
 
-#: gnome-commander/src/user_actions.rs:2164
+#: gnome-commander/src/user_actions.rs:2147
 msgid "_Manage Bookmarks…"
 msgstr "K_udeatu laster-markak…"
 
-#: gnome-commander/src/user_actions.rs:2176
+#: gnome-commander/src/user_actions.rs:2159
 msgid "Show Bookmarks for Current Device"
 msgstr "Erakutsi uneko gailuaren laster-markak"
 
-#: gnome-commander/src/user_actions.rs:2183
+#: gnome-commander/src/user_actions.rs:2166
 msgid "_Options…"
 msgstr "_Aukerak..."
 
-#: gnome-commander/src/user_actions.rs:2189
+#: gnome-commander/src/user_actions.rs:2172
 msgid "_Keyboard Shortcuts…"
 msgstr "Laster_bideak…"
 
-#: gnome-commander/src/user_actions.rs:2196
+#: gnome-commander/src/user_actions.rs:2179
 msgid "_Remote Server…"
 msgstr "_Urruneko zerbitzaria…"
 
-#: gnome-commander/src/user_actions.rs:2202
+#: gnome-commander/src/user_actions.rs:2185
 msgid "_New Connection…"
 msgstr "_Konexio berria…"
 
-#: gnome-commander/src/user_actions.rs:2208
+#: gnome-commander/src/user_actions.rs:2191
 msgid "Set Connection"
 msgstr "Ezarri konexioa"
 
-#: gnome-commander/src/user_actions.rs:2216
+#: gnome-commander/src/user_actions.rs:2199
 msgid "Connect to First Remote Server"
 msgstr "Konektatu urruneko lehen zerbitzariarekin"
 
-#: gnome-commander/src/user_actions.rs:2222
+#: gnome-commander/src/user_actions.rs:2205
 msgid "Change Left Connection"
 msgstr "Aldatu ezkerreko konexioa"
 
-#: gnome-commander/src/user_actions.rs:2228
+#: gnome-commander/src/user_actions.rs:2211
 msgid "Change Right Connection"
 msgstr "Aldatu eskuineko konexioa"
 
-#: gnome-commander/src/user_actions.rs:2234
+#: gnome-commander/src/user_actions.rs:2217
 msgid "Close Connection"
 msgstr "Itxi konexioa"
 
-#: gnome-commander/src/user_actions.rs:2240
+#: gnome-commander/src/user_actions.rs:2223
 msgid "Drop Connection"
 msgstr "Deskonektatu"
 
-#: gnome-commander/src/user_actions.rs:2247
+#: gnome-commander/src/user_actions.rs:2230
 msgid "_Configure Plugins…"
 msgstr "_Konfiguratu pluginak…"
 
-#: gnome-commander/src/user_actions.rs:2260
+#: gnome-commander/src/user_actions.rs:2243
 msgid "_Documentation"
 msgstr "_Dokumentazioa"
 
-#: gnome-commander/src/user_actions.rs:2272
+#: gnome-commander/src/user_actions.rs:2255
 msgid "Gnome Commander on the _Web"
 msgstr "GNOME Commander _sarean"
 
-#: gnome-commander/src/user_actions.rs:2278
+#: gnome-commander/src/user_actions.rs:2261
 msgid "Report a _Problem"
 msgstr "Bidali mezua _arazoaren berri emanez"
 
-#: gnome-commander/src/user_actions.rs:2284
+#: gnome-commander/src/user_actions.rs:2267
 msgid "_About"
 msgstr "Honi _buruz"
 
-#: gnome-commander/src/user_actions.rs:2291
+#: gnome-commander/src/user_actions.rs:2274
 msgid "Jump to Panels"
 msgstr "Joan paneletara"
 
-#: gnome-commander/src/user_actions.rs:2297
+#: gnome-commander/src/user_actions.rs:2280
 msgid "Jump to Command Line"
 msgstr "Joan komando-lerrora"
 
-#: gnome-commander/src/user_actions.rs:2303
+#: gnome-commander/src/user_actions.rs:2286
 msgid "Jump to Command Output"
 msgstr "Joan komando-irteerara"
 
-#: gnome-commander/src/user_actions.rs:2309
+#: gnome-commander/src/user_actions.rs:2292
 msgid "Clear Command Line"
 msgstr "Garbitu komando-lerroa"
 
-#: gnome-commander/src/user_actions.rs:2321
+#: gnome-commander/src/user_actions.rs:2304
 msgid "Run in _Terminal"
 msgstr "Exekutatu _terminalean"
 
-#: gnome-commander/src/user_actions.rs:2327
+#: gnome-commander/src/user_actions.rs:2310
 msgid "Run _Ignoring Output"
 msgstr "Exekutatu irteerari _ez ikusiarena eginez"
 
-#: gnome-commander/src/user_actions.rs:2333
+#: gnome-commander/src/user_actions.rs:2316
 msgid "Open Current File"
 msgstr "Ireki uneko fitxategia"
 
-#: gnome-commander/src/user_actions.rs:2339
+#: gnome-commander/src/user_actions.rs:2322
 msgid "Add Current Directory to Command Line"
 msgstr "Gehitu uneko direktorioa komando-lerroari"
 
-#: gnome-commander/src/user_actions.rs:2345
+#: gnome-commander/src/user_actions.rs:2328
 msgid "Add Current File Name to Command Line"
 msgstr "Gehitu uneko fitxategi-izena komando-lerroari"
 
-#: gnome-commander/src/user_actions.rs:2351
+#: gnome-commander/src/user_actions.rs:2334
 msgid "Add Current File Path to Command Line"
 msgstr "Gehitu uneko fitxategiaren bide-izena komando-lerroari"
 
@@ -4982,55 +4933,55 @@ msgstr "Gehitu uneko fitxategiaren bide-izena komando-lerroari"
 msgid "Cannot create a temporary file."
 msgstr "Ezin da aldi baterako fitxategia sortu."
 
-#: gnome-commander/src/utils.rs:307
+#: gnome-commander/src/utils.rs:328
 #, rust-format
 msgid "There was an error while opening help uri {uri}."
 msgstr "Errorea gertatu da laguntzako {uri} URIa irekitzean."
 
-#: gnome-commander/src/utils.rs:408
+#: gnome-commander/src/utils.rs:429
 #, rust-format
 msgid "{} PiB"
 msgid_plural "{} PiB"
 msgstr[0] "PiB {}"
 msgstr[1] "{} PiB"
 
-#: gnome-commander/src/utils.rs:411
+#: gnome-commander/src/utils.rs:432
 #, rust-format
 msgid "{} TiB"
 msgid_plural "{} TiB"
 msgstr[0] "TiB {}"
 msgstr[1] "{} TiB"
 
-#: gnome-commander/src/utils.rs:414
+#: gnome-commander/src/utils.rs:435
 #, rust-format
 msgid "{} GiB"
 msgid_plural "{} GiB"
 msgstr[0] "GiB {}"
 msgstr[1] "{} GiB"
 
-#: gnome-commander/src/utils.rs:417
+#: gnome-commander/src/utils.rs:438
 #, rust-format
 msgid "{} MiB"
 msgid_plural "{} MiB"
 msgstr[0] "MiB {}"
 msgstr[1] "{} MiB"
 
-#: gnome-commander/src/utils.rs:420
+#: gnome-commander/src/utils.rs:441
 #, rust-format
 msgid "{} KiB"
 msgid_plural "{} KiB"
 msgstr[0] "{} KiB"
 msgstr[1] "{} KiB"
 
-#: gnome-commander/src/utils.rs:423 gnome-commander/src/utils.rs:434
-#: gnome-commander/src/utils.rs:438
+#: gnome-commander/src/utils.rs:444 gnome-commander/src/utils.rs:455
+#: gnome-commander/src/utils.rs:459
 #, rust-format
 msgid "{} byte"
 msgid_plural "{} bytes"
 msgstr[0] "Byte {}"
 msgstr[1] "{} byte"
 
-#: gnome-commander/src/utils.rs:587
+#: gnome-commander/src/utils.rs:608
 msgid "Closing of a file enumerator failed"
 msgstr "Fitxategi-enumeratzaile bat ixteak huts egin du"
 
@@ -5081,7 +5032,7 @@ msgstr "\"{}\" erauzteak huts egin du."
 #: plugins/archives.py:551 plugins/archives.py:580
 #, python-brace-format
 msgid "Destination file \"{}\" already exists. Overwrite?"
-msgstr "Helburuko \"{}\" fitxategia badago lehendik. Gainidatzi?"
+msgstr ""
 
 #: plugins/archives.py:586
 msgid "Apply to _all"
@@ -5101,7 +5052,7 @@ msgstr "Aldatze-data"
 
 #: plugins/document-metadata.py:51
 msgid "Date and time when the document was last modified"
-msgstr "Dokumentua azkenekoz aldatu den data eta ordua"
+msgstr "Dokumentua azkenekoz aldatu zen data eta ordua"
 
 #: plugins/document-metadata.py:56
 msgid "Description of a document"
@@ -5149,7 +5100,7 @@ msgstr "Sorrera-data"
 
 #: plugins/document-metadata.py:75
 msgid "Date and time when a document was created"
-msgstr "Dokumentu bat sortu den data eta ordua"
+msgstr ""
 
 #: plugins/document-metadata.py:79
 msgid "Revision Count"
@@ -5157,7 +5108,7 @@ msgstr "Berrikuspen-kopurua"
 
 #: plugins/document-metadata.py:80
 msgid "Number of times a document has been edited"
-msgstr "Dokumentu bat zenbat aldiz editatu den"
+msgstr ""
 
 #: plugins/document-metadata.py:84
 msgid "Editing Duration"
@@ -5165,7 +5116,7 @@ msgstr "Edizioaren iraupena"
 
 #: plugins/document-metadata.py:85
 msgid "Total time spent editing a document"
-msgstr "Dokumentu bat editatzen erabilitako denbora osoa"
+msgstr ""
 
 #: plugins/document-metadata.py:89
 msgid "Generator"
@@ -5183,7 +5134,7 @@ msgstr "Hasierako sortzailea"
 
 #: plugins/document-metadata.py:97
 msgid "Name of the initial creator of a document"
-msgstr "Dokumentu baten hasierako sortzailearen izena"
+msgstr ""
 
 #: plugins/document-metadata.py:101
 msgid "Keyword"
@@ -5199,7 +5150,7 @@ msgstr "Inprimatze-data"
 
 #: plugins/document-metadata.py:107
 msgid "Date and time when a document was last printed"
-msgstr "Dokumentu bat azkenekoz inprimatu zen data eta ordua"
+msgstr ""
 
 #: plugins/document-metadata.py:111
 msgid "Printed By"
@@ -5207,11 +5158,11 @@ msgstr "Honek inprimitua:"
 
 #: plugins/document-metadata.py:112
 msgid "Name of the last person who printed a document"
-msgstr "Dokumentu bat azkenekoz inprimatu zuen pertsonaren izena"
+msgstr ""
 
 #: plugins/document-metadata.py:117
 msgid "Document template that was used to create a document"
-msgstr "Dokumentu bat sortzeko erabili zen txantiloia"
+msgstr ""
 
 #: plugins/document-metadata.py:122
 msgid "Cell Count"
@@ -5232,7 +5183,7 @@ msgstr ""
 
 #: plugins/document-metadata.py:136
 msgid "Draw Count"
-msgstr "Marrazki kopurua"
+msgstr ""
 
 #: plugins/document-metadata.py:138
 msgid ""
@@ -5241,11 +5192,11 @@ msgstr ""
 
 #: plugins/document-metadata.py:143
 msgid "Frame Count"
-msgstr "Marko kopurua"
+msgstr ""
 
 #: plugins/document-metadata.py:145
 msgid "Number of text boxes that a document producer has counted in a document"
-msgstr "Dokumentu-ekoizle batek dokumentu batean zenbat testu-koadro zenbatu dituen"
+msgstr ""
 
 #: plugins/document-metadata.py:150
 msgid "Image Count"
@@ -5253,17 +5204,17 @@ msgstr "Irudi kopurua"
 
 #: plugins/document-metadata.py:151
 msgid "Number of images that a document producer has counted in a document"
-msgstr "Dokumentu-ekoizle batek dokumentu batean zenbat irudi zenbatu dituen"
+msgstr ""
 
 #: plugins/document-metadata.py:155
 msgid "Non-Whitespace Character Count"
-msgstr "Zuriuneak ez diren karaktereen kopurua"
+msgstr ""
 
 #: plugins/document-metadata.py:157
 msgid ""
 "Number of non-white space characters that a document producer has counted in "
 "a document"
-msgstr "Dokumentu-ekoizle batek dokumentu batean zuriuneak ez diren zenbat karaktere zenbatu dituen"
+msgstr ""
 
 #: plugins/document-metadata.py:162
 msgid "Object Count"
@@ -5277,7 +5228,7 @@ msgstr ""
 
 #: plugins/document-metadata.py:169
 msgid "OLE Object Count"
-msgstr "OLE objektuen kopurua"
+msgstr ""
 
 #: plugins/document-metadata.py:171
 msgid ""
@@ -5291,7 +5242,7 @@ msgstr "Orrialde kopurua"
 
 #: plugins/document-metadata.py:178
 msgid "Number of pages that a document producer has calculated for a document"
-msgstr "Dokumentu-ekoizle batek dokumentu batean zenbat orrialde dauden kalkulatu dituen"
+msgstr ""
 
 #: plugins/document-metadata.py:183
 msgid "Paragraph Count"
@@ -5299,7 +5250,7 @@ msgstr "Paragrafo kopurua"
 
 #: plugins/document-metadata.py:185
 msgid "Number of paragraphs that a document producer has counted in a document"
-msgstr "Dokumentu-ekoizle batek dokumentu batean zenbat paragrafo zenbatu dituen"
+msgstr ""
 
 #: plugins/document-metadata.py:190
 msgid "Row Count"
@@ -5307,7 +5258,7 @@ msgstr "Errenkada kopurua"
 
 #: plugins/document-metadata.py:191
 msgid "Number of lines contained in a document instance"
-msgstr "Dokumentu-instantzia batek zenbat lerro dituen"
+msgstr ""
 
 #: plugins/document-metadata.py:195
 msgid "Sentence Count"
@@ -5315,7 +5266,7 @@ msgstr "Esaldi kopurua"
 
 #: plugins/document-metadata.py:197
 msgid "Number of sentences that a document producer has counted in a document"
-msgstr "Dokumentu-ekoizle batek dokumentu batean zenbat esaldi zenbatu dituen"
+msgstr ""
 
 #: plugins/document-metadata.py:202
 msgid "Syllable Count"
@@ -5323,7 +5274,7 @@ msgstr "Silaba kopurua"
 
 #: plugins/document-metadata.py:204
 msgid "Number of syllables that a document producer has counted in a document"
-msgstr "Dokumentu-ekoizle batek dokumentu batean zenbat silaba zenbatu dituen"
+msgstr ""
 
 #: plugins/document-metadata.py:209
 msgid "Table Count"
@@ -5339,7 +5290,7 @@ msgstr "Hitz kopurua"
 
 #: plugins/document-metadata.py:215
 msgid "Number of words that a document producer has counted in a document"
-msgstr "Dokumentu-ekoizle batek dokumentu batean zenbat hitz zenbatu dituen"
+msgstr ""
 
 #: plugins/document-metadata.py:221
 msgid "Manager"
@@ -5347,7 +5298,7 @@ msgstr "Zuzendaria"
 
 #: plugins/document-metadata.py:222
 msgid "Name of a supervisor associated with the document"
-msgstr "Dokumentu bati lotutako gainbegiralearen izena"
+msgstr ""
 
 #: plugins/document-metadata.py:226
 msgid "Company"
@@ -5355,23 +5306,23 @@ msgstr "Enpresa"
 
 #: plugins/document-metadata.py:227
 msgid "Name of a company associated with the document"
-msgstr "Dokumentu bati lotutako enpresaren izena"
+msgstr ""
 
 #: plugins/document-metadata.py:234
 msgid "Presentation Format"
-msgstr "Aurkezpen-formatua"
+msgstr "Aurkezpenaren formatua"
 
 #: plugins/document-metadata.py:235
 msgid "Intended format for a presentation document"
-msgstr "Aurkezpen-dokumentu batentzat pentsatutako formatua"
+msgstr ""
 
 #: plugins/document-metadata.py:241
 msgid "Slide Count"
-msgstr "Diapositiba kopurua"
+msgstr "Diapositiba-kopurua"
 
 #: plugins/document-metadata.py:242
 msgid "Number of slides in a presentation document"
-msgstr "Aurkezpen-dokumentu baten diapositiba kopurua"
+msgstr ""
 
 #: plugins/document-metadata.py:246
 msgid "Note Count"
@@ -5379,7 +5330,7 @@ msgstr "Ohar kopurua"
 
 #: plugins/document-metadata.py:247
 msgid "Number of slides in a presentation containing notes"
-msgstr "Aurkezpen batean oharrak dituzten diapositiben kopurua"
+msgstr ""
 
 #: plugins/document-metadata.py:252
 msgid "Hidden Slide Count"
@@ -5387,15 +5338,15 @@ msgstr "Ezkutuko diapositiba kopurua"
 
 #: plugins/document-metadata.py:253
 msgid "Number of hidden slides in a presentation document"
-msgstr "Aurkezpen-dokumentu batean ezkutuan dauden diapositiben kopurua"
+msgstr ""
 
 #: plugins/document-metadata.py:257
 msgid "Multimedia Clip Count"
-msgstr "Multimedia-bideoen kopurua"
+msgstr "Multimediako bideo kopurua"
 
 #: plugins/document-metadata.py:258
 msgid "Number of sound or video clips that are present in the document"
-msgstr "Dokumentuan zenbat soinu- edo bideo-klip dauden"
+msgstr ""
 
 #: plugins/document-metadata.py:262
 msgid "Scale Crop"
@@ -5407,11 +5358,11 @@ msgstr ""
 
 #: plugins/document-metadata.py:267
 msgid "Links Up-to-Date"
-msgstr "Estekak eguneratuta"
+msgstr ""
 
 #: plugins/document-metadata.py:268
 msgid "Indicates whether hyperlinks in a document are up-to-date"
-msgstr "Dokumentu bateko hiperestekak eguneratuta dauden adierazten du"
+msgstr ""
 
 #: plugins/document-metadata.py:273
 msgid "Shared Document"
@@ -5436,7 +5387,7 @@ msgstr "Aplikazioaren bertsioa"
 
 #: plugins/document-metadata.py:287
 msgid "Version of the application which produced this document"
-msgstr "Dokumentu hau ekoiztu duen aplikazioaren bertsioa"
+msgstr ""
 
 #: plugins/document-metadata.py:291
 msgid "Password-Protected"
@@ -5444,11 +5395,11 @@ msgstr "Pasahitzez babestuta"
 
 #: plugins/document-metadata.py:292
 msgid "Security level of this document: password-protected"
-msgstr "Dokumentu honen segurtasun-maila: pasahitzez babestuta"
+msgstr ""
 
 #: plugins/document-metadata.py:296
 msgid "Read-Only Recommended"
-msgstr "Irakurtzeko soilik gomendatua"
+msgstr ""
 
 #: plugins/document-metadata.py:298
 msgid "Security level of this document: recommended to be opened as read-only"
@@ -5456,7 +5407,7 @@ msgstr ""
 
 #: plugins/document-metadata.py:303
 msgid "Read-Only Enforced"
-msgstr "Irakurtzeko soilik derrigortuta"
+msgstr ""
 
 #: plugins/document-metadata.py:304
 msgid "Security level of this document: enforced to be opened as read-only"
@@ -5464,7 +5415,7 @@ msgstr ""
 
 #: plugins/document-metadata.py:308
 msgid "Locked for Annotation"
-msgstr "Oharpenetarako blokeatuta"
+msgstr ""
 
 #: plugins/document-metadata.py:309
 msgid "Security level of this document: locked for annotation"
@@ -5489,7 +5440,7 @@ msgstr ""
 
 #: plugins/document-metadata.py:326
 msgid "Keywords to support searching and indexing"
-msgstr "Bilaketak eta indizeak onartzeko gako-hitzak"
+msgstr ""
 
 #: plugins/document-metadata.py:331
 msgid "Last Modified By"
@@ -5505,15 +5456,15 @@ msgstr "Azken inprimaketa"
 
 #: plugins/document-metadata.py:337
 msgid "Date and time of the last printing"
-msgstr "Azken inprimatzearen data eta ordua"
+msgstr ""
 
 #: plugins/document-metadata.py:345 plugins/multimedia-metadata.py:108
 msgid "Version"
-msgstr "Bertsioa"
+msgstr ""
 
 #: plugins/document-metadata.py:346
 msgid "Version number, set by the user or by the application"
-msgstr "Bertsio-zenbakia, erabiltzaileak edo aplikazioak ezarria"
+msgstr ""
 
 #: plugins/document-metadata.py:352
 msgid "Contributor"
@@ -5525,7 +5476,7 @@ msgstr ""
 
 #: plugins/document-metadata.py:357
 msgid "Coverage"
-msgstr "Estaldura"
+msgstr ""
 
 #: plugins/document-metadata.py:359
 msgid ""
@@ -5535,19 +5486,19 @@ msgstr ""
 
 #: plugins/document-metadata.py:366
 msgid "The file format of the document"
-msgstr "Dokumentuaren fitxategi-formatua"
+msgstr ""
 
 #: plugins/document-metadata.py:370
 msgid "Identifier"
-msgstr "Identifikatzailea"
+msgstr ""
 
 #: plugins/document-metadata.py:371
 msgid "Unique identifier of the document"
-msgstr "Dokumentuaren identifikatzaile bakarra"
+msgstr ""
 
 #: plugins/document-metadata.py:376
 msgid "Entity responsible for making the document available"
-msgstr "Dokumentua argitaratzearen erantzule den erakundea"
+msgstr ""
 
 #: plugins/document-metadata.py:380
 msgid "Relationship"
@@ -5571,7 +5522,7 @@ msgstr "Iturburua"
 
 #: plugins/document-metadata.py:391
 msgid "A related document from which this document is derived"
-msgstr "Dokumentuaren iturburu gisa erabili den beste dokumentu bat"
+msgstr ""
 
 #: plugins/document-metadata.py:393
 msgid "Type"
@@ -5579,7 +5530,7 @@ msgstr "Mota"
 
 #: plugins/document-metadata.py:393
 msgid "The nature or genre of the document"
-msgstr "Dokumentuaren izaera edo generoa"
+msgstr ""
 
 #: plugins/document-metadata.py:402
 msgid "PDF Version"
@@ -5587,7 +5538,7 @@ msgstr "PDF bertsioa"
 
 #: plugins/document-metadata.py:403
 msgid "The PDF version of the document"
-msgstr "Dokumentuaren PDF bertsioa"
+msgstr ""
 
 #: plugins/document-metadata.py:410
 msgid "Metadata Date"
@@ -5599,7 +5550,7 @@ msgstr ""
 
 #: plugins/document-metadata.py:415
 msgid "Initial Generator"
-msgstr "Hasierako sortzailea"
+msgstr ""
 
 #: plugins/document-metadata.py:416
 msgid "Name of the first known tool used to create the document"
@@ -5607,7 +5558,7 @@ msgstr ""
 
 #: plugins/document-metadata.py:420
 msgid "PDF/A Part"
-msgstr "PDF/A zatia"
+msgstr ""
 
 #: plugins/document-metadata.py:422
 msgid ""
@@ -5674,7 +5625,7 @@ msgstr "Lagin bakoitzeko bitak"
 
 #: plugins/image-metadata.py:59
 msgid "The number of bits per image component."
-msgstr "Irudi-osagai bakoitzeko bit kopurua."
+msgstr ""
 
 #: plugins/image-metadata.py:63
 msgid "Compression"
@@ -5692,11 +5643,11 @@ msgstr "Interpretazio fotometrikoa"
 
 #: plugins/image-metadata.py:71
 msgid "The pixel composition."
-msgstr "Pixel-konposizioa."
+msgstr ""
 
 #: plugins/image-metadata.py:75
 msgid "Thresholding"
-msgstr "Atalasea"
+msgstr ""
 
 #: plugins/image-metadata.py:77
 msgid ""
@@ -5730,7 +5681,7 @@ msgstr "Betetze-ordena"
 
 #: plugins/image-metadata.py:97
 msgid "The logical order of bits within a byte"
-msgstr "Bit-ordena logikoa byte batean"
+msgstr ""
 
 #: plugins/image-metadata.py:101
 msgid "Document Name"
@@ -5783,7 +5734,7 @@ msgstr "Laginak pixeleko"
 
 #: plugins/image-metadata.py:131
 msgid "The number of components per pixel."
-msgstr "Osagai kopurua pixeleko."
+msgstr ""
 
 #: plugins/image-metadata.py:135
 msgid "Rows per Strip"
@@ -5846,7 +5797,7 @@ msgstr "Orrialde-izena"
 
 #: plugins/image-metadata.py:174
 msgid "The name of the page from which this image was scanned."
-msgstr ""
+msgstr "Irudia eskaneatu den orrialdearen izena."
 
 #: plugins/image-metadata.py:178
 msgid "X Position"
@@ -5891,7 +5842,7 @@ msgstr "T4 aukerak"
 
 #: plugins/image-metadata.py:200
 msgid "T.4-encoding options."
-msgstr ""
+msgstr "T.4 kodeketa-aukerak."
 
 #: plugins/image-metadata.py:201
 msgid "T6 Options"
@@ -5899,7 +5850,7 @@ msgstr "T6 aukerak"
 
 #: plugins/image-metadata.py:201
 msgid "T.6-encoding options."
-msgstr ""
+msgstr "T.6 kodeketa-aukerak."
 
 #: plugins/image-metadata.py:204
 msgid "Resolution Unit"
@@ -5995,7 +5946,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:266
 msgid "Color Map"
-msgstr "Kolore-mapa"
+msgstr ""
 
 #: plugins/image-metadata.py:268
 msgid ""
@@ -6017,7 +5968,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:280
 msgid "Tile Width"
-msgstr "Lauza-zabalera"
+msgstr ""
 
 #: plugins/image-metadata.py:281
 msgid "The tile width in pixels. This is the number of columns in each tile."
@@ -6025,7 +5976,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:285
 msgid "Tile Length"
-msgstr "Lauza-luzera"
+msgstr ""
 
 #: plugins/image-metadata.py:287
 msgid ""
@@ -6034,7 +5985,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:292
 msgid "Ink Set"
-msgstr "Tinta multzoa"
+msgstr ""
 
 #: plugins/image-metadata.py:293
 msgid ""
@@ -6043,7 +5994,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:297
 msgid "Ink Names"
-msgstr "Tinta-izenak"
+msgstr ""
 
 #: plugins/image-metadata.py:299
 msgid ""
@@ -6052,11 +6003,11 @@ msgstr ""
 
 #: plugins/image-metadata.py:302
 msgid "Number Of Inks"
-msgstr "Tinta kopurua"
+msgstr ""
 
 #: plugins/image-metadata.py:302
 msgid "The number of inks."
-msgstr "Tinta kopurua."
+msgstr ""
 
 #: plugins/image-metadata.py:305
 msgid "Dot Range"
@@ -6069,7 +6020,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:311
 msgid "Target Printer"
-msgstr "Helburuko inprimagailua"
+msgstr ""
 
 #: plugins/image-metadata.py:313
 msgid ""
@@ -6079,7 +6030,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:318
 msgid "Extra Samples"
-msgstr "Lagin gehigarriak"
+msgstr ""
 
 #: plugins/image-metadata.py:320
 msgid ""
@@ -6089,7 +6040,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:325
 msgid "Sample Format"
-msgstr "Lagin-formatua"
+msgstr ""
 
 #: plugins/image-metadata.py:326
 msgid "This field specifies how to interpret each data sample in a pixel."
@@ -6115,7 +6066,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:352
 msgid "JPEG tables"
-msgstr "JPEG taulak"
+msgstr ""
 
 #: plugins/image-metadata.py:354
 msgid ""
@@ -6125,7 +6076,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:359
 msgid "JPEG Process"
-msgstr "JPEG prozesua"
+msgstr ""
 
 #: plugins/image-metadata.py:360
 msgid "This field indicates the process used to produce the compressed data"
@@ -6170,7 +6121,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:386
 msgid "Windows Rating"
-msgstr "Windows balorazioa"
+msgstr ""
 
 #: plugins/image-metadata.py:386
 msgid "Rating tag used by Windows"
@@ -6211,7 +6162,7 @@ msgstr "Copyright-a"
 
 #: plugins/image-metadata.py:406
 msgid "Copyright information."
-msgstr "Copyright-informazioa."
+msgstr ""
 
 #: plugins/image-metadata.py:409
 msgid "Exposure Time"
@@ -6223,11 +6174,11 @@ msgstr "Esposizio-denbora, segundotan."
 
 #: plugins/image-metadata.py:412
 msgid "FNumber"
-msgstr "F zenbakia"
+msgstr ""
 
 #: plugins/image-metadata.py:412
 msgid "The F number."
-msgstr "F zenbakia."
+msgstr ""
 
 #: plugins/image-metadata.py:415
 msgid "Inter Color Profile"
@@ -6279,7 +6230,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:448
 msgid "Interlace"
-msgstr "Gurutzelarkatzea"
+msgstr ""
 
 #: plugins/image-metadata.py:449
 msgid "Indicates the field number of multifield images."
@@ -6311,11 +6262,11 @@ msgstr "Exif bertsioa"
 
 #: plugins/image-metadata.py:466
 msgid "The version of this standard supported."
-msgstr "Estandar honen zein bertsio onartzen den."
+msgstr ""
 
 #: plugins/image-metadata.py:470
 msgid "Date Time Original"
-msgstr "Jatorrizkoaren data eta ordua"
+msgstr ""
 
 #: plugins/image-metadata.py:471
 msgid "The date and time when the original image data was generated."
@@ -6393,11 +6344,11 @@ msgstr ""
 
 #: plugins/image-metadata.py:517
 msgid "Brightness Value"
-msgstr "Distira-balioa"
+msgstr ""
 
 #: plugins/image-metadata.py:518
 msgid "The value of brightness."
-msgstr "Distiraren balioa."
+msgstr ""
 
 #: plugins/image-metadata.py:522
 msgid "Exposure Bias Value"
@@ -6469,19 +6420,19 @@ msgstr "Maiztasun espazialaren erantzuna"
 
 #: plugins/image-metadata.py:555 plugins/image-metadata.py:675
 msgid "SFR of the camera."
-msgstr "Kameraren maiztasun espazialaren erantzuna"
+msgstr ""
 
 #: plugins/image-metadata.py:557
 msgid "Noise"
-msgstr "Zarata"
+msgstr ""
 
 #: plugins/image-metadata.py:557
 msgid "Noise measurement values."
-msgstr "Zarata-neurketaren balioak."
+msgstr ""
 
 #: plugins/image-metadata.py:560
 msgid "Image Number"
-msgstr "Irudi-zenbakia"
+msgstr ""
 
 #: plugins/image-metadata.py:561
 msgid "Number assigned to an image, e.g., in a chained image burst."
@@ -6489,7 +6440,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:565
 msgid "Security Classification"
-msgstr "Segurtasun-sailkapena"
+msgstr ""
 
 #: plugins/image-metadata.py:566
 msgid "Security classification assigned to the image."
@@ -6497,7 +6448,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:570
 msgid "Image History"
-msgstr "Irudi-historia"
+msgstr ""
 
 #: plugins/image-metadata.py:571
 msgid "Record of what has been done to the image."
@@ -6579,7 +6530,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:625
 msgid "Windows Title"
-msgstr "Windows titulua"
+msgstr ""
 
 #: plugins/image-metadata.py:626
 msgid "Title tag used by Windows, encoded in UCS2"
@@ -6587,7 +6538,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:630
 msgid "Windows Comment"
-msgstr "Windows iruzkina"
+msgstr ""
 
 #: plugins/image-metadata.py:631
 msgid "Comment tag used by Windows, encoded in UCS2"
@@ -6595,7 +6546,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:635
 msgid "Windows Author"
-msgstr "Windows egilea"
+msgstr ""
 
 #: plugins/image-metadata.py:636
 msgid "Author tag used by Windows, encoded in UCS2"
@@ -6690,7 +6641,7 @@ msgstr "Sentsore-metodoa"
 
 #: plugins/image-metadata.py:711
 msgid "Type of image sensor."
-msgstr "Irudi-sentsorearen mota"
+msgstr ""
 
 #: plugins/image-metadata.py:715
 msgid "File Source"
@@ -6836,7 +6787,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:810
 msgid "Camera Owner Name"
-msgstr "Kamera-jabearen izena"
+msgstr ""
 
 #: plugins/image-metadata.py:812
 msgid ""
@@ -6846,7 +6797,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:817
 msgid "Body Serial Number"
-msgstr "Gorputzaren serie-zenbakia"
+msgstr ""
 
 #: plugins/image-metadata.py:819
 msgid ""
@@ -6856,7 +6807,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:824
 msgid "Lens Specification"
-msgstr "Leiar-espezifikazioa"
+msgstr ""
 
 #: plugins/image-metadata.py:826
 msgid ""
@@ -6868,7 +6819,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:831
 msgid "Lens Make"
-msgstr "Leiar-egilea"
+msgstr ""
 
 #: plugins/image-metadata.py:832
 msgid "This tag records the lens manufactor as an ASCII string."
@@ -6876,7 +6827,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:836
 msgid "Lens Model"
-msgstr "Leiar-modeloa"
+msgstr ""
 
 #: plugins/image-metadata.py:838
 msgid ""
@@ -6885,7 +6836,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:843
 msgid "Lens Serial Number"
-msgstr "Leiarraren serie-zenbakia"
+msgstr ""
 
 #: plugins/image-metadata.py:845
 msgid ""
@@ -6903,7 +6854,7 @@ msgstr "Gamma koefizientearen balioa adierazten du."
 
 #: plugins/image-metadata.py:851
 msgid "Black Level"
-msgstr "Beltz-maila"
+msgstr ""
 
 #: plugins/image-metadata.py:853
 msgid ""
@@ -6935,7 +6886,7 @@ msgstr "Irudi-fitxategiaren formatuarekiko"
 
 #: plugins/image-metadata.py:872
 msgid "File format of image file"
-msgstr "Irudi-fitxategiaren fitxategi-formatua"
+msgstr ""
 
 #: plugins/image-metadata.py:876
 msgid "Related Image Width"
@@ -6943,7 +6894,7 @@ msgstr "Irudiaren zabalerarekiko"
 
 #: plugins/image-metadata.py:877
 msgid "Image width"
-msgstr "Irudi-zabalera"
+msgstr ""
 
 #: plugins/image-metadata.py:881
 msgid "Related Image Length"
@@ -6951,11 +6902,11 @@ msgstr "Irudiaren luzerarekiko"
 
 #: plugins/image-metadata.py:882
 msgid "Image height"
-msgstr "Irudi-altuera"
+msgstr ""
 
 #: plugins/image-metadata.py:886
 msgid "GPS Version ID"
-msgstr "GPS bertsioaren IDa"
+msgstr ""
 
 #: plugins/image-metadata.py:887
 msgid "Indicates the version of <GPSInfoIFD>. The version is given as 2.0.0.0."
@@ -6973,7 +6924,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:898
 msgid "GPS Latitude"
-msgstr "GPS latitudea"
+msgstr ""
 
 #: plugins/image-metadata.py:900
 msgid ""
@@ -6996,7 +6947,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:912
 msgid "GPS Longitude"
-msgstr "GPS longitudea"
+msgstr ""
 
 #: plugins/image-metadata.py:914
 msgid ""
@@ -7019,7 +6970,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:926
 msgid "GPS Time Stamp"
-msgstr ""
+msgstr "GPS denbora-zigilua"
 
 #: plugins/image-metadata.py:928
 msgid ""
@@ -7083,7 +7034,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:968
 msgid "GPS Speed"
-msgstr "GPS abiadura"
+msgstr ""
 
 #: plugins/image-metadata.py:969
 msgid "Indicates the speed of GPS receiver movement."
@@ -7282,7 +7233,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:1176 plugins/image-metadata.py:1186
 msgid "EXIF"
-msgstr "EXIF"
+msgstr ""
 
 #: plugins/menu-scripts.py:58
 #, python-brace-format
@@ -7312,7 +7263,7 @@ msgstr "Albumaren irabazia"
 
 #: plugins/multimedia-metadata.py:39
 msgid "Replay Gain for this album"
-msgstr "Album honen erreprodukzio-irabazia"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:43
 msgid "Album Peak"
@@ -7328,7 +7279,7 @@ msgstr "Bit-emaria"
 
 #: plugins/multimedia-metadata.py:46
 msgid "Bitrate in bps"
-msgstr "Bit-emaria bps-etan"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:50
 msgid "The audio sample size"
@@ -7340,35 +7291,35 @@ msgstr "Kanalak"
 
 #: plugins/multimedia-metadata.py:52
 msgid "Number of channels"
-msgstr "Kanal kopurua"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:56
 msgid "Codec Description"
-msgstr "Kodek-deskribapena"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:57
 msgid "Further information on the codec used"
-msgstr "Erabilitako kodekaren informazio gehigarria"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:61
 msgid "Codec Name"
-msgstr "Kodek-izena"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:62
 msgid "Name and maybe version of the codec used"
-msgstr "Erabilitako kodekaren izena eta agian bertsioa"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:66
 msgid "Codec Type"
-msgstr "Kodek mota"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:67
 msgid "Name of the codec type"
-msgstr "Kodek motaren izena"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:71
 msgid "Encoder Info"
-msgstr "Kodetzaile-informazioa"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:72
 msgid "Encoder name and possibly version"
@@ -7376,7 +7327,7 @@ msgstr ""
 
 #: plugins/multimedia-metadata.py:76 plugins/multimedia-metadata.py:188
 msgid "Encoder Settings"
-msgstr "Kodetzaile-ezarpenak"
+msgstr "Kodetzailearen ezarpenak"
 
 #: plugins/multimedia-metadata.py:77
 msgid "A guess about the settings used for encoding"
@@ -7384,7 +7335,7 @@ msgstr ""
 
 #: plugins/multimedia-metadata.py:79
 msgid "Frames per Second"
-msgstr "Fotogramak segundoko"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:79
 msgid "Video frames per second"
@@ -7400,19 +7351,19 @@ msgstr ""
 
 #: plugins/multimedia-metadata.py:85
 msgid "Length"
-msgstr "Luzera"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:85
 msgid "Length in seconds"
-msgstr "Luzera segundotan"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:88
 msgid "Protected"
-msgstr "Babestua"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:89
 msgid "Whether or not the file is “protected”"
-msgstr "Fitxategia \"babestua\" dagoen ala ez"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:93
 msgid "Sample Rate"
@@ -7420,7 +7371,7 @@ msgstr "Lagin-emaria"
 
 #: plugins/multimedia-metadata.py:94
 msgid "Sample rate in Hz"
-msgstr "Lagin-emaria Hz gisa neurtuta"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:98
 msgid "Title Gain"
@@ -7440,11 +7391,11 @@ msgstr ""
 
 #: plugins/multimedia-metadata.py:108
 msgid "Format version"
-msgstr "Formatu-bertsioa"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:113
 msgid "Multimedia"
-msgstr "Multimedia"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:136
 msgid "Band"
@@ -7763,11 +7714,11 @@ msgstr "Jatorrizko letraren idazlea."
 
 #: plugins/multimedia-metadata.py:264
 msgid "Original Release Time"
-msgstr "Jatorrizko argitaratzearen ordua"
+msgstr "Jatorrizko kaleraketaren ordua"
 
 #: plugins/multimedia-metadata.py:265
 msgid "Original release time."
-msgstr "Jatorrizko argitaratzearen ordua."
+msgstr "Jatorrizko kaleraketaren ordua."
 
 #: plugins/multimedia-metadata.py:267
 msgid "Original Year"
@@ -7807,7 +7758,7 @@ msgstr "Irudia"
 
 #: plugins/multimedia-metadata.py:279
 msgid "Attached picture."
-msgstr "Erantsitako argazkia."
+msgstr "Erantsiatko argazkia."
 
 #: plugins/multimedia-metadata.py:282
 msgid "Play Counter"
@@ -7879,19 +7830,19 @@ msgstr "Grabazioaren denbora."
 
 #: plugins/multimedia-metadata.py:301
 msgid "Release Time"
-msgstr "Argitaratze-ordua"
+msgstr "Kaleraketaren ordua"
 
 #: plugins/multimedia-metadata.py:301
 msgid "Release time."
-msgstr "Argitaratze-ordua."
+msgstr "Kaleraketaren ordua."
 
 #: plugins/multimedia-metadata.py:302
 msgid "Reverb"
-msgstr "Oihartzuna"
+msgstr "Ohiartzuna"
 
 #: plugins/multimedia-metadata.py:302
 msgid "Reverb."
-msgstr "Oihartzuna."
+msgstr "Ohiartzuna."
 
 #: plugins/multimedia-metadata.py:305
 msgid "Set Subtitle"
@@ -8127,7 +8078,7 @@ msgstr "Erabiltzaile-iruzkina"
 
 #: plugins/multimedia-metadata.py:442 plugins/multimedia-metadata.py:534
 msgid "Copyright holder"
-msgstr ""
+msgstr "Copyright-jabea"
 
 #: plugins/multimedia-metadata.py:445
 msgid "Publication Right"
@@ -8139,7 +8090,7 @@ msgstr ""
 
 #: plugins/multimedia-metadata.py:448
 msgid "File location"
-msgstr ""
+msgstr "Fitxategi-kokalekua"
 
 #: plugins/multimedia-metadata.py:449
 msgid "ISBN"
@@ -8159,7 +8110,7 @@ msgstr "Katalogo-zenbakia"
 
 #: plugins/multimedia-metadata.py:451
 msgid "Label Code"
-msgstr "Etiketa-kodea"
+msgstr "Etikea-kodea"
 
 #: plugins/multimedia-metadata.py:453 plugins/multimedia-metadata.py:535
 msgid "Release date"
@@ -8191,7 +8142,7 @@ msgstr "ISRC"
 
 #: plugins/multimedia-metadata.py:464 plugins/multimedia-metadata.py:551
 msgid "International Standard Recording Number"
-msgstr "International Standard Recording Number (ISRC)"
+msgstr "ISRC (nazioarteko grabazio-kode estandarra)."
 
 #: plugins/multimedia-metadata.py:466
 msgid "Abstract"
@@ -8199,7 +8150,7 @@ msgstr "Laburpena"
 
 #: plugins/multimedia-metadata.py:466
 msgid "Abstract link"
-msgstr "Laburpenaren esteka"
+msgstr ""
 
 #: plugins/multimedia-metadata.py:470
 msgid "Used language for music/spoken words"
@@ -8233,7 +8184,7 @@ msgstr ""
 
 #: plugins/multimedia-metadata.py:539
 msgid "A textual description"
-msgstr "Testuzko azalpena"
+msgstr "Testuzko deskribapena"
 
 #: plugins/multimedia-metadata.py:541
 msgid "Director"
@@ -8249,7 +8200,7 @@ msgstr "Kodetzailea"
 
 #: plugins/multimedia-metadata.py:545
 msgid "Encoder used to produce the file"
-msgstr "Fitxategia sortzeko erabilitako kodetzailea"
+msgstr "Fitxategia sortzeko erabili den kodetzailea"
 
 #: plugins/multimedia-metadata.py:553
 msgid "License"
@@ -8257,7 +8208,7 @@ msgstr "Lizentzia"
 
 #: plugins/multimedia-metadata.py:553
 msgid "License information"
-msgstr "Lizentziaren informazioa"
+msgstr "Lizentzia-informazioa"
 
 #: plugins/multimedia-metadata.py:556
 msgid "Location"
@@ -8265,7 +8216,7 @@ msgstr "Kokalekua"
 
 #: plugins/multimedia-metadata.py:557
 msgid "Location where track was recorded"
-msgstr "Pista grabatu zen kokalekua"
+msgstr "Pista grabatu den kokalekua"
 
 #: plugins/multimedia-metadata.py:562
 msgid "Organization"
@@ -8273,7 +8224,7 @@ msgstr "Erakundea"
 
 #: plugins/multimedia-metadata.py:563
 msgid "Organization producing the track"
-msgstr "Pista sortu duen erakundea"
+msgstr "Pista ekoiztu duen erakundea"
 
 #: plugins/multimedia-metadata.py:566
 msgid "Performer"
@@ -8309,7 +8260,7 @@ msgstr "Vorbis hornitzailearen IDa."
 
 #: plugins/multimedia-metadata.py:625
 msgid "A plugin for extracting metadata from audio and video files."
-msgstr "Audio- eta bideo-fitxategietatik metadatuak erauzteko plugina."
+msgstr ""
 
 #: plugins/multimedia-metadata.py:628
 msgid ""
@@ -8323,9 +8274,49 @@ msgid ""
 "your system."
 msgstr ""
 
-#: plugins/plugin_helper.py:224 plugins/plugin_helper.py:231
+#: plugins/plugin_helper.py:222 plugins/plugin_helper.py:229
 msgid "Unsupported application protocol"
-msgstr "Onartzen ez den aplikazio-protokoloa"
+msgstr ""
+
+#~ msgid "_Select all"
+#~ msgstr "_Hautatu denak"
+
+#~ msgid "Command exited"
+#~ msgstr "Komandoa bukatu da"
+
+#~ msgid "If you run a command its output will appear here."
+#~ msgstr "Komando bat exekutatzen baduzu, irteera hemen agertuko da."
+
+#, rust-format
+#~ msgid "Command exited with status {}"
+#~ msgstr "Komandoa {} egoerarekin bukatu da"
+
+#~ msgid "Save on exit"
+#~ msgstr "Gorde irtetean"
+
+#~ msgid "Commandline history"
+#~ msgstr "Komando-lerroaren historia"
+
+#~ msgid "Could not recognize the image file format"
+#~ msgstr "Ez da irudiaren fitxategi-formatua ezagutzen"
+
+#, rust-format
+#~ msgid "{width} x {height} pixel"
+#~ msgid_plural "{width} x {height} pixels"
+#~ msgstr[0] "{width} x {height} pixel"
+#~ msgstr[1] "{width} x {height} pixel"
+
+#, rust-format
+#~ msgid "{} bit/sample"
+#~ msgid_plural "{} bits/sample"
+#~ msgstr[0] "{} bit/lagineko"
+#~ msgstr[1] "{} bit/lagineko"
+
+#~ msgid "(fit to window)"
+#~ msgstr "(doitu leihora)"
+
+#~ msgid "Display Main Menu"
+#~ msgstr "Bistaratu menu nagusia"
 
 #~ msgid "Icon size"
 #~ msgstr "Ikonoaren tamaina"
@@ -11437,9 +11428,6 @@ msgstr "Onartzen ez den aplikazio-protokoloa"
 
 #~ msgid "Date:"
 #~ msgstr "Data:"
-
-#~ msgid "State:"
-#~ msgstr "Egoera:"
 
 #~ msgid "Lines:"
 #~ msgstr "Lerroak:"
