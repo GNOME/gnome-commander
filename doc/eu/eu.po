@@ -5,14 +5,14 @@
 #
 msgid ""
 msgstr "Project-Id-Version: gnome-commander gcmd-2-2\n"
-"POT-Creation-Date: 2026-12-10 14:28+0000\n"
+"POT-Creation-Date: 2026-12-19 00:32+0000\n"
 "PO-Revision-Date: 2026-12-10 14:28+0000\n"
 "Last-Translator: Asier Saratsua Garmendia <asiersarasua@ni.eus>\n"
 "Language-Team: Basque <eu@li.org>\n"
+"Language: eu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: eu\n"
 
 #. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
 msgctxt "_"
@@ -784,7 +784,7 @@ msgstr ""
 #. (itstool) path: figure/title
 #: C/index.docbook:853
 msgid "Gnome Commander Window"
-msgstr ""
+msgstr "Gnome Commander aplikazioaren leihoa"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -796,7 +796,7 @@ msgctxt "_"
 msgid ""
 "external ref='figures/gnome-commander_window.png' "
 "md5='5c3dfa46f9691c3c4a6a219d37d75ab4'"
-msgstr ""
+msgstr "external ref='figures/gnome-commander_window.png' md5='5c3dfa46f9691c3c4a6a219d37d75ab4'"
 
 #. (itstool) path: screenshot/mediaobject
 #: C/index.docbook:855
@@ -1087,7 +1087,7 @@ msgstr ""
 msgid ""
 "Click on the first item in the group. Press-and-hold <keycap>SHIFT</keycap>, "
 "then click on the last item in the group."
-msgstr ""
+msgstr "Click on the first item in the group. Press-and-hold <keycap>Shift</keycap>, then click on the last item in the group."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:1056
@@ -1099,7 +1099,7 @@ msgstr ""
 msgid ""
 "Press and hold <keycap>CTRL</keycap>. Click on the items that you want to "
 "select."
-msgstr ""
+msgstr "Press and hold <keycap>Ctrl</keycap>. Click on the items that you want to select."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:1065
@@ -1116,13 +1116,13 @@ msgstr ""
 #. (itstool) path: entry/para
 #: C/index.docbook:1071 C/index.docbook:6493
 msgid "<keycombo><keycap>CTRL</keycap><keycap>A</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>A</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #. (itstool) path: row/entry
 #: C/index.docbook:1072 C/index.docbook:4500
 msgid "<keycombo><keycap>CTRL</keycap><keycap>+</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>+</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:1077
@@ -1141,13 +1141,13 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap><keycap>A</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>A</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #. (itstool) path: row/entry
 #: C/index.docbook:1084 C/index.docbook:4504 C/index.docbook:6498
 msgid "<keycombo><keycap>CTRL</keycap><keycap>-</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>-</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:1089 C/index.docbook:6476
@@ -1243,7 +1243,7 @@ msgstr ""
 msgid ""
 "By pressing the <keycap>SHIFT</keycap> key while you release the mouse "
 "button you can move the selection instead of copying it."
-msgstr ""
+msgstr "By pressing the <keycap>Shift</keycap> key while you release the mouse button you can move the selection instead of copying it."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:1148
@@ -1251,7 +1251,7 @@ msgid ""
 "By pressing the <keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap></"
 "keycombo> keys while you release the mouse button you can create symbolic "
 "link to the selection instead of copying it."
-msgstr ""
+msgstr "By pressing the <keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap></keycombo> keys while you release the mouse button you can create symbolic link to the selection instead of copying it."
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:1153
@@ -1307,7 +1307,7 @@ msgid ""
 "Press the following keys <keycombo><keycap>CTRL</keycap><keycap>C</keycap></"
 "keycombo>, then select the location for the files and press "
 "<keycombo><keycap>CTRL</keycap><keycap>V</keycap></keycombo>"
-msgstr ""
+msgstr "Press the following keys <keycombo><keycap>Ctrl</keycap><keycap>C</keycap></keycombo>, then select the location for the files and press <keycombo><keycap>Ctrl</keycap><keycap>V</keycap></keycombo>"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:1179
@@ -1373,7 +1373,7 @@ msgid ""
 "Press the following keys <keycombo><keycap>CTRL</keycap><keycap>X</keycap></"
 "keycombo>, then select the location for the files and press "
 "<keycombo><keycap>CTRL</keycap><keycap>V</keycap></keycombo>"
-msgstr ""
+msgstr "Press the following keys <keycombo><keycap>Ctrl</keycap><keycap>X</keycap></keycombo>, then select the location for the files and press <keycombo><keycap>Ctrl</keycap><keycap>V</keycap></keycombo>"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:1212
@@ -1381,7 +1381,7 @@ msgid ""
 "To move the selection from one panel to the other using the mouse drag and "
 "drop the selected items to the other panel and press the <keycap>SHIFT</"
 "keycap> while releasing the left mouse button."
-msgstr ""
+msgstr "To move the selection from one panel to the other using the mouse drag and drop the selected items to the other panel and press the <keycap>Shift</keycap> while releasing the left mouse button."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:1216
@@ -1530,7 +1530,7 @@ msgid ""
 "Grab the item to which you want to create a link, then press-and-hold "
 "<keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap></keycombo>. Drag the "
 "item to the location where you want to place the link."
-msgstr ""
+msgstr "Grab the item to which you want to create a link, then press-and-hold <keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap></keycombo>. Drag the item to the location where you want to place the link."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:1297
@@ -1538,7 +1538,7 @@ msgid ""
 "Select the file or folder to which you want to create a link. Press "
 "<keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap><keycap>F5</keycap></"
 "keycombo>."
-msgstr ""
+msgstr "Select the file or folder to which you want to create a link. Press <keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>F5</keycap></keycombo>."
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:1283
@@ -1596,7 +1596,7 @@ msgid ""
 "To open a new tab press <keycombo><keycap>CTRL</keycap><keycap>T</keycap></"
 "keycombo> this opens a new tab in the current panel with the same folder "
 "opened."
-msgstr ""
+msgstr "To open a new tab press <keycombo><keycap>Ctrl</keycap><keycap>T</keycap></keycombo> this opens a new tab in the current panel with the same folder opened."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:1325
@@ -1607,7 +1607,7 @@ msgid ""
 "linkend=\"gnome-commander-prefs-general\"/>), then using the middle mouse "
 "button on a folder will also open a new tab displaying it in the current "
 "pane."
-msgstr ""
+msgstr "To open a new tab displaying the selected folder in the current panel press the <keycombo><keycap>Ctrl</keycap><keycap>UP</keycap></keycombo>. If you have configured the mouse middle click option to open a new tab (<xref linkend=\"gnome-commander-prefs-general\"/>), then using the middle mouse button on a folder will also open a new tab displaying it in the current pane."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:1328
@@ -1615,7 +1615,7 @@ msgid ""
 "To open a new tab displaying the selected folder in the inactive panel press "
 "the <keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap><keycap>UP</"
 "keycap></keycombo>."
-msgstr ""
+msgstr "To open a new tab displaying the selected folder in the inactive panel press the <keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>UP</keycap></keycombo>."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:1331
@@ -1625,7 +1625,7 @@ msgid ""
 "as needed to select the tab element. If the tabs are selected you can also "
 "use the <keycap>RIGHT</keycap> or <keycap>LEFT</keycap> to select the "
 "desired tab."
-msgstr ""
+msgstr "To navigate between tabs you can use the mouse or use <keycombo><keycap>Ctrl</keycap><keycap>TAB</keycap></keycombo> as many times as needed to select the tab element. If the tabs are selected you can also use the <keycap>RIGHT</keycap> or <keycap>LEFT</keycap> to select the desired tab."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:1334
@@ -1634,7 +1634,7 @@ msgid ""
 "on it and from the menu select <guimenu>Close tab</guimenu>. You can also "
 "close the current tab using the keyboard shortcut <keycombo><keycap>CTRL</"
 "keycap><keycap>W</keycap></keycombo>"
-msgstr ""
+msgstr "To close a tab you can use the mouse and double click the tab or right click on it and from the menu select <guimenu>Close tab</guimenu>. You can also close the current tab using the keyboard shortcut <keycombo><keycap>Ctrl</keycap><keycap>W</keycap></keycombo>"
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:1337
@@ -2134,7 +2134,7 @@ msgid ""
 "selecting <menuchoice><guimenu>Bookmarks</guimenu><guimenuitem>Manage "
 "bookmarks...</guimenuitem></menuchoice> or pressing <keycombo><keycap>CTRL</"
 "keycap><keycap>D</keycap></keycombo>. See an example screenshot below."
-msgstr ""
+msgstr "Managing your bookmarks is done with the bookmark manager, started by selecting <menuchoice><guimenu>Bookmarks</guimenu><guimenuitem>Manage bookmarks...</guimenuitem></menuchoice> or pressing <keycombo><keycap>Ctrl</keycap><keycap>D</keycap></keycombo>. See an example screenshot below."
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:1658
@@ -2258,7 +2258,7 @@ msgstr ""
 msgid ""
 "Pressing <keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap><keycap>H</"
 "keycap></keycombo>."
-msgstr ""
+msgstr "Pressing <keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>H</keycap></keycombo>."
 
 #. (itstool) path: sect2/title
 #: C/index.docbook:1710
@@ -9645,7 +9645,7 @@ msgid ""
 "guimenu><guimenuitem>Remote Server...</guimenuitem></menuchoice> in the menu "
 "bar or by hitting <keycombo><keycap>CTRL</keycap><keycap>F</keycap></"
 "keycombo>."
-msgstr ""
+msgstr "Open the dialog by clicking <menuchoice><guimenu>Connections</guimenu><guimenuitem>Remote Server...</guimenuitem></menuchoice> in the menu bar or by hitting <keycombo><keycap>Ctrl</keycap><keycap>F</keycap></keycombo>."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4329
@@ -9686,12 +9686,12 @@ msgid ""
 "In the subsection <xref linkend=\"gnome-commander-config-remote-"
 "connections\"/> it is shown how to edit a connection by clicking on the "
 "<guimenuitem>Add</guimenuitem> or <guimenuitem>Edit</guimenuitem> button."
-msgstr ""
+msgstr "<xref linkend=\"gnome-commander-config-remote-connections\"/> azpiatalean konexio bat nola editatu erakusten da, <guimenuitem>Gehitu</guimenuitem> edo <guimenuitem>Editatu</guimenuitem> botoian klik eginez."
 
 #. (itstool) path: sect3/title
 #: C/index.docbook:4337
 msgid "Adding and Configuring Remote Connections"
-msgstr ""
+msgstr "Urruneko konexioak gehitzea eta konfiguratzea"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4340
@@ -9700,7 +9700,7 @@ msgid ""
 "keycombo> a temporary connection is configured. That's why no connection "
 "alias is needed in this case. If you restart Gnome Commander, the connection "
 "details have to be entered again to connect to the same server."
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>N</keycap></keycombo> lasterbidea sakatuta, aldi baterako konexio bat konfiguratzen da. Horregatik ez da konexio-ezizenik behar kasu honetan. Gnome Commander berrabiarazten baduzu, konexioaren xehetasunak berriro sartu beharko dira zerbitzari berera konektatzeko."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4344
@@ -9709,73 +9709,73 @@ msgid ""
 "in the Remote Connections dialog (see above), the connection is stored "
 "permanently in this dialog. If you restart Gnome Commander the stored "
 "connection is available again."
-msgstr ""
+msgstr "Urruneko konexioen elkarrizketa-koadroko <guimenuitem>Gehitu</guimenuitem> botoiaren bidez urruneko konexio bat gehitzen denean (ikus goian), konexioa betiko gordetzen da elkarrizketa-koadro honetan. Gnome Commander berrabiarazten baduzu, gordetako konexioa berriro erabilgarri egongo da."
 
 #. (itstool) path: sect3/para
 #: C/index.docbook:4338
 msgid ""
 "Remote connection details can be set up temporarily or permanently, "
 "depending on how they are added to Gnome Commander: <_:itemizedlist-1/>"
-msgstr ""
+msgstr "Urruneko konexioaren xehetasunak aldi baterako edo betiko konfiguratu daitezke, Gnome Commander-en konexio horiek nola gehitu diren kontuan hartuta: <_:itemizedlist-1/>"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4351
 msgid "SSH"
-msgstr ""
+msgstr "SSH"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4352
 msgid "Public FTP"
-msgstr ""
+msgstr "FTP publikoa"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4353
 msgid "FTP (with login)"
-msgstr ""
+msgstr "FTP (saio-hasierarekin)"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4354
 msgid "Windows share"
-msgstr ""
+msgstr "Windows partekatzea"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4355
 msgid "WebDAV (HTTP)"
-msgstr ""
+msgstr "WebDAV (HTTP)"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4356
 msgid "Secure WebDAV (HTTPS)"
-msgstr ""
+msgstr "WebDAV segurua (HTTPS)"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4357
 msgid "Custom location"
-msgstr ""
+msgstr "Kokaleku pertsonalizatua"
 
 #. (itstool) path: sect3/para
 #: C/index.docbook:4349
 msgid ""
 "Currently, there are seven different connection types available: "
 "<_:orderedlist-1/>"
-msgstr ""
+msgstr "Gaur egun, zazpi konexio mota daude erabilgarri: <_:orderedlist-1/>"
 
 #. (itstool) path: sect3/para
 #: C/index.docbook:4359
 msgid ""
 "Depending on the choice, different login details have to be entered in the "
 "Remote Server dialog."
-msgstr ""
+msgstr "Aukeraren arabera, saio-hasierako xehetasun desberdinak sartu behar dira urruneko zerbitzarien elkarrizketa-koadroan."
 
 #. (itstool) path: sect3/para
 #: C/index.docbook:4361
 msgid "See an example for a public FTP server in the figure below."
-msgstr ""
+msgstr "Ikusi FTP zerbitzari publiko baten adibidea beheko irudian."
 
 #. (itstool) path: figure/title
 #: C/index.docbook:4364
 msgid "Creating Server Connection"
-msgstr ""
+msgstr "Zerbitzari-konexioa sortzea"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -9787,7 +9787,7 @@ msgctxt "_"
 msgid ""
 "external ref='figures/gnome-commander_dialog_remote_server.png' "
 "md5='b251606ebf7ad54e6532b02063048c34'"
-msgstr ""
+msgstr "external ref='figures/gnome-commander_dialog_remote_server.png' md5='b251606ebf7ad54e6532b02063048c34'"
 
 #. (itstool) path: screenshot/mediaobject
 #: C/index.docbook:4366
@@ -9796,19 +9796,19 @@ msgid ""
 "commander_dialog_remote_server.png\" format=\"PNG\"/> </imageobject> "
 "<textobject> <phrase>Creating a new remote server connection.</phrase> </"
 "textobject>"
-msgstr ""
+msgstr "<imageobject> <imagedata fileref=\"figures/gnome-commander_dialog_remote_server.png\" format=\"PNG\"/> </imageobject> <textobject> <phrase>Urruneko zerbitzari-konexio berri bat sortzea.</phrase> </textobject>"
 
 #. (itstool) path: sect2/title
 #: C/index.docbook:4381
 msgid "Using the Internal Viewer"
-msgstr ""
+msgstr "Barneko ikustailea erabiltzea"
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:4382
 msgid ""
 "The internal viewer allows viewing contents of files in text, fixed width, "
 "hex or graphical mode."
-msgstr ""
+msgstr "Barneko ikustaileak aukera desberdinak ematen ditu fitxategien edukiak ikusteko: testua, zabalera finkoa, hamaseitarra edo modu grafikoa."
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:4384
@@ -9817,12 +9817,12 @@ msgid ""
 "<menuchoice><guimenu>Settings</guimenu><guimenuitem>Options...</"
 "guimenuitem></menuchoice>) or <keycombo><keycap>SHIFT</keycap><keycap>F3</"
 "keycap></keycombo> (internal viewer)."
-msgstr ""
+msgstr "Fitxategiak ikusten hasteko, erabili <keycap>F3</keycap> (ikustaile lehenetsia, <menuchoice><guimenu>Ezarpenak</guimenu><guimenuitem>Aukerak...</guimenuitem></menuchoice> atalean definitua) edo <keycombo><keycap>Shift</keycap><keycap>F3</keycap></keycombo> (barneko ikustailea)."
 
 #. (itstool) path: sect3/title
 #: C/index.docbook:4389
 msgid "View Modes"
-msgstr ""
+msgstr "Ikusteko moduak"
 
 #. (itstool) path: sect3/para
 #: C/index.docbook:4390
@@ -9830,27 +9830,27 @@ msgid ""
 "The <guilabel>View Modes</guilabel> group (In the <menuchoice><guimenu>View</"
 "guimenu></menuchoice> menu) contains the preferences that you can set to "
 "view images and texts in the internal viewer window:"
-msgstr ""
+msgstr "<guilabel>Ikusteko moduak</guilabel> taldeak (<menuchoice><guimenu>Ikusi</guimenu></menuchoice> menuan) barneko ikustailearen leihoan irudiak eta testuak ikusteko ezar ditzakezun hobespenak ditu:"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4394
 msgid "Text mode"
-msgstr ""
+msgstr "Testu-modua"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4395
 msgid "Fixed Width mode"
-msgstr ""
+msgstr "Zabalera finkoko modua"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4396
 msgid "Hexadecimal mode"
-msgstr ""
+msgstr "Modu hamaseitarra"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4397
 msgid "Image mode"
-msgstr ""
+msgstr "Irudi-modua"
 
 #. (itstool) path: sect3/para
 #: C/index.docbook:4400
@@ -9858,7 +9858,7 @@ msgid ""
 "For all of the three text modes (mode 1 to 3) you can change the text "
 "encoding in <menuchoice><guimenu>Text</guimenu><guimenuitem>Encoding</"
 "guimenuitem></menuchoice>."
-msgstr ""
+msgstr "<menuchoice><guimenu>Testua</guimenu><guimenuitem>Kodeketa</guimenuitem></menuchoice> atalean hiru testu-moduetarako (1. modutik 3. modura) kodeketa aldatu dezakezu."
 
 #. (itstool) path: sect3/para
 #: C/index.docbook:4402
@@ -9866,7 +9866,7 @@ msgid ""
 "For the image display mode you can choose if additional meta data should be "
 "shown below the image by selecting <menuchoice><guimenu>Image</"
 "guimenu><guimenuitem>Show Metadata Tags</guimenuitem></menuchoice>."
-msgstr ""
+msgstr "Irudia bistaratzeko moduan, irudiaren azpian metadatu gehigarriak erakutsi behar diren aukera dezakezu <menuchoice><guimenu>Irudia</guimenu><guimenuitem>Erakutsi metadatu-etiketak</guimenuitem></menuchoice> hautatuta."
 
 #. (itstool) path: sect3/para
 #: C/index.docbook:4404
@@ -9874,59 +9874,59 @@ msgid ""
 "Below of the <guilabel>View Modes</guilabel> in the "
 "<menuchoice><guimenu>View</guimenu></menuchoice> menu you can set the zoom "
 "factor. You can"
-msgstr ""
+msgstr "<menuchoice><guimenu>Ikusi</guimenu></menuchoice> menuko <guilabel>Ikusteko moduak</guilabel> atalaren azpian zoom-faktorea ezar dezakezu. Honakoak egin dizezakezu:"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4408
 msgid "Zoom in (<keycombo><keycap>CTRL</keycap><keycap>+</keycap></keycombo>),"
-msgstr ""
+msgstr "Handiagotu (<keycombo><keycap>Ctrl</keycap><keycap>+</keycap></keycombo>),"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4409
 msgid ""
 "Zoom out (<keycombo><keycap>CTRL</keycap><keycap>-</keycap></keycombo>),"
-msgstr ""
+msgstr "Txikiagotu (<keycombo><keycap>Ctrl</keycap><keycap>-</keycap></keycombo>),"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4410
 msgid ""
 "Zoom to normal size (<keycombo><keycap>CTRL</keycap><keycap>0</keycap></"
 "keycombo>), or"
-msgstr ""
+msgstr "Zoom tamaina normalera (<keycombo><keycap>Ctrl</keycap><keycap>0</keycap></keycombo>), edo"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4411
 msgid "Fit the image into the window of the internal viewer."
-msgstr ""
+msgstr "Egokitu Irudia barneko ikustailearen leihora."
 
 #. (itstool) path: sect3/title
 #: C/index.docbook:4416
 msgid "To Scroll an Image"
-msgstr ""
+msgstr "Irudi batean korritzeko"
 
 #. (itstool) path: sect3/para
 #: C/index.docbook:4417
 msgid ""
 "To scroll around an image that is larger than the image window or full "
 "screen window, you can use the following methods:"
-msgstr ""
+msgstr "Irudi-leihoa edo pantaila osoko leihoa baino handiagoa den irudi batean korritzeko, erabili honako metodoetako bat:"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4421
 msgid "Use the arrow keys on the keyboard."
-msgstr ""
+msgstr "Erabili teklatuko gezi-teklak."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4424
 msgid "Drag the scrollbars on the window borders."
-msgstr ""
+msgstr "Arrastatu leihoaren ertzetako korritze-barrak."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4427
 msgid ""
 "Move the mouse scroll wheel for up/down movement; <keycombo><keycap>CTRL</"
 "keycap></keycombo>+mouse wheel for left/right movement"
-msgstr ""
+msgstr "Mugitu saguaren korritze-gurpila gora/behera mugitzeko; <keycombo><keycap>Ctrl</keycap></keycombo>+saguaren gurpila ezkerrera/eskuinera mugitzeko"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4430
@@ -9934,218 +9934,218 @@ msgid ""
 "Click at a random position of the image and drag it by pulling your mouse in "
 "the opposite direction to which you want to scroll. For example, if you want "
 "to scroll down the image, drag the image upwards."
-msgstr ""
+msgstr "Egin klik irudiaren edozein posiziotan eta arrastatu sagua desplazatu nahi duzun noranzkoaren aurkako noranzkoan tiratuz. Adibidez, irudian behera joan nahi baduzu, arrastatu irudia gorantz."
 
 #. (itstool) path: sect3/title
 #: C/index.docbook:4436
 msgid "Keyboard mappings"
-msgstr ""
+msgstr "Teklatu-mapatzea"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4443 C/index.docbook:6336
 msgid "Shortcut"
-msgstr ""
+msgstr "Lasterbidea"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4444 C/index.docbook:6337
 msgid "Mapping"
-msgstr ""
+msgstr "Mapatzea"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4449 C/index.docbook:6761
 msgid "<keycombo><keycap>ESC</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Esc</keycap></keycombo>"
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4449
 msgid "<_:para-1/><keycombo><keycap>CTRL</keycap><keycap>Q</keycap></keycombo>"
-msgstr ""
+msgstr "<_:para-1/><keycombo><keycap>Ctrl</keycap><keycap>Q</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4450
 msgid "Closes the internal viewer window"
-msgstr ""
+msgstr "Barneko ikustailearen leihoa ixten du"
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4453
 msgid "<keycombo><keycap>W</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>W</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4454
 msgid "Toggles line wrapping (applicable only in text display modes)"
-msgstr ""
+msgstr "Lerro-egokitzea aktibatzen/desaktibatzen du (testua bistaratzeko moduetan soilik aplikagarria)"
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4457
 msgid "<keycombo><keycap>T</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>T</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4458
 msgid "Shows metadata tags"
-msgstr ""
+msgstr "Metadatu-etiketak erakusten ditu"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4461
 msgid "Input Modes:"
-msgstr ""
+msgstr "Sarrera-moduak:"
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4464
 msgid "<keycombo><keycap>A</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>A</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4465
 msgid ""
 "Sets ASCII input mode. You can also choose a language-specific character "
 "encoding from the \"Text|Encoding\" submenu"
-msgstr ""
+msgstr "ASCII sarrera-modua ezartzen du. Hizkuntza baten araberako karaktere-kodeketa bat ere aukeratu dezakezu \"Testua|Kodeketa\" azpimenuan"
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4469
 msgid "<keycombo><keycap>Q</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Q</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4470
 msgid "Sets ASCII input mode, with codepage 437 encoding"
-msgstr ""
+msgstr "ASCII sarrera-modua ezartzen du, 437 kode-orriaren kodeketarekin"
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4473
 msgid "<keycombo><keycap>U</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>U</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4474
 msgid "Sets UTF-8 input mode"
-msgstr ""
+msgstr "UTF-8 sarrera-modua ezartzen du"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4477
 msgid "Display modes:"
-msgstr ""
+msgstr "Bistaratzeko moduak:"
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4480
 msgid "<keycombo><keycap>1</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>1</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4481
 msgid "Sets display mode to text"
-msgstr ""
+msgstr "Bistaratzeko modua testu izan dadin ezartzen du"
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4484
 msgid "<keycombo><keycap>2</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>2</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4485
 msgid ""
 "Sets display mode to fixed width. You can choose the line length via the "
 "\"Settings|Fixed Width Mode\" submenu."
-msgstr ""
+msgstr "Bistaratzeko modua zabalera finkoa izan dadin ezartzen du. Lerroaren luzera \"Ezarpenak|Zabalera finkoko modua\" azpimenuaren bidez aukeratu dezakezu."
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4488
 msgid "<keycombo><keycap>3</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>3</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4489
 msgid "Sets display mode to hex dump."
-msgstr ""
+msgstr "Bistaratzeko modua iraulketa hamaseitarra izan dadin ezartzen du."
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4492
 msgid "<keycombo><keycap>4</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>4</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4493
 msgid ""
 "Tries to load the file as an image. Loading is done using GDK, so every GDK-"
 "supported format should work."
-msgstr ""
+msgstr "Fitxategia irudi gisa kargatzen saiatzen da. Karga GDK bidez egiten da, eta beraz GDK-k onartzen duen formatu orok funtzionatuko du."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4497
 msgid "Zooming:"
-msgstr ""
+msgstr "Zooma:"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4501
 msgid "Zooms in or increment the font size"
-msgstr ""
+msgstr "Zooma handiagotzen du edo letra-tamaina handitzen du"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4505
 msgid "Zooms out or decrement the font size"
-msgstr ""
+msgstr "Zooma txikiagotzen du edo letra-tamaina txikitzen du"
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4508
 msgid "<keycombo><keycap>CTRL</keycap><keycap>0</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>0</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4509
 msgid "Sets normal size"
-msgstr ""
+msgstr "Tamaina normala ezartzen du"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4512 C/index.docbook:4523
 msgid "Image manipulation:"
-msgstr ""
+msgstr "Irudi-manipulazioa:"
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4515 C/index.docbook:6688
 msgid "<keycombo><keycap>CTRL</keycap><keycap>R</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>R</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4516
 msgid "Rotates the image 90° (applicable only in IMAGE display mode)"
-msgstr ""
+msgstr "Irudia 90° biratzen du (IRUDIA bistaratzeko moduan soilik aplikagarria)"
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4519
 msgid ""
 "<keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap><keycap>R</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>R</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4520
 msgid "Rotates the image 270° (applicable only in IMAGE display mode)"
-msgstr ""
+msgstr "Irudia 270° biratzen du (IRUDIA bistaratzeko moduan soilik aplikagarria)"
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4526 C/index.docbook:6653
 msgid "<keycombo><keycap>CTRL</keycap><keycap>S</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>S</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4528
 msgid ""
 "Saves the current window size, input mode, and other settings as the default."
-msgstr ""
+msgstr "Uneko leiho-tamaina, sarrera-modua eta beste ezarpen batzuk lehenetsi gisa gordetzen ditu."
 
 #. (itstool) path: note/para
 #: C/index.docbook:4529
 msgid ""
 "Starting display mode is determined by the file's content, and is not saved "
 "as a user setting."
-msgstr ""
+msgstr "Hasierako bistaratze-modua fitxategiaren edukiaren arabera zehazten da, eta ez da erabiltzaile-ezarpen gisa gordetzen."
 
 #. (itstool) path: sect1/title
 #: C/index.docbook:4542
 msgid "Settings"
-msgstr ""
+msgstr "Ezarpenak"
 
 #. (itstool) path: sect1/para
 #: C/index.docbook:4543
@@ -10154,90 +10154,90 @@ msgid ""
 "keycap></keycombo> or in the menubar choose <menuchoice><guimenu>Settings</"
 "guimenu><guimenuitem>Options...</guimenuitem></menuchoice> The "
 "<guilabel>Options</guilabel> dialog contains the following tabbed sections:"
-msgstr ""
+msgstr "Gnome Commander konfiguratzeko, sakatu <keycombo><keycap>Ctrl</keycap><keycap>O</keycap></keycombo> edo hautatu <menuchoice><guimenu>Ezarpenak</guimenu><guimenuitem>Aukerak...</guimenuitem></menuchoice> menu-barran. <guilabel>Aukerak</guilabel> elkarrizketa-koadroak honako atalak ditu:"
 
 #. (itstool) path: sect2/title
 #: C/index.docbook:4548
 msgid "General"
-msgstr ""
+msgstr "Orokorra"
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:4549
 msgid ""
 "The <guilabel>General</guilabel> tab is used to configure the Gnome "
 "Commander basic behavior."
-msgstr ""
+msgstr "<guilabel>Orokorra</guilabel> fitxa oinarrizko jokabidea konfiguratzeko erabiltzen da."
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:4552
 msgid "The settings alter the behavior of the following features:"
-msgstr ""
+msgstr "Ezarpenek honako eginbideen jokabidea aldatzen dute:"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4556
 msgid ""
 "<guilabel>Left mouse button</guilabel> configures the action resulting from "
 "clicking the left mouse button."
-msgstr ""
+msgstr "<guilabel>Saguaren ezkerreko botoiak</guilabel> aukerak ezkerreko botoian klik egitearen ondorioz izaten den ekintza konfiguratzen du."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4560
 msgid ""
 "<guilabel>Middle mouse button</guilabel> configures the action resulting "
 "from clicking the middle mouse button."
-msgstr ""
+msgstr "<guilabel>Saguaren erdiko botoiak</guilabel> aukerak erdiko botoian klik egitearen ondorioz izaten den ekintza konfiguratzen du."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4563
 msgid ""
 "<guilabel>Right mouse button</guilabel> configures the action resulting from "
 "clicking the right mouse button."
-msgstr ""
+msgstr "<guilabel>Saguaren eskuineko botoiak</guilabel> aukerak eskuineko botoian klik egitearen ondorioz izaten den ekintza konfiguratzen du."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4567
 msgid "<guilabel>Deletion</guilabel> configures the usage of the trash can."
-msgstr ""
+msgstr "<guilabel>Ezabatzeak</guilabel> aukerak zakarrontziaren erabilera konfiguratzen du."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4570
 msgid ""
 "<guilabel>Selection</guilabel> makes directories selectable also by keyboard "
 "shortcuts."
-msgstr ""
+msgstr "<guilabel>Hautapena</guilabel> aukerak direktorioak laster-teklen bidez ere hautatu ahal izan daitezen egiten ditu."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4573
 msgid ""
 "<guilabel>Sorting/Quick search</guilabel> configures whether sorting and the "
 "quick search is case sensitive."
-msgstr ""
+msgstr "<guilabel>Ordenatzea/Bilaketa azkarra</guilabel> aukerak ordenatzeak eta bilaketa azkarrak maiuskulak eta minuskulak bereizten dituzten konfiguratzen du."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4577
 msgid ""
 "<guilabel>Quick search</guilabel> configures the combination of keys used "
 "for quick search and also the pattern matching system used."
-msgstr ""
+msgstr "<guilabel>Bilaketa azkarra</guilabel> aukerak bilaketa azkarrerako erabiltzen den tekla-konbinazioa eta erabiltzen den ereduak parekatzeko sistema konfiguratzen ditu."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4581
 msgid "<guilabel>Search window</guilabel> configures search window options."
-msgstr ""
+msgstr "<guilabel>Bilaketa-leihoa</guilabel> aukerak bilaketa-leihoaren aukerak konfiguratzen ditu."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4584
 msgid ""
 "<guilabel>Multiple instances</guilabel> configures the number of Gnome "
 "Commander that can be launched"
-msgstr ""
+msgstr "<guilabel>Instantzia anitz</guilabel> aukerak abiarazi daitezkeen Gnome Commander instantzien kopurua konfiguratzen du"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4587
 msgid ""
 "<guilabel>Save on exit</guilabel> configures the storage of location when "
 "Gnome Commander is closed."
-msgstr ""
+msgstr "<guilabel>Gorde irtetean</guilabel> aukerak Gnome Commander ixtean kokalekuaren biltegiratzea konfiguratzen du."
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:4591
@@ -10245,67 +10245,67 @@ msgid ""
 "To modify the general options click on <menuchoice><guimenu>Settings</"
 "guimenu><guimenuitem>Options...</guimenuitem></menuchoice>, then click on "
 "the <guilabel>General</guilabel> tab."
-msgstr ""
+msgstr "Aukera orokorrak aldatzeko, egin klik <menuchoice><guimenu>Ezarpenak</guimenu><guimenuitem>Aukerak...</guimenuitem></menuchoice> aukeran, eta gero egin klik <guilabel>Orokorra</guilabel> fitxan."
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:4594
 msgid ""
 "The options available are described in more detail in the <xref "
 "linkend=\"gcmd-TBL-setting1\"/>."
-msgstr ""
+msgstr "Aukerak xehetasun handiagoz daude deskribatuta <xref linkend=\"gcmd-TBL-setting1\"/> atalean."
 
 #. (itstool) path: table/title
 #: C/index.docbook:4598
 msgid "General option tab"
-msgstr ""
+msgstr "Aukera orokorren fitxa"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4605 C/index.docbook:4935 C/index.docbook:5060
 #: C/index.docbook:5324 C/index.docbook:5509 C/index.docbook:5639
 #: C/index.docbook:5923 C/index.docbook:6137 C/index.docbook:6236
 msgid "Header"
-msgstr ""
+msgstr "Goiburua"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4608 C/index.docbook:4938 C/index.docbook:5063
 #: C/index.docbook:5327 C/index.docbook:5512 C/index.docbook:5642
 #: C/index.docbook:5926 C/index.docbook:6140 C/index.docbook:6239
 msgid "Option"
-msgstr ""
+msgstr "Aukera"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4618
 msgid "<guilabel>Left Mouse button</guilabel>"
-msgstr ""
+msgstr "<guilabel>Saguaren ezkerreko botoia</guilabel>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4623
 msgid "Single click to open items"
-msgstr ""
+msgstr "Klik bakarra elementuak irekitzeko"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4626
 msgid ""
 "When selecting this option, a single left mouse button click on a file will "
 "open it with the default application."
-msgstr ""
+msgstr "Aukera hau hautatzean, fitxategi batean saguaren ezkerreko botoiarekin klik bakar bat egiten denean hura aplikazio lehenetsiarekin irekiko da."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4635
 msgid "Double click to open items"
-msgstr ""
+msgstr "Klik bikoitza elementuak irekitzeko"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4638
 msgid ""
 "When selecting this option, a double click with the left mouse button on a "
 "file will open it with the default application."
-msgstr ""
+msgstr "Aukera hau hautatzean, fitxategi batean saguaren ezkerreko botoiarekin klik bikoitza egiten denean hura aplikazio lehenetsiarekin irekiko da."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4648
 msgid "Single click unselects files"
-msgstr ""
+msgstr "Klik bakarrak fitxategiak desautatzen ditu"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4651
@@ -10313,116 +10313,116 @@ msgid ""
 "When selecting this option, a single left mouse button click on an "
 "unselected file or folder will unselect the current selection. If the option "
 "is not active a left click on any file will not affect the current selection."
-msgstr ""
+msgstr "Aukera hau hautatzean, hautatu gabeko fitxategi edo karpeta batean saguaren ezkerreko botoiarekin klik bakar bat egitean bada, uneko hautapena desautatuko da. Aukera aktibo ez badago, edozein fitxategitan ezkerreko klik egiteak ez dio eragingo uneko hautapenari."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4658
 msgid "<guilabel>Middle Mouse button</guilabel>"
-msgstr ""
+msgstr "<guilabel>Saguaren erdiko botoia</guilabel>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4663
 msgid "Up one directory"
-msgstr ""
+msgstr "Igo direktorio bat"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4666
 msgid ""
 "When selecting this option a middle click with the mouse on any item in "
 "Gnome Commander will display the parent directory of the current one."
-msgstr ""
+msgstr "Aukera hau hautatzean, Gnome Commander-eko edozein elementutan saguaren erdiko botoiarekin klik egiten denean uneko direktorioaren gurasoa erakutsiko du."
 
 #. (itstool) path: note/para
 #: C/index.docbook:4668
 msgid ""
 "The middle click is usually emulated by clicking both left and right buttons "
 "simultaneously on two buttons mice."
-msgstr ""
+msgstr "Erdiko klika bi botoiko saguetan emulatzeko, sakatu aldi berean ezkerreko eta eskuineko botoiak."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4676
 msgid "Opens new tab"
-msgstr ""
+msgstr "Ireki fitxa berria"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4679
 msgid ""
 "When selecting this option, a middle click on a directory in Gnome Commander "
 "with the mouse will open it in a new tab."
-msgstr ""
+msgstr "Aukera hau hautatzean, Gnome Commander-eko direktorio batean saguaren erdiko botoiarekin klik egiten bada hura fitxa berri batean irekiko da."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4685
 msgid "<guilabel>Right Mouse button</guilabel>"
-msgstr ""
+msgstr "<guilabel>Saguaren eskuineko botoia</guilabel>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4690
 msgid "Shows pop up menu"
-msgstr ""
+msgstr "Erakutsi laster-menua"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4693
 msgid ""
 "When selecting this option a right click with the mouse on an item in Gnome "
 "Commander will open a contextual menu at the location of the click."
-msgstr ""
+msgstr "Aukera hau hautatzean, Gnome Commander-eko elementu batean saguaren eskuineko botoiarekin klik egiten bada testuinguru-menu bat irekiko da klikaren kokalekuan."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4703
 msgid "Select files"
-msgstr ""
+msgstr "Hautatu fitxategiak"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4706
 msgid ""
 "When selecting this option, a right click on an item in Gnome Commander with "
 "the mouse will select it."
-msgstr ""
+msgstr "Aukera hau hautatzean, Gnome Commander-eko elementu batean saguaren eskuineko botoiarekin klik egitean bada hura hautatu egingo da."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4712
 msgid "<guilabel>Deletion</guilabel>"
-msgstr ""
+msgstr "<guilabel>Ezabatzea</guilabel>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4717
 msgid "Move to trash"
-msgstr ""
+msgstr "Eraman zakarrontzira"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4720
 msgid ""
 "When selecting this option files and folders are by default moved to trash "
 "instead of deleting them permanently."
-msgstr ""
+msgstr "Aukera hau hautatzean, fitxategiak eta karpetak lehenespenez zakarrontzira eramaten dira, betiko ezabatu ordez."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4725
 msgid "<guilabel>Selection</guilabel>"
-msgstr ""
+msgstr "<guilabel>Hautapena</guilabel>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4730
 msgid "Select directories"
-msgstr ""
+msgstr "Hautatu direktorioak"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4733
 msgid ""
 "This option defines wether directories will be marked when all items in a "
 "file panel should be marked."
-msgstr ""
+msgstr "Aukera honek zehazten du fitxategi-panel bateko elementu guztiak markatu behar direnean direktorioak ere markatuko diren ala ez."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4738
 msgid "<guilabel>Sorting</guilabel>"
-msgstr ""
+msgstr "<guilabel>Ordenatzea</guilabel>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4743
 msgid "Case sensitive"
-msgstr ""
+msgstr "Maiuskulak eta minuskulak bereiztea"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4746
@@ -10431,29 +10431,29 @@ msgid ""
 "order between upper case and lower case, upper case items are then listed "
 "before lower case ones. Also the quicksearch will differentiate between "
 "upper case and lower case if this option is activated."
-msgstr ""
+msgstr "Aukera hau aktibatzen denean, Gnome Commander-ek maiuskulen eta minuskulen arteko ordenatze-hurrenkera bereizten du, eta maiuskulazko elementuak minuskulazkoen aurretik zerrendatzen ditu. Aukera hau aktibatuta badago, bilaketa azkarrak ere maiuskulak eta minuskulak bereiziko dira."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4755
 msgid "<guilabel>Quick search</guilabel>"
-msgstr ""
+msgstr "<guilabel>Bilaketa azkarra</guilabel>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4760
 msgid "Default mode"
-msgstr ""
+msgstr "Modu lehenetsia"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4763
 msgid ""
 "This option determines whether Quick Search should search or filter files "
 "when it is opened."
-msgstr ""
+msgstr "Aukera honek zehazten du bilaketa azkarra irekitzean fitxategiak bilatu edo iragaziko diren."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4773
 msgid "CTRL+ALT+Letters"
-msgstr ""
+msgstr "Ctrl+Alt+letrak"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4776
@@ -10464,12 +10464,12 @@ msgid ""
 "first item using that letter. You can then enter more letters after the "
 "first one to refine the search. By then pressing the up or down arrow key "
 "the cursor will jump to all files or folders which match your selection."
-msgstr ""
+msgstr "Aukera hau hautatuta, <keycombo><keycap>Ctrl</keycap><keycap>ALT</keycap><keycap>letra</keycap></keycombo> sakatzean, Gnome Commander-ek panel aktiboko hautapen-kurtsorea letra hori daukan lehen elementura mugituko du beherantz. Lehenengoaren ondoren letra gehiago ere sartu ditzakezu bilaketa fintzeko. Gero, gorako edo beherako gezi-tekla sakatuta, kurtsoreak zure hautapenarekin bat datozen fitxategi edo karpeta guztietara salto egingo du."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4787
 msgid "ALT+letters (menu access with <keycap>F10</keycap>)"
-msgstr ""
+msgstr "Alt+letrak (menura sartzeko: <keycap>F10</keycap>)"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4790
@@ -10478,7 +10478,7 @@ msgid ""
 "keycombo> Gnome Commander will scroll down the selection cursor in the "
 "active panel to the first item using that letter. You can then enter more "
 "letters after the first one to refine the search."
-msgstr ""
+msgstr "<keycombo><keycap>Alt</keycap><keycap>letra</keycap></keycombo> sakatzean, Gnome Commander-ek panel aktiboko hautapen-kurtsorea letra hori daukan lehen elementura mugituko du beherantz. Lehenengoaren atzetik letra gehiago ere sartu ditzakezu bilaketa fintzeko."
 
 #. (itstool) path: note/para
 #: C/index.docbook:4794
@@ -10486,14 +10486,14 @@ msgid ""
 "By selecting this option you alter the standard GNOME behavior and to access "
 "the menus with the keyboard you will need to use the <keycap>F10</keycap> "
 "key."
-msgstr ""
+msgstr "Aukera hau hautatuta, GNOMEren jokabide estandarra aldatzen duzu, eta <keycap>F10</keycap> tekla erabili beharko duzu menuetara teklatuarekin sartzeko."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4805
 msgid ""
 "Just letters (command line access with <keycombo><keycap>CTRL</"
 "keycap><keycap>Alt</keycap><keycap>C</keycap></keycombo>)"
-msgstr ""
+msgstr "Letrak soilik (komando-lerroraaren bidez sartzeko:<keycombo><keycap>Ctrl</keycap><keycap>Alt</keycap><keycap>C</keycap></keycombo>)"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4808
@@ -10501,7 +10501,7 @@ msgid ""
 "When you press a letter Gnome Commander will scroll down the selection "
 "cursor in the active panel to the first item using that letter. You can then "
 "enter more letters after the first one to refine the search."
-msgstr ""
+msgstr "Letra bat sakatzean, Gnome Commander-ek panel aktiboko hautapen-kurtsorea letra hori daukan lehen elementura mugituko du beherantz. Lehenengoaren ondoren letra gehiago ere sartu ditzakezu bilaketa fintzeko."
 
 #. (itstool) path: note/para
 #: C/index.docbook:4812
@@ -10510,70 +10510,70 @@ msgid ""
 "the command line with the keyboard you will need to use the command "
 "<keycombo><keycap>CTRL</keycap><keycap>Alt</keycap><keycap>C</keycap></"
 "keycombo>."
-msgstr ""
+msgstr "Aukera hau hautatuta GNOMEren jokabide estandarra aldatzen duzu, eta <keycombo><keycap>Ctrl</keycap><keycap>Alt</keycap><keycap>C</keycap></keycombo> komandoa erabili beharko duzu komando-lerrora teklatuarekin sartzeko."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4820
 msgid "<guilabel>Search Window</guilabel>"
-msgstr ""
+msgstr "<guilabel>Bilaketa-leihoa</guilabel>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4823
 msgid "Search window is always on top"
-msgstr ""
+msgstr "Bilaketa-leihoa beti goian"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4826
 msgid ""
 "By activating this option the search window of Gnome Commander will always "
 "stay on top of the program window."
-msgstr ""
+msgstr "Aukera hau aktibatuta, Gnome Commander-en bilaketa-leihoa beti egongo da programaren leihoaren gainean."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4831
 msgid "<guilabel>Multiple instances</guilabel>"
-msgstr ""
+msgstr "<guilabel>Instantzia anitz</guilabel>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4834
 msgid "Don't start a new instance"
-msgstr ""
+msgstr "Ez abiarazi instantzia berririk"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4837
 msgid ""
 "By activating this option Gnome Commander can only have one instance running."
-msgstr ""
+msgstr "Aukera hau aktibatuta, Gnome Commander-ek instantzia bakarra izan dezake abian."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4842
 msgid "<guilabel>Save on exit</guilabel>"
-msgstr ""
+msgstr "<guilabel>Gorde irtetean</guilabel>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4845 C/index.docbook:5550
 msgid "Directories"
-msgstr ""
+msgstr "Direktorioak"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4848
 msgid ""
 "By activating this option Gnome Commander saves the current folder location "
 "on exit. When restarted, the two active locations are reopened."
-msgstr ""
+msgstr "Aukera hau aktibatuta, Gnome Commander-ek uneko karpetaren kokalekua gordetzen du irtetean. Berrabiaraztean, bi kokaleku aktiboak berriro irekitzen dira."
 
 #. (itstool) path: note/para
 #: C/index.docbook:4850
 msgid ""
 "Regardless of 'Save on exit' option, locations for locked tabs are always "
 "saved on exit."
-msgstr ""
+msgstr "'Gorde irtetean' aukera edozein dela ere, blokeatutako fitxen kokalekuak beti gordetzen dira irtetean."
 
 #. (itstool) path: entry/para
 #. (itstool) path: sect2/title
 #: C/index.docbook:4859 C/index.docbook:5266
 msgid "Tabs"
-msgstr ""
+msgstr "Fitxak"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4862
@@ -10581,12 +10581,12 @@ msgid ""
 "By activating this option Gnome Commander saves all the opened tabs "
 "locations on exit. When restarted, all the tabs are reopened in their "
 "previous location."
-msgstr ""
+msgstr "Aukera hau aktibatuta, Gnome Commander-ek irekitako fitxa guztien kokalekuak gordetzen ditu irtetean. Berrabiaraztean, fitxa guztiak aurreko kokalekuan irekitzen dira berriro."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4870
 msgid "Directory history"
-msgstr ""
+msgstr "Direktorioen historia"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4873
@@ -10594,12 +10594,12 @@ msgid ""
 "By activating this option Gnome Commander saves the history of opened "
 "directories on exit. When restarted, the history of visited directories is "
 "accessible again."
-msgstr ""
+msgstr "Aukera hau aktibatuta, Gnome Commander-ek irekitako direktorioen historia gordetzen du irtetean. Berrabiaraztean, bisitatutako direktorioen historia eskuragarri egongo da."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4881
 msgid "Commandline history"
-msgstr ""
+msgstr "Komando-lerroaren historia"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4884
@@ -10607,12 +10607,12 @@ msgid ""
 "By activating this option Gnome Commander saves the history of executed "
 "commandline commands on exit. When restarted, the history of commands in the "
 "commandline is accessible again."
-msgstr ""
+msgstr "Aukera hau aktibatuta, Gnome Commander-ek exekutatutako komando-lerroko komandoen historia gordetzen du irtetean. Berrabiaraztean, komando-lerroko komandoen historia berriro eskuragarri egongo da."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4892
 msgid "Search history"
-msgstr ""
+msgstr "Bilaketa-historia"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4895
@@ -10620,34 +10620,34 @@ msgid ""
 "By activating this option, Gnome Commander saves the history of search "
 "patterns on exit. When restarted, the history of search patterns is "
 "accessible again."
-msgstr ""
+msgstr "Aukera hau aktibatuta, Gnome Commander-ek bilaketa-ereduen historia gordetzen du irtetean. Berrabiaraztean, bilaketa-ereduen historia berriro eskuragarri egongo da."
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:4905
 msgid ""
 "The Format tab contains the options on how file information in the "
 "associated file panel columns are displayed."
-msgstr ""
+msgstr "'Formatua' fitxak fitxategi-paneleko zutabeetan fitxategien informazioa nola bistaratzen den zehazteko aukerak ditu."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4910
 msgid ""
 "<guilabel>Size display mode</guilabel> - Here the size information format is "
 "specified."
-msgstr ""
+msgstr "<guilabel>Tamaina bistaratzeko modua</guilabel> - Hemen tamaina-informazioaren formatua zehazten da."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4914
 msgid ""
 "<guilabel>Permission display mode</guilabel> - Here the permissions display "
 "format is specified."
-msgstr ""
+msgstr "<guilabel>Baimenak bistaratzeko modua</guilabel> - Hemen baimenak bistaratzeko formatua zehazten da."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:4918
 msgid ""
 "<guilabel>Date format</guilabel> - Here the date display format is specified."
-msgstr ""
+msgstr "<guilabel>Data-formatua</guilabel> - Hemen data bistaratzeko formatua zehazten da."
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:4923
@@ -10655,102 +10655,102 @@ msgid ""
 "To modify the Format options click on <menuchoice><guimenu>Settings</"
 "guimenu><guimenuitem>Options...</guimenuitem></menuchoice>, then click on "
 "the <guilabel>Format</guilabel> tab."
-msgstr ""
+msgstr "Formatu-aukerak aldatzeko, egin klik <menuchoice><guimenu>Ezarpenak</guimenu><guimenuitem>Aukerak...</guimenuitem></menuchoice> aukeran, eta gero egin klik <guilabel>Formatua</guilabel> fitxan."
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:4925
 msgid ""
 "The options available are described in more detail below in the <xref "
 "linkend=\"gcmd-TBL-setting2\"/>."
-msgstr ""
+msgstr "Erabilgarri dauden aukerak xehetasun handiagoz deskribatzen dira <xref linkend=\"gcmd-TBL-setting2\"/> atalean."
 
 #. (itstool) path: table/title
 #: C/index.docbook:4928
 msgid "Format option tab"
-msgstr ""
+msgstr "Formatu-aukeren fitxa"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4948
 msgid "<guilabel>Size display mode</guilabel>"
-msgstr ""
+msgstr "<guilabel>Tamaina bistaratzeko modua</guilabel>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4953
 msgid "Powered"
-msgstr ""
+msgstr "Aurreratua"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4956
 msgid ""
 "The powered option displays file sizes using units such as bytes, KiB, MiB"
-msgstr ""
+msgstr "Aurreratuaren aukerak fitxategi-tamainak byte, KiB, MiB eta antzeko unitateak erabiliz bistaratzen ditu"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4964
 msgid "&lt;locale&gt;"
-msgstr ""
+msgstr "&lt;locale&gt;"
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4966
 msgid ""
 "The locale option uses the current local settings number format to display "
 "the file size in bytes."
-msgstr ""
+msgstr "Locale aukerak uneko hizkuntza-ezarpenen zenbaki-formatua erabiltzen du fitxategiaren tamaina byteetan bistaratzeko."
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4973
 msgid "Grouped"
-msgstr ""
+msgstr "Taldekatua"
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4974
 msgid ""
 "The grouped entry displays the file size in groups of three digits separated "
 "by a space. The unit used is the byte."
-msgstr ""
+msgstr "Taldekatutako sarrerak fitxategiaren tamaina hiru digituko taldeetan bistaratzen du, espazio batez bereizita. Erabilitako unitatea bytea da."
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4981
 msgid "Plain"
-msgstr ""
+msgstr "Soila"
 
 #. (itstool) path: row/entry
 #: C/index.docbook:4982
 msgid ""
 "The plain option displays the file size in bytes without any separation."
-msgstr ""
+msgstr "Modu soilean fitxategiaren tamaina byteetan bistaratzen da, inolako bereizketarik gabe."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4987
 msgid "<guilabel>Permission display mode</guilabel>"
-msgstr ""
+msgstr "<guilabel>Baimenak bistaratzeko modua</guilabel>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4992
 msgid "Text (rw-r--r--)"
-msgstr ""
+msgstr "Testua (rw-r--r--)"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:4995
 msgid ""
 "Display the permission in text format. Using r for read, w for write, x for "
 "executable."
-msgstr ""
+msgstr "Baimena testu-formatuan bistaratzen du, irakurketarako r letra, idazketarako w letra eta exekutagarria dela adierazteko x letra erabiliz."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:5004
 msgid "Number (644)"
-msgstr ""
+msgstr "Zenbakia (644)"
 
 #. (itstool) path: row/entry
 #: C/index.docbook:5006
 msgid "Display the permission in octal numerical format."
-msgstr ""
+msgstr "Baimena zenbaki-formatu zortzitarrean bistaratzen du."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:5010
 msgid "<guilabel>Date format</guilabel>"
-msgstr ""
+msgstr "<guilabel>Data-formatua</guilabel>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:5018
@@ -10758,33 +10758,33 @@ msgid ""
 "The date format is defined by GIO's g_date_time_format() function. For more "
 "information about possible date format qualifiers read more in the section "
 "<xref linkend=\"gnome-commander-advanced-rename-g-date-time-format\"/>."
-msgstr ""
+msgstr "Data-formatua GIOren g_date_time_format() funtzioak definitzen du. Data-formatuaren balizko identifikatzaileei buruzko informazio gehiago lortzeko, irakurri <xref linkend=\"gnome-commander-advanced-rename-g-date-time-format\"/> atala."
 
 #. (itstool) path: sect2/title
 #: C/index.docbook:5031
 msgid "Layout"
-msgstr ""
+msgstr "Diseinua"
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:5032
 msgid ""
 "The layout preferences tab allows you to configure the appearance of Gnome "
 "Commander. You can allocate fonts, row heights, icons and color theme."
-msgstr ""
+msgstr "'Diseinua' fitxak Gnome Commander-en itxura konfiguratzeko aukera ematen du. Letra-tipoak, errenkada-altuerak, ikonoak eta kolore-gaia esleitu daitezke."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:5037
 msgid ""
 "<guilabel>File Panes</guilabel>: In this section you can modify the way "
 "Gnome Commander is displayed."
-msgstr ""
+msgstr "<guilabel>Fitxategi-panelak</guilabel>: Atal honetan Gnome Commander bistaratzeko modua aldatu daiteke."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:5041
 msgid ""
 "<guilabel>Mime icon settings</guilabel> in this section you can configure "
 "how and which icons display when they are enabled in the previous section."
-msgstr ""
+msgstr "<guilabel>MIME ikonoen ezarpenak</guilabel>: Atal honetan, aurreko atalean aktibatuta daudenean, ikonoak nola eta zeintzuk bistaratzen diren konfiguratu daiteke."
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:5047
@@ -10792,55 +10792,55 @@ msgid ""
 "To modify the Panes layout options click on <menuchoice><guimenu> Settings</"
 "guimenu><guimenuitem>Options...</guimenuitem></menuchoice>, then click on "
 "the <guilabel>Layout</guilabel> tab."
-msgstr ""
+msgstr "Panelen diseinu-aukerak aldatzeko, egin klik <menuchoice><guimenu>Ezarpenak</guimenu><guimenuitem>Aukerak...</guimenuitem></menuchoice> aukeran, eta gero egin klik <guilabel>Diseinua</guilabel> fitxan."
 
 #. (itstool) path: sect2/para
 #: C/index.docbook:5050
 msgid ""
 "The options available are described in more detail below in the <xref "
 "linkend=\"gcmd-TBL-setting3\"/>"
-msgstr ""
+msgstr "Erabilgarri dauden aukerak xehetasun handiagoz deskribatzen dira jarraian <xref linkend=\"gcmd-TBL-setting3\"/> atalean"
 
 #. (itstool) path: table/title
 #: C/index.docbook:5053 C/index.docbook:5317
 msgid "Layout option tab"
-msgstr ""
+msgstr "Diseinu-aukeren fitxa"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:5073
 msgid "<guilabel>File panes</guilabel>"
-msgstr ""
+msgstr "<guilabel>Fitxategi-panelak</guilabel>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:5078
 msgid "Font"
-msgstr ""
+msgstr "Letra-tipoa"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:5081
 msgid ""
 "This button opens a font selection dialog, where you can preview and select "
 "the preferred font and size in which text is displayed in the panes."
-msgstr ""
+msgstr "Botoi honek letra-tipoa hautatzeko elkarrizketa-koadro bat irekitzen du; bertan, paneletan testua bistaratzeko erabiliko den letra-tipo eta tamaina hobetsiak aurreikusi eta hautatu ditzakezu."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:5092
 msgid "Display file extensions"
-msgstr ""
+msgstr "Bistaratu fitxategi-luzapenak"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:5099
 msgid ""
 "<guibutton>In both columns</guibutton> where the extension is displayed in "
 "filename and extension columns"
-msgstr ""
+msgstr "<guibutton>Bi zutabeetan</guibutton>, non luzapena fitxategi-izenean eta luzapenaren zutabeetan bistaratzen den"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:5102
 msgid ""
 "<guibutton>In separate column</guibutton> where the extension is displayed "
 "in its own column"
-msgstr ""
+msgstr "<guibutton>Aparteko zutabean</guibutton>, non luzapena bere zutabean bistaratzen den"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:5105
@@ -10848,19 +10848,19 @@ msgid ""
 "<guibutton>With filename</guibutton> where the extension is only displayed "
 "in the file name column; in this case the ext column is still displayed to "
 "allow sorting by extension"
-msgstr ""
+msgstr "<guibutton>Fitxategi-izenarekin</guibutton>, non luzapena fitxategi-izenaren zutabean soilik bistaratzen den; kasu horretan, luzapenaren zutabea erakusten jarraitzen da luzapenaren arabera ordenatu ahal izateko"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:5095
 msgid ""
 "You can select here how file extensions are displayed in this drop down "
 "list. There are three options available: <_:itemizedlist-1/>"
-msgstr ""
+msgstr "Hemen fitxategi-luzapenak goitibeherako zerrenda honetan nola bistaratzen diren hautatu dezakezu. Hiru aukera daude: <_:itemizedlist-1/>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:5117
 msgid "Graphical mode"
-msgstr ""
+msgstr "Modu grafikoa"
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:5124
@@ -10868,14 +10868,14 @@ msgid ""
 "<guibutton>No icons</guibutton> this option does not display an icon item in "
 "the first column in the panel it displays a \"/\" in front of directories to "
 "distinguish them from files."
-msgstr ""
+msgstr "<guibutton>Ikonorik ez</guibutton> aukeran, ez da ikono-elementurik bistaratzen paneleko lehen zutabean; \"/\" bat erakusten du direktorioen aurrean, fitxategietatik bereizteko."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:5127
 msgid ""
 "<guibutton>File type icons</guibutton> this option displays simple icons for "
 "files and folder."
-msgstr ""
+msgstr "<guibutton>Fitxategi-motaren ikonoak</guibutton> aukeran, fitxategi eta karpetentzako ikono sinpleak bistaratzen dira."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:5129
@@ -10883,19 +10883,19 @@ msgid ""
 "<guibutton>MIME icons</guibutton> this option displays the mime icon "
 "associated with the file type. Selecting this option activates the "
 "<guilabel>MIME icon settings</guilabel> section below."
-msgstr ""
+msgstr "<guibutton>MIME ikonoak</guibutton> aukeran, fitxategi-motari lotutako MIME ikonoa bistaratzen da. Aukera hau hautatzeak beheko <guilabel>MIME ikonoen ezarpenak</guilabel> atala aktibatzen du."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:5120
 msgid ""
 "The graphical mode has three display options in the drop down list: "
 "<_:itemizedlist-1/>"
-msgstr ""
+msgstr "Modu grafikoak hiru bistaratze-aukera ditu goitibeherako zerrendan: <_:itemizedlist-1/>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:5141
 msgid "Color scheme"
-msgstr ""
+msgstr "Kolore-eskema"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:5144
@@ -10910,7 +10910,7 @@ msgstr ""
 #. (itstool) path: entry/para
 #: C/index.docbook:5157 C/index.docbook:5752
 msgid "Edit"
-msgstr ""
+msgstr "Editatu"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:5160
@@ -12257,7 +12257,7 @@ msgid ""
 "keycap></keycombo> is impossible. Use the keyboard shortcuts preference tool "
 "of Gnome Commander to customize the default keyboard shortcuts to your "
 "requirements."
-msgstr ""
+msgstr "Some keyboard shortcuts may not work as expected with your keyboard layout. The reason for that is that e.g. the <keycap>=</keycap> key on a German keyboard can only be pressed in combination with the <keycap>Shift</keycap> modifier, so the keyboard shortcut <keycombo><keycap>Ctrl</keycap><keycap>=</keycap></keycombo> is impossible. Use the keyboard shortcuts preference tool of Gnome Commander to customize the default keyboard shortcuts to your requirements."
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6338
@@ -12416,7 +12416,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6403
 msgid "<keycombo><keycap>SHIFT</keycap><keycap>F2</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Shift</keycap><keycap>F2</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6404
@@ -12426,7 +12426,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6408
 msgid "<keycombo><keycap>SHIFT</keycap><keycap>F3</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Shift</keycap><keycap>F3</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6409
@@ -12446,7 +12446,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6418
 msgid "<keycombo><keycap>SHIFT</keycap><keycap>F4</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Shift</keycap><keycap>F4</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6419
@@ -12456,7 +12456,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6423
 msgid "<keycombo><keycap>SHIFT</keycap><keycap>F5</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Shift</keycap><keycap>F5</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6424
@@ -12468,7 +12468,7 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap><keycap>F5</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>F5</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6429
@@ -12478,12 +12478,12 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6433
 msgid "<keycombo><keycap>SHIFT</keycap><keycap>F6</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Shift</keycap><keycap>F6</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6438
 msgid "<keycombo><keycap>SHIFT</keycap><keycap>F10</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Shift</keycap><keycap>F10</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6439
@@ -12495,7 +12495,7 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap><keycap>F10</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>F10</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6444
@@ -12505,7 +12505,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6448
 msgid "<keycombo><keycap>CTRL</keycap><keycap>F3</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>F3</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6449
@@ -12515,7 +12515,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6453
 msgid "<keycombo><keycap>CTRL</keycap><keycap>F4</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>F4</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6454
@@ -12525,7 +12525,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6458
 msgid "<keycombo><keycap>CTRL</keycap><keycap>F5</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>F5</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6459
@@ -12535,7 +12535,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6463
 msgid "<keycombo><keycap>CTRL</keycap><keycap>F6</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>F6</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6464
@@ -12570,12 +12570,12 @@ msgstr ""
 #. (itstool) path: entry/para
 #: C/index.docbook:6491
 msgid "<keycombo><keycap>CTRL</keycap><keycap>=</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>=</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6492
 msgid "<keycombo><keycap>CTRL</keycap><keycap>NUM +</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>NUM +</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6494
@@ -12585,7 +12585,7 @@ msgstr ""
 #. (itstool) path: entry/para
 #: C/index.docbook:6499
 msgid "<keycombo><keycap>CTRL</keycap><keycap>NUM -</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>NUM -</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6501
@@ -12605,7 +12605,7 @@ msgstr ""
 #. (itstool) path: entry/para
 #: C/index.docbook:6507
 msgid "<keycombo><keycap>CTRL</keycap><keycap>PageUp</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>PageUp</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6508
@@ -12620,7 +12620,7 @@ msgstr ""
 #. (itstool) path: entry/para
 #: C/index.docbook:6513
 msgid "<keycombo><keycap>CTRL</keycap><keycap>PageDown</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>PageDown</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6514
@@ -12650,7 +12650,7 @@ msgstr ""
 #. (itstool) path: entry/para
 #: C/index.docbook:6528
 msgid "<keycombo><keycap>SHIFT</keycap><keycap>ENTER</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Shift</keycap><keycap>ENTER</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6529
@@ -12690,7 +12690,7 @@ msgstr ""
 #. (itstool) path: entry/para
 #: C/index.docbook:6548
 msgid "<keycombo><keycap>CTRL</keycap><keycap>\\</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>\\</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6549
@@ -12700,12 +12700,12 @@ msgstr ""
 #. (itstool) path: entry/para
 #: C/index.docbook:6553
 msgid "<keycombo><keycap>CTRL</keycap><keycap>~</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>~</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6554
 msgid "<keycombo><keycap>CTRL</keycap><keycap>`</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>`</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6555
@@ -12736,7 +12736,7 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>ALT</keycap><keycap>SHIFT</keycap><keycap>ENTER</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>ALT</keycap><keycap>Shift</keycap><keycap>ENTER</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6577
@@ -12754,7 +12754,7 @@ msgstr ""
 #. (itstool) path: entry/para
 #: C/index.docbook:6588
 msgid "<keycombo><keycap>SHIFT</keycap><keycap>DELETE</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Shift</keycap><keycap>DELETE</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6589
@@ -12766,7 +12766,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6593
 msgid "<keycombo><keycap>CTRL</keycap><keycap>C</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>C</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6594
@@ -12778,7 +12778,7 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap><keycap>C</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>C</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6599
@@ -12788,7 +12788,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6603
 msgid "<keycombo><keycap>CTRL</keycap><keycap>X</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>X</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6604
@@ -12798,7 +12798,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6608
 msgid "<keycombo><keycap>CTRL</keycap><keycap>V</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>V</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6609
@@ -12808,7 +12808,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6613
 msgid "<keycombo><keycap>CTRL</keycap><keycap>D</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>D</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6614
@@ -12818,7 +12818,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6618
 msgid "<keycombo><keycap>CTRL</keycap><keycap>M</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>M</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6619
@@ -12838,7 +12838,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6628
 msgid "<keycombo><keycap>CTRL</keycap><keycap>U</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>U</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6629
@@ -12848,7 +12848,7 @@ msgstr ""
 #. (itstool) path: entry/para
 #: C/index.docbook:6633
 msgid "<keycombo><keycap>CTRL</keycap><keycap>LEFT</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>LEFT</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6634
@@ -12858,7 +12858,7 @@ msgstr ""
 #. (itstool) path: entry/para
 #: C/index.docbook:6638
 msgid "<keycombo><keycap>CTRL</keycap><keycap>RIGHT</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>RIGHT</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6639
@@ -12868,7 +12868,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6643
 msgid "<keycombo><keycap>CTRL</keycap><keycap>.</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>.</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6644
@@ -12880,7 +12880,7 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap><keycap>.</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>.</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6649
@@ -12897,7 +12897,7 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap><keycap>=</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>=</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6659
@@ -12907,7 +12907,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6663
 msgid "<keycombo><keycap>CTRL</keycap><keycap>T</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>T</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6664
@@ -12917,7 +12917,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6668
 msgid "<keycombo><keycap>CTRL</keycap><keycap>W</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>W</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6669
@@ -12929,7 +12929,7 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap><keycap>W</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>W</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6674
@@ -12939,7 +12939,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6678
 msgid "<keycombo><keycap>CTRL</keycap><keycap>TAB</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>TAB</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6679
@@ -12951,7 +12951,7 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap><keycap>TAB</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>TAB</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6684
@@ -12966,7 +12966,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6693
 msgid "<keycombo><keycap>CTRL</keycap><keycap>O</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>O</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6694
@@ -12978,7 +12978,7 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap><keycap>H</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>H</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6699
@@ -12988,7 +12988,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6703
 msgid "<keycombo><keycap>CTRL</keycap><keycap>N</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>N</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6704
@@ -12998,7 +12998,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6708
 msgid "<keycombo><keycap>CTRL</keycap><keycap>F</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>F</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6709
@@ -13010,7 +13010,7 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>ALT</keycap><keycap>SHIFT</keycap><keycap>F</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>ALT</keycap><keycap>Shift</keycap><keycap>F</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6714
@@ -13022,7 +13022,7 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap><keycap>F</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>F</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6719
@@ -13064,7 +13064,7 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>CTRL</keycap><keycap>ALT</keycap><keycap>P</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>ALT</keycap><keycap>P</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6736
@@ -13076,7 +13076,7 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>CTRL</keycap><keycap>ALT</keycap><keycap>C</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>ALT</keycap><keycap>C</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6741
@@ -13088,7 +13088,7 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>CTRL</keycap><keycap>ALT</keycap><keycap>T</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>ALT</keycap><keycap>T</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6746
@@ -13105,7 +13105,7 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>CTRL</keycap><keycap>ALT</keycap><keycap>Letter(s)</"
 "keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>ALT</keycap><keycap>Letter(s)</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6752
@@ -13132,7 +13132,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6766
 msgid "<keycombo><keycap>CTRL</keycap><keycap>P</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>P</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6767
@@ -13142,7 +13142,7 @@ msgstr ""
 #. (itstool) path: row/entry
 #: C/index.docbook:6771
 msgid "<keycombo><keycap>CTRL</keycap><keycap>ENTER</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>ENTER</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6772
@@ -13156,7 +13156,7 @@ msgstr ""
 msgid ""
 "<keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap><keycap>ENTER</keycap></"
 "keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>ENTER</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6777
@@ -13168,12 +13168,12 @@ msgstr ""
 #. (itstool) path: entry/para
 #: C/index.docbook:6781
 msgid "<keycombo><keycap>CTRL</keycap><keycap>DOWN</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>DOWN</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6782
 msgid "<keycombo><keycap>CTRL</keycap><keycap>E</keycap></keycombo>"
-msgstr ""
+msgstr "<keycombo><keycap>Ctrl</keycap><keycap>E</keycap></keycombo>"
 
 #. (itstool) path: entry/para
 #: C/index.docbook:6783
@@ -13287,7 +13287,7 @@ msgid ""
 "the names of all selected items as arguments. When the <keycap>SHIFT</"
 "keycap> key is pressed while clicking the pop-up menu entry, the script will "
 "be called separately for each selected file."
-msgstr ""
+msgstr "The pop-up menu of Gnome Commander, which can be opened by right-clicking on a file or folder or by pressing <keycombo><keycap>Shift</keycap><keycap>F10</keycap></keycombo>, can be easily extended by putting executable files into <guilabel>~/.config/gnome-commander/scripts/</guilabel>. For each file in this directory a separate entry in the pop-up menu will be displayed. When such a menu entry is clicked, the associated script will be executed with the names of all selected items as arguments. When the <keycap>Shift</keycap> key is pressed while clicking the pop-up menu entry, the script will be called separately for each selected file."
 
 #. (itstool) path: figure/title
 #: C/index.docbook:6828
@@ -13507,7 +13507,7 @@ msgid ""
 "To copy full paths of selected files to the environment's clipboard, hold "
 "down <keycap>SHIFT</keycap> while activating either the Copy File Names "
 "action on the <guimenu>Edit</guimenu> menu or the \"**\" icon on the toolbar."
-msgstr ""
+msgstr "To copy full paths of selected files to the environment's clipboard, hold down <keycap>Shift</keycap> while activating either the Copy File Names action on the <guimenu>Edit</guimenu> menu or the \"**\" icon on the toolbar."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:6948
@@ -13522,14 +13522,14 @@ msgid ""
 "To insert the current file's path in Gnome Commander's command line, press "
 "<keycombo><keycap>CTRL</keycap><keycap>SHIFT</keycap><keycap>ENTER</keycap></"
 "keycombo>."
-msgstr ""
+msgstr "To insert the current file's path in Gnome Commander's command line, press <keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>ENTER</keycap></keycombo>."
 
 #. (itstool) path: listitem/para
 #: C/index.docbook:6956
 msgid ""
 "To insert the current file's name in Gnome Commander's command line, press "
 "<keycombo><keycap>CTRL</keycap><keycap>ENTER</keycap></keycombo>."
-msgstr ""
+msgstr "To insert the current file's name in Gnome Commander's command line, press <keycombo><keycap>Ctrl</keycap><keycap>ENTER</keycap></keycombo>."
 
 #. (itstool) path: sect1/title
 #: C/index.docbook:6966
@@ -15199,7 +15199,7 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/releases.xml:1027
 msgid "Fixed problem bgo#660043 (shortcut ALT+DOWN not documented)"
-msgstr ""
+msgstr "Fixed problem bgo#660043 (shortcut Alt+DOWN not documented)"
 
 #. (itstool) path: listitem/para
 #: C/releases.xml:1030
@@ -15236,7 +15236,7 @@ msgstr ""
 msgid ""
 "Fixed problem bgo#660063 (define ALT+DOWN binding as user definable: "
 "view.dir_history)"
-msgstr ""
+msgstr "Fixed problem bgo#660063 (define Alt+DOWN binding as user definable: view.dir_history)"
 
 #. (itstool) path: listitem/para
 #: C/releases.xml:1051
@@ -15353,7 +15353,7 @@ msgstr ""
 #: C/releases.xml:2345 C/releases.xml:2348 C/releases.xml:2351
 #: C/releases.xml:2354 C/releases.xml:2420
 msgid "CTRL"
-msgstr ""
+msgstr "Ctrl"
 
 #. (itstool) path: keycombo/keycap
 #: C/releases.xml:1119 C/releases.xml:1693
@@ -15382,7 +15382,7 @@ msgstr ""
 #: C/releases.xml:2112 C/releases.xml:2184 C/releases.xml:2265
 #: C/releases.xml:2274 C/releases.xml:2348
 msgid "SHIFT"
-msgstr ""
+msgstr "Shift"
 
 #. (itstool) path: listitem/para
 #: C/releases.xml:1125
@@ -15837,7 +15837,7 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/releases.xml:1479
 msgid "Fixed problem #603301 (crash when cancelling symlink creation by ESC)"
-msgstr ""
+msgstr "Fixed problem #603301 (crash when cancelling symlink creation by Esc)"
 
 #. (itstool) path: listitem/para
 #: C/releases.xml:1482
@@ -15853,7 +15853,7 @@ msgstr ""
 #: C/releases.xml:1488
 msgid ""
 "Fixed problem with stalled keyboard after ALT+1/2 with hidden device list"
-msgstr ""
+msgstr "Fixed problem with stalled keyboard after Alt+1/2 with hidden device list"
 
 #. (itstool) path: entry/para
 #: C/releases.xml:1495
@@ -15930,7 +15930,7 @@ msgstr ""
 msgid ""
 "Fixed debian problem #438884 (wrong device label when switching panels with "
 "CTRL+U)"
-msgstr ""
+msgstr "Fixed debian problem #438884 (wrong device label when switching panels with Ctrl+U)"
 
 #. (itstool) path: listitem/para
 #: C/releases.xml:1546
@@ -16087,7 +16087,7 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/releases.xml:1640
 msgid "Fixed problem #583711 (crash when pressing ESC in bookmark dialog)"
-msgstr ""
+msgstr "Fixed problem #583711 (crash when pressing Esc in bookmark dialog)"
 
 #. (itstool) path: listitem/para
 #: C/releases.xml:1643
@@ -16414,7 +16414,7 @@ msgstr ""
 #: C/releases.xml:1860
 msgid ""
 "Fixed problem #448942 (SHIFT+ENTER: running a command in a separate terminal)"
-msgstr ""
+msgstr "Fixed problem #448942 (Shift+ENTER: running a command in a separate terminal)"
 
 #. (itstool) path: listitem/para
 #: C/releases.xml:1863
@@ -16768,7 +16768,7 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/releases.xml:2092
 msgid "Fixed problem #377706 (selecting files with SHIFT+PGDN)"
-msgstr ""
+msgstr "Fixed problem #377706 (selecting files with Shift+PGDN)"
 
 #. (itstool) path: listitem/para
 #: C/releases.xml:2100
@@ -16856,7 +16856,7 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/releases.xml:2163
 msgid "In-place rename (SHIFT+F6)"
-msgstr ""
+msgstr "In-place rename (Shift+F6)"
 
 #. (itstool) path: listitem/para
 #: C/releases.xml:2166
@@ -16982,7 +16982,7 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/releases.xml:2250
 msgid "Copying selected full file paths with SHIFT+click on toolbar button"
-msgstr ""
+msgstr "Copying selected full file paths with Shift+click on toolbar button"
 
 #. (itstool) path: listitem/para
 #: C/releases.xml:2253
@@ -17017,7 +17017,7 @@ msgstr ""
 #. (itstool) path: para/keycap
 #: C/releases.xml:2271
 msgid "ALT+letters"
-msgstr ""
+msgstr "Alt+letters"
 
 #. (itstool) path: listitem/para
 #: C/releases.xml:2271
@@ -17057,7 +17057,7 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/releases.xml:2296
 msgid "Fixed CTRL+ALT+letter bad responsiveness when typing too fast"
-msgstr ""
+msgstr "Fixed Ctrl+Alt+letter bad responsiveness when typing too fast"
 
 #. (itstool) path: listitem/para
 #: C/releases.xml:2299
@@ -17101,7 +17101,7 @@ msgstr ""
 #. (itstool) path: para/keycap
 #: C/releases.xml:2327
 msgid "CTRL+SHIFT+ENTER"
-msgstr ""
+msgstr "Ctrl+Shift+ENTER"
 
 #. (itstool) path: listitem/para
 #: C/releases.xml:2327
@@ -17198,7 +17198,7 @@ msgstr ""
 #. (itstool) path: para/keycap
 #: C/releases.xml:2382
 msgid "CTRL+ALT"
-msgstr ""
+msgstr "Ctrl+Alt"
 
 #. (itstool) path: listitem/para
 #: C/releases.xml:2382
@@ -17259,7 +17259,7 @@ msgstr ""
 #. (itstool) path: para/keycap
 #: C/releases.xml:2417
 msgid "SHIFT+F10"
-msgstr ""
+msgstr "Shift+F10"
 
 #. (itstool) path: listitem/para
 #: C/releases.xml:2417
