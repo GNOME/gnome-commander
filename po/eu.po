@@ -11,7 +11,7 @@ msgid ""
 msgstr "Project-Id-Version: gnome-commander master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-commander/-/work_items\n"
 "POT-Creation-Date: 2026-12-08 14:43+0000\n"
-"PO-Revision-Date: 2026-12-19 10:00+0100\n"
+"PO-Revision-Date: 2026-12-24 10:00+0100\n"
 "Last-Translator: Asier Saratsua Garmendia <asiersarasua@ni.eus>\n"
 "Language-Team: Basque <librezale@librezale.eus>\n"
 "Language: eu\n"
@@ -3487,7 +3487,7 @@ msgstr "_Berria"
 
 #: gnome-commander/src/file_list/popup.rs:231
 msgid "List _Columns"
-msgstr "Zerrendatu _zutabeak"
+msgstr ""
 
 #: gnome-commander/src/file_list/quick_search.rs:83
 #: gnome-commander/src/intviewer/search_bar.rs:322
@@ -4037,7 +4037,7 @@ msgstr "Ez dago uzteko botoirik elkarrizketa-koadro batean"
 
 #: gnome-commander/src/plugins/instance.rs:302
 msgid "API registration received after initialization"
-msgstr "API erregistroa hasieratzearen ondoren jaso da"
+msgstr "APIaren erregistroa hasieratu ondoren jaso da"
 
 #: gnome-commander/src/plugins/instance.rs:311
 #, rust-format
@@ -4047,28 +4047,28 @@ msgstr "Erregistro anitz {} APIrako"
 #: gnome-commander/src/plugins/instance.rs:321
 #, rust-format
 msgid "Registration for unknown API {}"
-msgstr "Erregistroa {} API ezezagunerako"
+msgstr "{} API ezezagunaren erregistroa"
 
 #: gnome-commander/src/plugins/instance.rs:360
 #, rust-format
 msgid "No API to handle request {} from plugin"
-msgstr ""
+msgstr "Ez dago pluginaren {} eskaera kudeatzeko APIrik"
 
 #: gnome-commander/src/plugins/instance.rs:368
 #, rust-format
 msgid "Response to unknown API request {}"
-msgstr ""
+msgstr "Erantzuna APIaren {} eskaera ezezagunari"
 
 #: gnome-commander/src/plugins/instance.rs:382
 #, rust-format
 msgid "Response to API request {} has wrong type"
-msgstr ""
+msgstr "APIaren {} eskaeraren erantzunak mota okerra du"
 
 #: gnome-commander/src/plugins/instance.rs:409
 #: gnome-commander/src/plugins/instance.rs:415
 #: gnome-commander/src/plugins/instance.rs:478
 msgid "Child process terminated unexpectedly"
-msgstr "Prozesu haurra espero gabeko moduan amaitu da"
+msgstr "Prozesu umea ustekabean amaitu da"
 
 #: gnome-commander/src/plugins/instance.rs:442
 msgid "Incoming message exceeded maximum size"
@@ -4076,12 +4076,12 @@ msgstr "Sarrerako mezuak gehieneko tamaina gainditu du"
 
 #: gnome-commander/src/plugins/instance.rs:508
 msgid "Plugin didn't start up within maximum time"
-msgstr "Plugina ez da abiarazi denbora-mugaren barruan"
+msgstr "Plugina ez da abiarazi gehieneko denboran"
 
 #: gnome-commander/src/plugins/instance.rs:525
 #, rust-format
 msgid "No response to API request {} received within maximum time"
-msgstr ""
+msgstr "Ez da APIaren {} eskaerarentzako erantzunik jaso gehieneko denboran"
 
 #: gnome-commander/src/plugins/manager.rs:33
 msgid "Available plugins"
@@ -4808,11 +4808,11 @@ msgstr "Mugitu behera"
 
 #: gnome-commander/src/user_actions.rs:2061
 msgid "Reset Column _Width"
-msgstr "Berrezarri _zutabe-zabalera"
+msgstr "Berrezarri zutabearen _zabalera"
 
 #: gnome-commander/src/user_actions.rs:2067
 msgid "Apply Column _Options to all Tabs"
-msgstr "_Aplikatu zutabe-aukerak fitxa guztiei"
+msgstr "Aplikatu zutabeen _aukerak fitxa guztiei"
 
 #: gnome-commander/src/user_actions.rs:2073
 msgid "Show File Menu"
@@ -5037,7 +5037,7 @@ msgstr "Fitxategi-enumeratzaile bat ixteak huts egin du"
 #: plugins/archives.py:310
 msgid ""
 "A plugin adding context menu items to create and extract compressed archives."
-msgstr ""
+msgstr "Laster-menuan artxibo konprimituak sortzeko eta erauzteko elementuak gehitzen dituen plugina."
 
 #: plugins/archives.py:355
 msgid "Create Archive"
@@ -5045,7 +5045,7 @@ msgstr "Sortu artxiboa"
 
 #: plugins/archives.py:363
 msgid "Co_mpress selected files to:"
-msgstr ""
+msgstr "Ko_nprimatu hautatutako fitxategiak hemen:"
 
 #: plugins/archives.py:369
 msgid "Compression format:"
@@ -5067,7 +5067,7 @@ msgstr "Erauzi artxiboa"
 #: plugins/archives.py:485
 #, python-brace-format
 msgid "Ex_tract {} to:"
-msgstr ""
+msgstr "Er_auzi {} hona:"
 
 #: plugins/archives.py:515
 msgid "Extracting failed"
@@ -5101,7 +5101,7 @@ msgstr "Aldatze-data"
 
 #: plugins/document-metadata.py:51
 msgid "Date and time when the document was last modified"
-msgstr "Dokumentua azkenekoz aldatu den data eta ordua"
+msgstr "Dokumentu bat azkenekoz aldatu zeneko data eta ordua"
 
 #: plugins/document-metadata.py:56
 msgid "Description of a document"
@@ -5141,7 +5141,7 @@ msgstr "Kargatu automatikoki"
 #: plugins/document-metadata.py:69
 msgid ""
 "Delay after which the document is reloaded or replaced by another document"
-msgstr ""
+msgstr "Dokumentua berriro kargatu edo beste dokumentu batekin ordeztu arteko atzerapena"
 
 #: plugins/document-metadata.py:74
 msgid "Date Created"
@@ -5149,7 +5149,7 @@ msgstr "Sorrera-data"
 
 #: plugins/document-metadata.py:75
 msgid "Date and time when a document was created"
-msgstr "Dokumentu bat sortu den data eta ordua"
+msgstr "Fitxategia sortu zeneko data eta ordua."
 
 #: plugins/document-metadata.py:79
 msgid "Revision Count"
@@ -5157,7 +5157,7 @@ msgstr "Berrikuspen-kopurua"
 
 #: plugins/document-metadata.py:80
 msgid "Number of times a document has been edited"
-msgstr "Dokumentu bat zenbat aldiz editatu den"
+msgstr "Fitxategia zenbat aldiz editatu den."
 
 #: plugins/document-metadata.py:84
 msgid "Editing Duration"
@@ -5165,7 +5165,7 @@ msgstr "Edizioaren iraupena"
 
 #: plugins/document-metadata.py:85
 msgid "Total time spent editing a document"
-msgstr "Dokumentu bat editatzen erabilitako denbora osoa"
+msgstr "Dokumentua editatzen erabilitako denbora guztira"
 
 #: plugins/document-metadata.py:89
 msgid "Generator"
@@ -5175,7 +5175,7 @@ msgstr "Sorgailua"
 msgid ""
 "Identifies the document producer that was used to create or last modify the "
 "document"
-msgstr ""
+msgstr "Dokumentua sortzeko edo azken aldiz aldatzeko erabilitako dokumentu-ekoizlea identifikatzen du"
 
 #: plugins/document-metadata.py:96
 msgid "Initial Creator"
@@ -5183,7 +5183,7 @@ msgstr "Hasierako sortzailea"
 
 #: plugins/document-metadata.py:97
 msgid "Name of the initial creator of a document"
-msgstr "Dokumentu baten hasierako sortzailearen izena"
+msgstr "Dokumentuaren hasierako sortzailearen izena"
 
 #: plugins/document-metadata.py:101
 msgid "Keyword"
@@ -5199,19 +5199,19 @@ msgstr "Inprimatze-data"
 
 #: plugins/document-metadata.py:107
 msgid "Date and time when a document was last printed"
-msgstr "Dokumentu bat azkenekoz inprimatu zen data eta ordua"
+msgstr "Dokumentua inprimatu zen azken aldiaren data eta ordua"
 
 #: plugins/document-metadata.py:111
 msgid "Printed By"
-msgstr "Honek inprimitua:"
+msgstr "Honek inprimatua:"
 
 #: plugins/document-metadata.py:112
 msgid "Name of the last person who printed a document"
-msgstr "Dokumentu bat azkenekoz inprimatu zuen pertsonaren izena"
+msgstr "Dokumentua inprimatu zuen azken pertsonaren izena"
 
 #: plugins/document-metadata.py:117
 msgid "Document template that was used to create a document"
-msgstr "Dokumentu bat sortzeko erabili zen txantiloia"
+msgstr "Dokumentua sortzeko erabilitako dokumentu-txantiloia"
 
 #: plugins/document-metadata.py:122
 msgid "Cell Count"
@@ -5220,7 +5220,7 @@ msgstr "Gelaxka kopurua"
 #: plugins/document-metadata.py:124
 msgid ""
 "Number of table cells that a document producer has counted in a document"
-msgstr ""
+msgstr "Dokumentu-ekoizle batek dokumentu bateko zenbat taula-gelaxka zenbatu dituen"
 
 #: plugins/document-metadata.py:129
 msgid "Character Count"
@@ -5228,7 +5228,7 @@ msgstr "Karaktere kopurua"
 
 #: plugins/document-metadata.py:131
 msgid "Number of characters that a document producer has counted in a document"
-msgstr ""
+msgstr "Dokumentu-ekoizle batek dokumentu batean zenbat karaktere zenbatu dituen"
 
 #: plugins/document-metadata.py:136
 msgid "Draw Count"
@@ -5237,7 +5237,7 @@ msgstr "Marrazki kopurua"
 #: plugins/document-metadata.py:138
 msgid ""
 "Number of drawing shapes that a document producer has counted in a document"
-msgstr ""
+msgstr "Dokumentu-ekoizle batek dokumentu bateko zenbat marrazki-forma zenbatu dituen"
 
 #: plugins/document-metadata.py:143
 msgid "Frame Count"
@@ -5245,7 +5245,7 @@ msgstr "Marko kopurua"
 
 #: plugins/document-metadata.py:145
 msgid "Number of text boxes that a document producer has counted in a document"
-msgstr "Dokumentu-ekoizle batek dokumentu batean zenbat testu-koadro zenbatu dituen"
+msgstr "Dokumentu-ekoizle batek dokumentu bateko zenbat testu-koadro zenbatu dituen"
 
 #: plugins/document-metadata.py:150
 msgid "Image Count"
@@ -5273,7 +5273,7 @@ msgstr "Objektu kopurua"
 msgid ""
 "Number of embedded objects stored in OpenDocument format that a document "
 "producer has counted in a document"
-msgstr ""
+msgstr "Dokumentu-ekoizle batek dokumentu batean OpenDocument formatuan gordetako zenbat objektu kapsulatu zenbatu dituen"
 
 #: plugins/document-metadata.py:169
 msgid "OLE Object Count"
@@ -5283,7 +5283,7 @@ msgstr "OLE objektuen kopurua"
 msgid ""
 "Number of embedded objects stored in a different format than OpenDocument "
 "that a document producer has counted in a document"
-msgstr ""
+msgstr "Dokumentu-ekoizle batek dokumentu batean OpenDocument ez den beste formatu batean  gordetako zenbat objektu kapsulatu zenbatu dituen"
 
 #: plugins/document-metadata.py:176
 msgid "Page Count"
@@ -5291,7 +5291,7 @@ msgstr "Orrialde kopurua"
 
 #: plugins/document-metadata.py:178
 msgid "Number of pages that a document producer has calculated for a document"
-msgstr "Dokumentu-ekoizle batek dokumentu batean zenbat orrialde dauden kalkulatu dituen"
+msgstr "Dokumentu-ekoizle batek dokumentu batean zenbat orrialde kalkulatu dituen"
 
 #: plugins/document-metadata.py:183
 msgid "Paragraph Count"
@@ -5307,7 +5307,7 @@ msgstr "Errenkada kopurua"
 
 #: plugins/document-metadata.py:191
 msgid "Number of lines contained in a document instance"
-msgstr "Dokumentu-instantzia batek zenbat lerro dituen"
+msgstr "Dokumentu-instantzia batek duen lerro kopurua"
 
 #: plugins/document-metadata.py:195
 msgid "Sentence Count"
@@ -5347,7 +5347,7 @@ msgstr "Zuzendaria"
 
 #: plugins/document-metadata.py:222
 msgid "Name of a supervisor associated with the document"
-msgstr "Dokumentu bati lotutako gainbegiralearen izena"
+msgstr "Dokumentuari lotutako gainbegirale baten izena"
 
 #: plugins/document-metadata.py:226
 msgid "Company"
@@ -5355,23 +5355,23 @@ msgstr "Enpresa"
 
 #: plugins/document-metadata.py:227
 msgid "Name of a company associated with the document"
-msgstr "Dokumentu bati lotutako enpresaren izena"
+msgstr "Dokumentuari lotutako enpresa baten izena"
 
 #: plugins/document-metadata.py:234
 msgid "Presentation Format"
-msgstr "Aurkezpen-formatua"
+msgstr "Aurkezpenaren formatua"
 
 #: plugins/document-metadata.py:235
 msgid "Intended format for a presentation document"
-msgstr "Aurkezpen-dokumentu batentzat pentsatutako formatua"
+msgstr "Aurkezpen-dokumentu baterako aurreikusitako formatua"
 
 #: plugins/document-metadata.py:241
 msgid "Slide Count"
-msgstr "Diapositiba kopurua"
+msgstr "Diapositiba-kopurua"
 
 #: plugins/document-metadata.py:242
 msgid "Number of slides in a presentation document"
-msgstr "Aurkezpen-dokumentu baten diapositiba kopurua"
+msgstr "Aurkezpen-dokumentuko diapositiba kopurua"
 
 #: plugins/document-metadata.py:246
 msgid "Note Count"
@@ -5379,7 +5379,7 @@ msgstr "Ohar kopurua"
 
 #: plugins/document-metadata.py:247
 msgid "Number of slides in a presentation containing notes"
-msgstr "Aurkezpen batean oharrak dituzten diapositiben kopurua"
+msgstr "Aurkezpenean oharrak dituzten diapositiben kopurua"
 
 #: plugins/document-metadata.py:252
 msgid "Hidden Slide Count"
@@ -5387,15 +5387,15 @@ msgstr "Ezkutuko diapositiba kopurua"
 
 #: plugins/document-metadata.py:253
 msgid "Number of hidden slides in a presentation document"
-msgstr "Aurkezpen-dokumentu batean ezkutuan dauden diapositiben kopurua"
+msgstr "Aurkezpen-dokumentu baten diapositiba ezkutuen kopurua"
 
 #: plugins/document-metadata.py:257
 msgid "Multimedia Clip Count"
-msgstr "Multimedia-bideoen kopurua"
+msgstr "Multimediako bideo kopurua"
 
 #: plugins/document-metadata.py:258
 msgid "Number of sound or video clips that are present in the document"
-msgstr "Dokumentuan zenbat soinu- edo bideo-klip dauden"
+msgstr "Dokumentuko soinu- eta bideo-klipen kopurua"
 
 #: plugins/document-metadata.py:262
 msgid "Scale Crop"
@@ -5403,15 +5403,15 @@ msgstr ""
 
 #: plugins/document-metadata.py:263
 msgid "Display mode of the document thumbnail"
-msgstr ""
+msgstr "Dokumentuaren koadro txikiaren bistaratze-modua"
 
 #: plugins/document-metadata.py:267
 msgid "Links Up-to-Date"
-msgstr "Estekak eguneratuta"
+msgstr "Estekak eguneratuta daude"
 
 #: plugins/document-metadata.py:268
 msgid "Indicates whether hyperlinks in a document are up-to-date"
-msgstr "Dokumentu bateko hiperestekak eguneratuta dauden adierazten du"
+msgstr "Dokumentuko hiperestekak eguneratuta dauden adierazten du"
 
 #: plugins/document-metadata.py:273
 msgid "Shared Document"
@@ -5420,15 +5420,15 @@ msgstr "Partekatutako dokumentua"
 #: plugins/document-metadata.py:275
 msgid ""
 "Indicates if this document is currently shared between multiple producers"
-msgstr ""
+msgstr "Dokumentua une honetan hainbat ekoizleren artean partekatuta dagoen adierazten du"
 
 #: plugins/document-metadata.py:280
 msgid "Relative Hyperlink Base"
-msgstr ""
+msgstr "Hiperesteka erlatiboen oinarria"
 
 #: plugins/document-metadata.py:281
 msgid "Base string used for evaluating relative hyperlinks in this document"
-msgstr ""
+msgstr "Dokumentuko hiperesteka erlatiboak ebaluatzeko erabilitako oinarrizko katea"
 
 #: plugins/document-metadata.py:286
 msgid "Application Version"
@@ -5436,7 +5436,7 @@ msgstr "Aplikazioaren bertsioa"
 
 #: plugins/document-metadata.py:287
 msgid "Version of the application which produced this document"
-msgstr "Dokumentu hau ekoiztu duen aplikazioaren bertsioa"
+msgstr "Dokumentua ekoiztu zuen aplikazioaren bertsioa"
 
 #: plugins/document-metadata.py:291
 msgid "Password-Protected"
@@ -5444,7 +5444,7 @@ msgstr "Pasahitzez babestuta"
 
 #: plugins/document-metadata.py:292
 msgid "Security level of this document: password-protected"
-msgstr "Dokumentu honen segurtasun-maila: pasahitzez babestuta"
+msgstr "Dokumentuaren segurtasun-maila: pasahitzez babestua"
 
 #: plugins/document-metadata.py:296
 msgid "Read-Only Recommended"
@@ -5452,15 +5452,15 @@ msgstr "Irakurtzeko soilik gomendatua"
 
 #: plugins/document-metadata.py:298
 msgid "Security level of this document: recommended to be opened as read-only"
-msgstr ""
+msgstr "Dokumentuaren segurtasun-maila: irakurtzeko soilik irekitzea gomendatua"
 
 #: plugins/document-metadata.py:303
 msgid "Read-Only Enforced"
-msgstr "Irakurtzeko soilik derrigortuta"
+msgstr "Irakurtzeko soilik beharrezkoa"
 
 #: plugins/document-metadata.py:304
 msgid "Security level of this document: enforced to be opened as read-only"
-msgstr ""
+msgstr "Dokumentuaren segurtasun-maila: irakurtzeko soilik irekitzea beharrezkoa"
 
 #: plugins/document-metadata.py:308
 msgid "Locked for Annotation"
@@ -5468,7 +5468,7 @@ msgstr "Oharpenetarako blokeatuta"
 
 #: plugins/document-metadata.py:309
 msgid "Security level of this document: locked for annotation"
-msgstr ""
+msgstr "Dokumentu honen segurtasun-maila: oharpenetarako blokeatuta"
 
 #. https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.packaging.ipackageproperties?view=openxml-3.0.1
 #: plugins/document-metadata.py:312
@@ -5485,11 +5485,11 @@ msgstr "Edukiaren egoera"
 
 #: plugins/document-metadata.py:316
 msgid "Status of the content, for example “Draft”, “Reviewed”, and “Final”"
-msgstr ""
+msgstr "Edukiaren egoera, adibidez \"Zirriborroa\", \"Berrikusia\" eta \"Behin betikoa\""
 
 #: plugins/document-metadata.py:326
 msgid "Keywords to support searching and indexing"
-msgstr "Bilaketak eta indizeak onartzeko gako-hitzak"
+msgstr "Bilaketa eta indexazioa errazteko gako-hitzak"
 
 #: plugins/document-metadata.py:331
 msgid "Last Modified By"
@@ -5505,7 +5505,7 @@ msgstr "Azken inprimaketa"
 
 #: plugins/document-metadata.py:337
 msgid "Date and time of the last printing"
-msgstr "Azken inprimatzearen data eta ordua"
+msgstr "Azkenekoz inprimatu zen data eta ordua"
 
 #: plugins/document-metadata.py:345 plugins/multimedia-metadata.py:108
 msgid "Version"
@@ -5513,7 +5513,7 @@ msgstr "Bertsioa"
 
 #: plugins/document-metadata.py:346
 msgid "Version number, set by the user or by the application"
-msgstr "Bertsio-zenbakia, erabiltzaileak edo aplikazioak ezarria"
+msgstr "Erabiltzaileak edo aplikazioak ezarritako bertsio-zenbakia"
 
 #: plugins/document-metadata.py:352
 msgid "Contributor"
@@ -5521,7 +5521,7 @@ msgstr "Laguntzailea"
 
 #: plugins/document-metadata.py:353
 msgid "Entity responsible for making contributions to the document"
-msgstr ""
+msgstr "Dokumentuan ekarpenak egitearen erantzule den erakundea"
 
 #: plugins/document-metadata.py:357
 msgid "Coverage"
@@ -5531,7 +5531,7 @@ msgstr "Estaldura"
 msgid ""
 "Spatial or temporal topic of the document, spatial applicability of the "
 "document, or jurisdiction under which the document is relevant"
-msgstr ""
+msgstr "Dokumentuaren estaldura edo gai espaziala edo denborazkoa, haren aplikazio-eremu geografikoa edo dagokion jurisdikzioa"
 
 #: plugins/document-metadata.py:366
 msgid "The file format of the document"
@@ -5547,7 +5547,7 @@ msgstr "Dokumentuaren identifikatzaile bakarra"
 
 #: plugins/document-metadata.py:376
 msgid "Entity responsible for making the document available"
-msgstr "Dokumentua argitaratzearen erantzule den erakundea"
+msgstr "Dokumentua eskuragarri jartzeaz arduratzen den entitatea"
 
 #: plugins/document-metadata.py:380
 msgid "Relationship"
@@ -5563,7 +5563,7 @@ msgstr "Eskubideak"
 
 #: plugins/document-metadata.py:386
 msgid "Information about rights held in and over the document"
-msgstr ""
+msgstr "Dokumentuari dagozkion eskubideei buruzko informazioa"
 
 #: plugins/document-metadata.py:390
 msgid "Source"
@@ -5571,7 +5571,7 @@ msgstr "Iturburua"
 
 #: plugins/document-metadata.py:391
 msgid "A related document from which this document is derived"
-msgstr "Dokumentuaren iturburu gisa erabili den beste dokumentu bat"
+msgstr "Dokumentu honen jatorrian dagoen erlazionatutako dokumentu bat"
 
 #: plugins/document-metadata.py:393
 msgid "Type"
@@ -5595,7 +5595,7 @@ msgstr "Metadatuen data"
 
 #: plugins/document-metadata.py:411
 msgid "Date and time that any metadata for this resource was last changed"
-msgstr ""
+msgstr "Baliabide honen metadatuak azkenekoz aldatu zireneko data eta ordua"
 
 #: plugins/document-metadata.py:415
 msgid "Initial Generator"
@@ -5603,7 +5603,7 @@ msgstr "Hasierako sortzailea"
 
 #: plugins/document-metadata.py:416
 msgid "Name of the first known tool used to create the document"
-msgstr ""
+msgstr "Dokumentua sortzeko erabilitako lehen tresna ezagunaren izena"
 
 #: plugins/document-metadata.py:420
 msgid "PDF/A Part"
@@ -5612,37 +5612,37 @@ msgstr "PDF/A zatia"
 #: plugins/document-metadata.py:422
 msgid ""
 "The part of the PDF/A standard that the document conforms to (e.g., 1, 2, 3)"
-msgstr ""
+msgstr "Dokumentuak betetzen duen PDF/A estandarraren zatia (adibidez, 1, 2 edo 3)"
 
 #: plugins/document-metadata.py:427
 msgid "PDF/A Conformance"
-msgstr ""
+msgstr "PDF/A bateragarritasuna"
 
 #: plugins/document-metadata.py:428
 msgid "The conformance level within the PDF/A standard (e.g., A, B, U)"
-msgstr ""
+msgstr "PDF/A estandarrarekiko bateragarritasun-maila (adibidez, A, B edo U)"
 
 #: plugins/document-metadata.py:457
 msgid ""
 "A plugin for extracting metadata from documents in OpenDocument (OpenOffice/"
 "LibreOffice), Open XML (Microsoft Office) and PDF formats."
-msgstr ""
+msgstr "OpenDocument (OpenOffice/LibreOffice), Open XML (Microsoft Office) eta PDF formatuko dokumentuetatik metadatuak erauzteko plugina."
 
 #: plugins/document-metadata.py:461
 msgid ""
 "PDF handling requires pypdf package for Python to be installed on your "
 "system."
-msgstr ""
+msgstr "PDF fitxategiak kudeatzeko, Pythonerako pypdf paketea instalatuta eduki behar da sisteman."
 
 #: plugins/document-metadata.py:479
 msgid ""
 "Package pypdf for Python is not installed on your system, PDF handling has "
 "been disabled."
-msgstr ""
+msgstr "Pythonerako pypdf paketea ez dago sisteman instalatuta, PDF fitxategien kudeaketa desgaitu da."
 
 #: plugins/document-metadata.py:498
 msgid "User-Defined:"
-msgstr "Erabiltzaileak definitua:"
+msgstr "Erabiltzaileak definitua"
 
 #: plugins/document-metadata.py:508 plugins/document-metadata.py:522
 msgid "Document"
@@ -5674,7 +5674,7 @@ msgstr "Lagin bakoitzeko bitak"
 
 #: plugins/image-metadata.py:59
 msgid "The number of bits per image component."
-msgstr "Irudi-osagai bakoitzeko bit kopurua."
+msgstr "Irudiaren osagai bakoitzeko bit kopurua."
 
 #: plugins/image-metadata.py:63
 msgid "Compression"
@@ -5684,7 +5684,7 @@ msgstr "Konpresioa"
 msgid ""
 "The compression scheme used for the image data. When thumbnails use JPEG "
 "compression, this tag value is set to 6."
-msgstr ""
+msgstr "Irudi-datuetarako erabilitako konpresio-eskema. Koadro txikiek JPEG konpresioa erabiltzen dutenean, etiketa honen balioa 6 da."
 
 #: plugins/image-metadata.py:70
 msgid "Photometric Interpretation"
@@ -5692,17 +5692,17 @@ msgstr "Interpretazio fotometrikoa"
 
 #: plugins/image-metadata.py:71
 msgid "The pixel composition."
-msgstr "Pixel-konposizioa."
+msgstr "Pixelen osaera."
 
 #: plugins/image-metadata.py:75
 msgid "Thresholding"
-msgstr "Atalasea"
+msgstr "Atalase bidezko bihurketa"
 
 #: plugins/image-metadata.py:77
 msgid ""
 "For black and white TIFF files that represent shades of gray, the technique "
 "used to convert from gray to black and white pixels."
-msgstr ""
+msgstr "Gris-tonuak adierazten dituzten TIFF zuri-beltzeko fitxategietan, gris-tonuak pixel zuri edo beltz bihurtzeko erabilitako teknika."
 
 #: plugins/image-metadata.py:82
 msgid "Cell Width"
@@ -5712,7 +5712,7 @@ msgstr "Gelaxka-zabalera"
 msgid ""
 "The width of the dithering or halftoning matrix used to create a dithered or "
 "halftoned bilevel file."
-msgstr ""
+msgstr "Bi mailako fitxategi bat bilbatzeko edo tonu-erdiko bihurtzeko erabilitako bilbatze- edo tonu-erdien matrizearen zabalera."
 
 #: plugins/image-metadata.py:89
 msgid "Cell Length"
@@ -5722,7 +5722,7 @@ msgstr "Gelaxka-luzera"
 msgid ""
 "The length of the dithering or halftoning matrix used to create a dithered "
 "or halftoned bilevel file."
-msgstr ""
+msgstr "Bi mailako fitxategi bat bilbatzeko edo tonu-erdiko bihurtzeko erabilitako bilbatze- edo tonu-erdien matrizearen luzera."
 
 #: plugins/image-metadata.py:96
 msgid "Fill Order"
@@ -5730,7 +5730,7 @@ msgstr "Betetze-ordena"
 
 #: plugins/image-metadata.py:97
 msgid "The logical order of bits within a byte"
-msgstr "Bit-ordena logikoa byte batean"
+msgstr "Byte bateko biten ordena logikoa"
 
 #: plugins/image-metadata.py:101
 msgid "Document Name"
@@ -5738,7 +5738,7 @@ msgstr "Dokumentuaren izena"
 
 #: plugins/image-metadata.py:102
 msgid "The name of the document from which this image was scanned."
-msgstr ""
+msgstr "Irudi hau zein dokumentutik eskaneatu den."
 
 #: plugins/image-metadata.py:106
 msgid "Image Description"
@@ -5746,7 +5746,7 @@ msgstr "Irudiaren azalpena"
 
 #: plugins/image-metadata.py:107
 msgid "A character string giving the title of the image."
-msgstr ""
+msgstr "Irudiaren izenburua adierazten duen karaktere-katea."
 
 #: plugins/image-metadata.py:111
 msgid "Manufacturer"
@@ -5756,7 +5756,7 @@ msgstr "Fabrikatzailea"
 msgid ""
 "The manufacturer of the recording equipment. This is the manufacturer of the "
 "DSC, scanner, video digitizer or other equipment that generated the image."
-msgstr ""
+msgstr "Grabaketa-ekipamenduaren hornitzailea. Irudia sortzeko erabili den DSC, eskaner, bideo-digitalizatzaile edo bestelako gailuen hornitzailea da."
 
 #: plugins/image-metadata.py:118
 msgid "Model"
@@ -5767,7 +5767,7 @@ msgid ""
 "The model name or model number of the equipment. This is the model name or "
 "number of the DSC, scanner, video digitizer or other equipment that "
 "generated the image."
-msgstr ""
+msgstr "Ekipamendu-modeloaren izena edo zenbakia. Irudia sortzeko erabili den DSC, eskaner, bideo-digitalizatzaile edo bestelako gailu modeloaren izena edo zenbakia da."
 
 #: plugins/image-metadata.py:125
 msgid "Orientation"
@@ -5783,33 +5783,33 @@ msgstr "Laginak pixeleko"
 
 #: plugins/image-metadata.py:131
 msgid "The number of components per pixel."
-msgstr "Osagai kopurua pixeleko."
+msgstr "Pixel bakoitzeko osagai kopurua."
 
 #: plugins/image-metadata.py:135
 msgid "Rows per Strip"
-msgstr "Errenkadak zatiko"
+msgstr "Errenkadak zerrendako"
 
 #: plugins/image-metadata.py:137
 msgid ""
 "The number of rows per strip. This is the number of rows in the image of one "
 "strip when an image is divided into strips."
-msgstr ""
+msgstr "Errenkada kopurua zerrendako. Irudiaren zerrenda bakoitzaren errenkada kopurua da, irudi bat bi zerrendatan zatituta dagoenean."
 
 #: plugins/image-metadata.py:142 plugins/image-metadata.py:330
 msgid "SMin Sample Value"
-msgstr ""
+msgstr "Laginaren gutxieneko balioa (SMin)"
 
 #: plugins/image-metadata.py:143 plugins/image-metadata.py:331
 msgid "This field specifies the minimum sample value."
-msgstr ""
+msgstr "Eremu honek laginaren gutxieneko balioa zehazten du."
 
 #: plugins/image-metadata.py:147 plugins/image-metadata.py:335
 msgid "SMax Sample Value"
-msgstr ""
+msgstr "Laginaren gehieneko balioa (SMax)"
 
 #: plugins/image-metadata.py:148 plugins/image-metadata.py:336
 msgid "This field specifies the maximum sample value."
-msgstr ""
+msgstr "Eremu honek laginaren gehieneko balioa zehazten du."
 
 #: plugins/image-metadata.py:152
 msgid "X-Resolution"
@@ -5819,7 +5819,7 @@ msgstr "X bereizmena"
 msgid ""
 "The number of pixels per <ResolutionUnit> in the <ImageWidth> direction. "
 "When the image resolution is unknown, 72 [dpi] is designated."
-msgstr ""
+msgstr "Pixel kopurua <ResolutionUnit> etiketako <ImageWidth> norabidean. Irudiaren bereizmena ezezaguna denean, 72 [dpi] erabiltzen da."
 
 #: plugins/image-metadata.py:159
 msgid "Y-Resolution"
@@ -5829,16 +5829,16 @@ msgstr "Y bereizmena"
 msgid ""
 "The number of pixels per <ResolutionUnit> in the <ImageLength> direction. "
 "The same value as <XResolution> is designated."
-msgstr ""
+msgstr "Pixel kopurua <ResolutionUnit> etiketako <ImageLength> norabidean. Irudiaren bereizmena ezezaguna denean, <XResolution> erabiltzen da."
 
 #: plugins/image-metadata.py:166
 msgid "Planar Configuration"
-msgstr "Planoko konfigurazioa"
+msgstr "Plano-konfigurazioa"
 
 #: plugins/image-metadata.py:168
 msgid ""
 "Indicates whether pixel components are recorded in a chunky or planar format."
-msgstr ""
+msgstr "Pixelen osagaiak puskatan edo planoetan gordetzen diren adierazten du."
 
 #: plugins/image-metadata.py:173
 msgid "Page Name"
@@ -5846,7 +5846,7 @@ msgstr "Orrialde-izena"
 
 #: plugins/image-metadata.py:174
 msgid "The name of the page from which this image was scanned."
-msgstr ""
+msgstr "Irudi hau zein orrialdetik eskaneatu den."
 
 #: plugins/image-metadata.py:178
 msgid "X Position"
@@ -5856,7 +5856,7 @@ msgstr "X posizioa"
 msgid ""
 "X position of the image. The X offset in ResolutionUnits of the left side of "
 "the image, with respect to the left side of the page."
-msgstr ""
+msgstr "Irudiaren X posizioa. X desplazamendua irudiaren ezkerreko aldearen bereizmen-unitatetan, orrialdearen ezkerreko aldearekiko."
 
 #: plugins/image-metadata.py:185
 msgid "Y Position"
@@ -5867,23 +5867,23 @@ msgid ""
 "Y position of the image. The Y offset in ResolutionUnits of the top of the "
 "image, with respect to the top of the page. In the TIFF coordinate scheme, "
 "the positive Y direction is down, so that YPosition is always positive."
-msgstr ""
+msgstr "Irudiaren Y posizioa. Y desplazamendua irudiaren goiko aldearen bereizmen-unitatetan, orrialdearen goiko aldearekiko. TIFF koordenatuen eskeman, Y positiboaren norabidea beherantz da eta Y posizioa beti da positiboa."
 
 #: plugins/image-metadata.py:192
 msgid "Gray Response Unit"
-msgstr ""
+msgstr "Grisaren erantzun-unitatea"
 
 #: plugins/image-metadata.py:193
 msgid "The precision of the information contained in the GrayResponseCurve."
-msgstr ""
+msgstr "Grisaren erantzun-kurban jasotako informazioaren doitasuna."
 
 #: plugins/image-metadata.py:197
 msgid "Gray Response Curve"
-msgstr ""
+msgstr "Grisaren erantzun-kurba"
 
 #: plugins/image-metadata.py:198
 msgid "For grayscale data, the optical density of each possible pixel value."
-msgstr ""
+msgstr "Gris-eskalako datuetarako, pixel-balio posible bakoitzaren dentsitate optikoa."
 
 #: plugins/image-metadata.py:200
 msgid "T4 Options"
@@ -5891,7 +5891,7 @@ msgstr "T4 aukerak"
 
 #: plugins/image-metadata.py:200
 msgid "T.4-encoding options."
-msgstr ""
+msgstr "T.4 kodeketa-aukerak"
 
 #: plugins/image-metadata.py:201
 msgid "T6 Options"
@@ -5899,7 +5899,7 @@ msgstr "T6 aukerak"
 
 #: plugins/image-metadata.py:201
 msgid "T.6-encoding options."
-msgstr ""
+msgstr "T.6 kodeketa-aukerak"
 
 #: plugins/image-metadata.py:204
 msgid "Resolution Unit"
@@ -5909,7 +5909,7 @@ msgstr "Bereizmenaren unitatea"
 msgid ""
 "The unit for measuring <XResolution> and <YResolution>. The same unit is "
 "used for both <XResolution> and <YResolution>."
-msgstr ""
+msgstr "<XResolution> eta <YResolution> neurtzeko unitatea. Unitate bera erabiltzen da bietarako."
 
 #: plugins/image-metadata.py:211
 msgid "Page Number"
@@ -5917,15 +5917,15 @@ msgstr "Orrialde-zenbakia"
 
 #: plugins/image-metadata.py:212
 msgid "The page number of the page from which this image was scanned."
-msgstr ""
+msgstr "Irudi hau eskaneatzeko erabili den orrialdearen zenbakia."
 
 #: plugins/image-metadata.py:216
 msgid "Transfer Function"
-msgstr "Transferentzia funtzioa"
+msgstr "Transferentzia-funtzioa"
 
 #: plugins/image-metadata.py:217
 msgid "A transfer function for the image, described in tabular style."
-msgstr ""
+msgstr "Irudiaren transferentzia-funtzioa, taula moduan deskribatua."
 
 #: plugins/image-metadata.py:221
 msgid "Software"
@@ -5935,7 +5935,7 @@ msgstr "Softwarea"
 msgid ""
 "This tag records the name and version of the software or firmware of the "
 "camera or image input device used to generate the image."
-msgstr ""
+msgstr "Etiketa honek irudia sortzeko erabili den kameraren edo sarrerako gailuaren softwarearen edo firmwarearen izena eta bertsioa gordetzen du."
 
 #: plugins/image-metadata.py:228
 msgid "Date and Time"
@@ -5945,7 +5945,7 @@ msgstr "Data eta ordua"
 msgid ""
 "The date and time of image creation. In Exif standard, it is the date and "
 "time the file was changed."
-msgstr ""
+msgstr "Irudia sortu zeneko data eta ordua. EXIF estandarrean, fitxategia aldatu zeneko data eta ordua da."
 
 #: plugins/image-metadata.py:235 plugins/multimedia-metadata.py:426
 #: plugins/multimedia-metadata.py:520
@@ -5955,27 +5955,27 @@ msgstr "Artista"
 #: plugins/image-metadata.py:237
 msgid ""
 "This tag records the name of the camera owner, photographer or image creator."
-msgstr ""
+msgstr "Etiketa honek kameraren jabearen, argazkilariaren edo irudi-sortzailearen izena gordetzen du."
 
 #: plugins/image-metadata.py:242
 msgid "Host Computer"
-msgstr ""
+msgstr "Ordenagailu ostalaria"
 
 #: plugins/image-metadata.py:244
 msgid ""
 "This tag records information about the host computer used to generate the "
 "image."
-msgstr ""
+msgstr "Etiketa honek irudia sortzeko erabilitako ordenagailu ostalariari buruzko informazioa gordetzen du."
 
 #: plugins/image-metadata.py:249
 msgid "Predictor"
-msgstr ""
+msgstr "Aurresalea"
 
 #: plugins/image-metadata.py:251
 msgid ""
 "A predictor is a mathematical operator that is applied to the image data "
 "before an encoding scheme is applied."
-msgstr ""
+msgstr "Aurresalea irudi-datuei kodeketa-eskema aplikatu aurretik aplikatzen zaien eragile matematikoa da."
 
 #: plugins/image-metadata.py:256
 msgid "White Point"
@@ -5983,7 +5983,7 @@ msgstr "Puntu zuria"
 
 #: plugins/image-metadata.py:257
 msgid "The chromaticity of the white point of the image."
-msgstr ""
+msgstr "Irudiaren puntu zuriaren ñabardura."
 
 #: plugins/image-metadata.py:261
 msgid "Primary Chromaticities"
@@ -5991,7 +5991,7 @@ msgstr "Ñabardura nagusia"
 
 #: plugins/image-metadata.py:262
 msgid "The chromaticity of the three primary colors of the image."
-msgstr ""
+msgstr "Irudiaren hiru kolore primarioen ñabardura."
 
 #: plugins/image-metadata.py:266
 msgid "Color Map"
@@ -6002,18 +6002,18 @@ msgid ""
 "A color map for palette color images. This field defines a Red-Green-Blue "
 "color map (often called a lookup table) for palette-color images. In a "
 "palette-color image, a pixel value is used to index into an RGB lookup table."
-msgstr ""
+msgstr "Paleta-koloreko irudietarako kolore-mapa. Eremu honek RGB kolore-mapa (bilaketa-taula) definitzen du. Paleta-koloreko irudietan, pixelaren balioa RGB bilaketa-taula batean balioak bilatzeko indize gisa erabiltzen da."
 
 #: plugins/image-metadata.py:273
 msgid "Halftone Hints"
-msgstr ""
+msgstr "Tonu-erdien argibideak"
 
 #: plugins/image-metadata.py:275
 msgid ""
 "The purpose of the HalftoneHints field is to convey to the halftone function "
 "the range of gray levels within a colorimetrically-specified image that "
 "should retain tonal detail."
-msgstr ""
+msgstr "HalftoneHints eremuak tonu-erdien funtzioari adierazten dio koloremetrikoki zehaztutako irudi batean gris-mailen zein barrutik mantendu behar duen tonu-xehetasuna."
 
 #: plugins/image-metadata.py:280
 msgid "Tile Width"
@@ -6021,7 +6021,7 @@ msgstr "Lauza-zabalera"
 
 #: plugins/image-metadata.py:281
 msgid "The tile width in pixels. This is the number of columns in each tile."
-msgstr ""
+msgstr "Lauza-zabalera pixeletan. Lauza bakoitzeko zutabe kopurua da."
 
 #: plugins/image-metadata.py:285
 msgid "Tile Length"
@@ -6030,7 +6030,7 @@ msgstr "Lauza-luzera"
 #: plugins/image-metadata.py:287
 msgid ""
 "The tile length (height) in pixels. This is the number of rows in each tile."
-msgstr ""
+msgstr "Lauza-luzera (altuera) pixeletan. Lauza bakoitzeko errenkada kopurua da."
 
 #: plugins/image-metadata.py:292
 msgid "Ink Set"
@@ -6039,16 +6039,16 @@ msgstr "Tinta multzoa"
 #: plugins/image-metadata.py:293
 msgid ""
 "The set of inks used in a separated (PhotometricInterpretation=5) image."
-msgstr ""
+msgstr "Bereizitako irudi batean (PhotometricInterpretation=5) erabilitako tinta multzoa."
 
 #: plugins/image-metadata.py:297
 msgid "Ink Names"
-msgstr "Tinta-izenak"
+msgstr "Tinten izenak"
 
 #: plugins/image-metadata.py:299
 msgid ""
 "The name of each ink used in a separated (PhotometricInterpretation=5) image."
-msgstr ""
+msgstr "Bereizitako irudi batean (PhotometricInterpretation=5) erabilitako tinta bakoitzaren izena."
 
 #: plugins/image-metadata.py:302
 msgid "Number Of Inks"
@@ -6060,12 +6060,12 @@ msgstr "Tinta kopurua."
 
 #: plugins/image-metadata.py:305
 msgid "Dot Range"
-msgstr ""
+msgstr "Puntuen barrutia"
 
 #: plugins/image-metadata.py:307
 #, no-python-format
 msgid "The component values that correspond to a 0% dot and 100% dot."
-msgstr ""
+msgstr "Puntuen % 0ko eta % 100eko balioei dagozkien osagai-balioak."
 
 #: plugins/image-metadata.py:311
 msgid "Target Printer"
@@ -6075,7 +6075,7 @@ msgstr "Helburuko inprimagailua"
 msgid ""
 "A description of the printing environment for which this separation is "
 "intended."
-msgstr ""
+msgstr "Bereizketa honetarako aurreikusitako inprimatze-ingurunearen deskribapena."
 
 #: plugins/image-metadata.py:318
 msgid "Extra Samples"
@@ -6085,7 +6085,7 @@ msgstr "Lagin gehigarriak"
 msgid ""
 "Specifies that each pixel has m extra components whose interpretation is "
 "defined by one of the values listed below."
-msgstr ""
+msgstr "Pixel bakoitzak m osagai gehigarri dituela zehazten du; haien interpretazioa beheko balioetako batek definitzen du."
 
 #: plugins/image-metadata.py:325
 msgid "Sample Format"
@@ -6093,7 +6093,7 @@ msgstr "Lagin-formatua"
 
 #: plugins/image-metadata.py:326
 msgid "This field specifies how to interpret each data sample in a pixel."
-msgstr ""
+msgstr "Eremu honek pixel bateko datu-lagin bakoitza nola interpretatu zehazten du."
 
 #: plugins/image-metadata.py:340
 msgid "Transfer Range"
@@ -6101,17 +6101,17 @@ msgstr "Transferentzia barrutia"
 
 #: plugins/image-metadata.py:341
 msgid "Expands the range of the TransferFunction"
-msgstr ""
+msgstr "TransferFunction funtzioaren barrutia hedatzen du"
 
 #: plugins/image-metadata.py:345
 msgid "Clip Path"
-msgstr ""
+msgstr "Mozte-bidea"
 
 #: plugins/image-metadata.py:347
 msgid ""
 "A TIFF ClipPath is intended to mirror the essentials of PostScript's path "
 "creation functionality."
-msgstr ""
+msgstr "TIFF formatuaren ClipPath-ek PostScript-en bideak sortzeko funtzionalitatearen funtsezko ezaugarriak islatzen ditu."
 
 #: plugins/image-metadata.py:352
 msgid "JPEG tables"
@@ -6121,7 +6121,7 @@ msgstr "JPEG taulak"
 msgid ""
 "This optional tag may be used to encode the JPEG quantization and Huffman "
 "tables for subsequent use by the JPEG decompression process."
-msgstr ""
+msgstr "Aukerako etiketa hau JPEG kuantizazioa eta Huffman taulak kodetzeko erabili daiteke, geroago JPEG deskonpresio-prozesuan erabiltzeko."
 
 #: plugins/image-metadata.py:359
 msgid "JPEG Process"
@@ -6129,7 +6129,7 @@ msgstr "JPEG prozesua"
 
 #: plugins/image-metadata.py:360
 msgid "This field indicates the process used to produce the compressed data"
-msgstr ""
+msgstr "Eremu honek datu konprimatuak sortzeko erabilitako prozesua adierazten du."
 
 #: plugins/image-metadata.py:364
 msgid "YCbCr Coefficients"
@@ -6138,7 +6138,7 @@ msgstr "YCbCr koefizienteak"
 #: plugins/image-metadata.py:365
 msgid ""
 "The matrix coefficients for transformation from RGB to YCbCr image data."
-msgstr ""
+msgstr "RGB irudi-datuak YCbCr bihurtzeko matrize-koefizienteak."
 
 #: plugins/image-metadata.py:369
 msgid "YCbCr Sub-Sampling"
@@ -6148,7 +6148,7 @@ msgstr "YCbCr azpilaginak"
 msgid ""
 "The sampling ratio of chrominance components in relation to the luminance "
 "component."
-msgstr ""
+msgstr "Ñabardura-osagaien laginketa-erlazioa luminantzia-osagaiarekiko."
 
 #: plugins/image-metadata.py:376
 msgid "YCbCr Positioning"
@@ -6158,7 +6158,7 @@ msgstr "YCbCr posizionatzea"
 msgid ""
 "The position of chrominance components in relation to the luminance "
 "component."
-msgstr ""
+msgstr "Ñabardura-osagaien posizioa luminantzia-osagaiarekiko."
 
 #: plugins/image-metadata.py:383
 msgid "Reference Black/White"
@@ -6166,7 +6166,7 @@ msgstr "Beltz/Zuri erreferentzia"
 
 #: plugins/image-metadata.py:384
 msgid "The reference black point value and reference white point value."
-msgstr ""
+msgstr "Puntu beltzaren eta puntu zuriaren erreferentziako balioak."
 
 #: plugins/image-metadata.py:386
 msgid "Windows Rating"
@@ -6174,7 +6174,7 @@ msgstr "Windows balorazioa"
 
 #: plugins/image-metadata.py:386
 msgid "Rating tag used by Windows"
-msgstr ""
+msgstr "Windows-ek erabilitako balorazio-etiketa"
 
 #: plugins/image-metadata.py:389
 msgid "CFA Repeat Pattern Dimension"
@@ -6184,7 +6184,7 @@ msgstr ""
 msgid ""
 "Contains two values representing the minimum rows and columns to define the "
 "repeating patterns of the color filter array"
-msgstr ""
+msgstr "Bi balio ditu kolore-iragazkien matrizearen eredu errepikakorrak definitzeko gutxieneko errenkadak eta zutabeak adierazteko."
 
 #: plugins/image-metadata.py:396
 msgid "CFA Pattern"
@@ -6194,7 +6194,7 @@ msgstr "CFA eredua"
 msgid ""
 "Indicates the color filter array (CFA) geometric pattern of the image sensor "
 "when a one-chip color area sensor is used."
-msgstr ""
+msgstr "Txip bakarreko kolore-arearako sentsorea erabiltzen denean, irudi-sentsorearen kolore-iragazkien matrizearen (CFA) eredu geometrikoa adierazten du."
 
 #: plugins/image-metadata.py:403
 msgid "Battery Level"
@@ -6202,7 +6202,7 @@ msgstr "Bateria-maila"
 
 #: plugins/image-metadata.py:404
 msgid "Contains a value of the battery level as a fraction or string"
-msgstr ""
+msgstr "Bateria-maila zatiki edo kate gisa adierazten duen balio bat du."
 
 #: plugins/image-metadata.py:406 plugins/multimedia-metadata.py:174
 #: plugins/multimedia-metadata.py:442 plugins/multimedia-metadata.py:534
@@ -6211,7 +6211,7 @@ msgstr "Copyright-a"
 
 #: plugins/image-metadata.py:406
 msgid "Copyright information."
-msgstr "Copyright-informazioa."
+msgstr "Copyright-informazioa"
 
 #: plugins/image-metadata.py:409
 msgid "Exposure Time"
@@ -6231,13 +6231,13 @@ msgstr "F zenbakia."
 
 #: plugins/image-metadata.py:415
 msgid "Inter Color Profile"
-msgstr "Kolorearen profila artekoa"
+msgstr "InterColor profila"
 
 #: plugins/image-metadata.py:417
 msgid ""
 "Contains an InterColor Consortium (ICC) format color space characterization/"
 "profile"
-msgstr ""
+msgstr "InterColor Consortium (ICC) formatuko kolore-espazioaren karakterizazioa edo profila dauka."
 
 #: plugins/image-metadata.py:422
 msgid "Exposure Program"
@@ -6255,7 +6255,7 @@ msgstr "Sentikortasun espektrala"
 
 #: plugins/image-metadata.py:430
 msgid "Indicates the spectral sensitivity of each channel of the camera used."
-msgstr ""
+msgstr "Kamerak erabilitako kanal bakoitzaren sentikortasun espektrala adierazten du."
 
 #: plugins/image-metadata.py:434
 msgid "ISO Speed Ratings"
@@ -6265,7 +6265,7 @@ msgstr "ISO abiaduraren tasa"
 msgid ""
 "Indicates the ISO Speed and ISO Latitude of the camera or input device as "
 "specified in ISO 12232."
-msgstr ""
+msgstr "Kameraren edo sarrerako gailuaren ISO abiadura eta ISO latitudea adierazten du ISO 12232 estandarrean zehaztua dagoen moduan."
 
 #: plugins/image-metadata.py:441
 msgid "OECF"
@@ -6275,7 +6275,7 @@ msgstr "OECF"
 msgid ""
 "Indicates the Opto-Electric Conversion Function (OECF) specified in ISO "
 "14524."
-msgstr ""
+msgstr "Bihurketa optoelektrikoaren funtzioa (OECF) adierazten du ISO 14524 estandarrean zehaztua dagoen moduan."
 
 #: plugins/image-metadata.py:448
 msgid "Interlace"
@@ -6283,11 +6283,11 @@ msgstr "Gurutzelarkatzea"
 
 #: plugins/image-metadata.py:449
 msgid "Indicates the field number of multifield images."
-msgstr ""
+msgstr "Eremu anitzeko irudien eremu-zenbakia adierazten du."
 
 #: plugins/image-metadata.py:453
 msgid "Time Zone Offset"
-msgstr ""
+msgstr "Ordu-zonaren desplazamendua"
 
 #: plugins/image-metadata.py:455
 msgid ""
@@ -6295,15 +6295,15 @@ msgid ""
 "Greenwich Mean Time) used to create the DataTimeOriginal tag-value when the "
 "picture was taken. It may also contain the time zone offset of the clock "
 "used to create the DateTime tag-value when the image was modified."
-msgstr ""
+msgstr "Aukerako etiketa honek argazkia egitean DateTimeOriginal balioa sortzeko erabilitako kameraren erlojuaren ordu-zona kodetzen du (Greenwicheko batez besteko orduarekiko). Irudia aldatzean DateTime balioa sortzeko erabilitako erlojuaren ordu-zonaren desplazamendua ere jaso dezake."
 
 #: plugins/image-metadata.py:460
 msgid "Self Timer Mode"
-msgstr ""
+msgstr "Tenporizadore automatikoaren modua"
 
 #: plugins/image-metadata.py:461
 msgid "Number of seconds image capture was delayed from button press."
-msgstr ""
+msgstr "Botoia sakatu eta irudia atera arteko atzerapena, segundotan."
 
 #: plugins/image-metadata.py:465
 msgid "Exif Version"
@@ -6311,15 +6311,15 @@ msgstr "Exif bertsioa"
 
 #: plugins/image-metadata.py:466
 msgid "The version of this standard supported."
-msgstr "Estandar honen zein bertsio onartzen den."
+msgstr "Estandar horretaz onartzen den bertsio."
 
 #: plugins/image-metadata.py:470
 msgid "Date Time Original"
-msgstr "Jatorrizkoaren data eta ordua"
+msgstr "Jatorrizko data eta ordua"
 
 #: plugins/image-metadata.py:471
 msgid "The date and time when the original image data was generated."
-msgstr ""
+msgstr "Jatorrizko irudi-datuak sortu zireneko data eta ordua."
 
 #: plugins/image-metadata.py:475
 msgid "Date and Time (digitized)"
@@ -6331,23 +6331,23 @@ msgstr "Irudia datu digital gisa gorde zeneko data eta ordua."
 
 #: plugins/image-metadata.py:480
 msgid "Offset Time"
-msgstr ""
+msgstr "Ordu-desplazamendua"
 
 #: plugins/image-metadata.py:482
 msgid ""
 "Time difference from Universal Time Coordinated including daylight saving "
 "time of DateTime tag."
-msgstr ""
+msgstr "DateTime etiketan gordeta dagoen orduaren eta UTC ordu unibertsal koordinatuaren arteko aldea, udako ordutegia barne."
 
 #: plugins/image-metadata.py:487
 msgid "Offset Time Original"
-msgstr ""
+msgstr "Jatorrizko ordu-desplazamendua"
 
 #: plugins/image-metadata.py:489
 msgid ""
 "Time difference from Universal Time Coordinated including daylight saving "
 "time of DateTimeOriginal tag."
-msgstr ""
+msgstr "DateTimeOriginal etiketan gordeta dagoen orduaren eta UTC ordu unibertsal koordinatuaren arteko aldea, udako ordutegia barne."
 
 #: plugins/image-metadata.py:494
 msgid "Offset Time Digitized"
@@ -6365,11 +6365,11 @@ msgstr "Osagaien konfigurazioa"
 
 #: plugins/image-metadata.py:502
 msgid "Information specific to compressed data."
-msgstr ""
+msgstr "Datu konprimatuen informazio espezifikoa."
 
 #: plugins/image-metadata.py:506
 msgid "Compressed Bits Per Pixel"
-msgstr ""
+msgstr "Konprimatutako bit-ak pixeleko"
 
 #: plugins/image-metadata.py:507
 msgid "Specific to compressed data; states the compressed bits per pixel."
@@ -6377,19 +6377,19 @@ msgstr ""
 
 #: plugins/image-metadata.py:511
 msgid "Shutter Speed Value"
-msgstr ""
+msgstr "Obturadore-abiaduraren balioa"
 
 #: plugins/image-metadata.py:512
 msgid "Shutter speed."
-msgstr ""
+msgstr "Obturadore-abiadura."
 
 #: plugins/image-metadata.py:514
 msgid "Aperture Value"
-msgstr ""
+msgstr "Irekidura-balioa"
 
 #: plugins/image-metadata.py:514
 msgid "The lens aperture."
-msgstr ""
+msgstr "Leiarraren irekidura."
 
 #: plugins/image-metadata.py:517
 msgid "Brightness Value"
@@ -6409,11 +6409,11 @@ msgstr ""
 
 #: plugins/image-metadata.py:527
 msgid "Max Aperture Value"
-msgstr "Gehien. irekiera balioa"
+msgstr "Gehien. irekidura-balioa"
 
 #: plugins/image-metadata.py:528
 msgid "The smallest F number of the lens."
-msgstr ""
+msgstr "Leiarraren F zenbaki txikiena."
 
 #: plugins/image-metadata.py:532
 msgid "Subject Distance"
@@ -6445,7 +6445,7 @@ msgstr "Flasha"
 
 #: plugins/image-metadata.py:540
 msgid "Indicates the status of flash when the image was shot."
-msgstr ""
+msgstr "Argazkia atera zenean flashak zuen egoera adierazten du."
 
 #: plugins/image-metadata.py:544
 msgid "Focal Length"
@@ -6453,15 +6453,15 @@ msgstr "Fokuaren luzera"
 
 #: plugins/image-metadata.py:545
 msgid "The actual focal length of the lens, in mm."
-msgstr ""
+msgstr "Leiarren fokuaren luzera milimetrotan (mm)."
 
 #: plugins/image-metadata.py:549 plugins/image-metadata.py:669
 msgid "Flash Energy"
-msgstr "Flasha-ren energia"
+msgstr "Flasharen energia"
 
 #: plugins/image-metadata.py:550 plugins/image-metadata.py:670
 msgid "Amount of flash energy (BCPS)."
-msgstr ""
+msgstr "Flasharen energia kantitatea (BCPS)."
 
 #: plugins/image-metadata.py:554 plugins/image-metadata.py:674
 msgid "Spatial Frequency Response"
@@ -6469,7 +6469,7 @@ msgstr "Maiztasun espazialaren erantzuna"
 
 #: plugins/image-metadata.py:555 plugins/image-metadata.py:675
 msgid "SFR of the camera."
-msgstr "Kameraren maiztasun espazialaren erantzuna"
+msgstr "Kameraren maiztasun espazialaren erantzuna (SFR)."
 
 #: plugins/image-metadata.py:557
 msgid "Noise"
@@ -6477,7 +6477,7 @@ msgstr "Zarata"
 
 #: plugins/image-metadata.py:557
 msgid "Noise measurement values."
-msgstr "Zarata-neurketaren balioak."
+msgstr "Zarataren neurketa-balioak."
 
 #: plugins/image-metadata.py:560
 msgid "Image Number"
@@ -6493,15 +6493,15 @@ msgstr "Segurtasun-sailkapena"
 
 #: plugins/image-metadata.py:566
 msgid "Security classification assigned to the image."
-msgstr ""
+msgstr "Irudiari esleitutako segurtasun-sailkapena."
 
 #: plugins/image-metadata.py:570
 msgid "Image History"
-msgstr "Irudi-historia"
+msgstr "Irudiaren historia"
 
 #: plugins/image-metadata.py:571
 msgid "Record of what has been done to the image."
-msgstr ""
+msgstr "Irudiak izandako eragiketen erregistroa."
 
 #: plugins/image-metadata.py:575
 msgid "Subject Area"
@@ -6511,7 +6511,7 @@ msgstr "Gaiaren area"
 msgid ""
 "This tag indicates the location and area of the main subject in the overall "
 "scene."
-msgstr ""
+msgstr "Etiketa honek eszenako gai nagusiaren area eta kokalekua adierazten du."
 
 #: plugins/image-metadata.py:582 plugins/image-metadata.py:705
 msgid "Exposure Index"
@@ -6519,7 +6519,7 @@ msgstr "Esposizio-indizea"
 
 #: plugins/image-metadata.py:583 plugins/image-metadata.py:706
 msgid "Encodes the camera exposure index setting when image was captured."
-msgstr ""
+msgstr "Irudia hartzean kamerak zuen esposizio-indizearen ezarpena kodetzen du."
 
 #: plugins/image-metadata.py:587
 msgid "TIFF/EP Standard ID"
@@ -6529,7 +6529,7 @@ msgstr "TIFF/EP ID estandarra"
 msgid ""
 "Contains four ASCII characters representing the TIFF/EP standard version of "
 "a TIFF/EP file, eg '1', '0', '0', '0'"
-msgstr ""
+msgstr "TIFF/EP formatuaren estandarraren bertsioa adierazten duten lau ASCII karaktere ditu, adibidez '1', '0', '0', '0'."
 
 #: plugins/image-metadata.py:594
 msgid "Maker Note"
@@ -6538,7 +6538,7 @@ msgstr "Markagailuaren oharra"
 #: plugins/image-metadata.py:596
 msgid ""
 "A tag for manufacturers of Exif writers to record any desired information."
-msgstr ""
+msgstr "Exif idazleen hornitzaileen etiketa, nahi den informazioa gordetzeko."
 
 #: plugins/image-metadata.py:601
 msgid "User Comment"
@@ -6549,24 +6549,24 @@ msgid ""
 "A tag for Exif users to write keywords or comments on the image besides "
 "those in <ImageDescription>, and without the character code limitations of "
 "the <ImageDescription> tag."
-msgstr ""
+msgstr "Exif erabiltzaileek irudiari buruzko gako-hitzak edo iruzkinak idazteko etiketa, <ImageDescription> eremukoez gain eta haren karaktere-kodeen mugarik gabe."
 
 #: plugins/image-metadata.py:608
 msgid "Sub-seconds Time"
-msgstr ""
+msgstr "Segundo-zatiak"
 
 #: plugins/image-metadata.py:609
 msgid "A tag used to record fractions of seconds for the <DateTime> tag."
-msgstr ""
+msgstr "<DateTime> etiketaren segundo-zatiak gordetzeko etiketa."
 
 #: plugins/image-metadata.py:613
 msgid "Sub-seconds Time Original"
-msgstr ""
+msgstr "Jatorrizko segundo-zatiak"
 
 #: plugins/image-metadata.py:614
 msgid ""
 "A tag used to record fractions of seconds for the <DateTimeOriginal> tag."
-msgstr ""
+msgstr "<DateTimeOriginal> etiketaren segundo-zatiak gordetzeko etiketa."
 
 #: plugins/image-metadata.py:618
 msgid "Sub-seconds Time Digitized"
@@ -6583,7 +6583,7 @@ msgstr "Windows titulua"
 
 #: plugins/image-metadata.py:626
 msgid "Title tag used by Windows, encoded in UCS2"
-msgstr ""
+msgstr "Windows-ek erabilitako titulu-etiketa, UCS2 kodeketan"
 
 #: plugins/image-metadata.py:630
 msgid "Windows Comment"
@@ -6591,7 +6591,7 @@ msgstr "Windows iruzkina"
 
 #: plugins/image-metadata.py:631
 msgid "Comment tag used by Windows, encoded in UCS2"
-msgstr ""
+msgstr "Windows-ek erabilitako iruzkin-etiketa, UCS2 kodeketan"
 
 #: plugins/image-metadata.py:635
 msgid "Windows Author"
@@ -6599,23 +6599,23 @@ msgstr "Windows egilea"
 
 #: plugins/image-metadata.py:636
 msgid "Author tag used by Windows, encoded in UCS2"
-msgstr ""
+msgstr "Windows-ek erabilitako egile-etiketa, UCS2 kodeketan"
 
 #: plugins/image-metadata.py:640
 msgid "Windows Keywords"
-msgstr ""
+msgstr "Windows gako-hitzak"
 
 #: plugins/image-metadata.py:641
 msgid "Keywords tag used by Windows, encoded in UCS2"
-msgstr ""
+msgstr "Windows-ek erabilitako gako-hitzen etiketa, UCS2 kodeketan"
 
 #: plugins/image-metadata.py:645
 msgid "Windows Subject"
-msgstr ""
+msgstr "Windows gaia"
 
 #: plugins/image-metadata.py:646
 msgid "Subject tag used by Windows, encoded in UCS2"
-msgstr ""
+msgstr "Windows-ek erabilitako gai-etiketa, UCS2 kodeketan"
 
 #: plugins/image-metadata.py:650
 msgid "FlashPix Version"
@@ -6633,7 +6633,7 @@ msgstr "Kolore-espazioa"
 msgid ""
 "The color space information tag is always recorded as the color space "
 "specifier."
-msgstr ""
+msgstr "Kolore-espazioari buruzko informazio-etiketa beti gordetzen da kolore-espazioaren adierazle gisa."
 
 #: plugins/image-metadata.py:662
 msgid "Related Sound File"
@@ -6643,11 +6643,11 @@ msgstr "Soinu-fitxategiarekin zerikusia."
 msgid ""
 "This tag is used to record the name of an audio file related to the image "
 "data."
-msgstr ""
+msgstr "Etiketa hau irudi-datuekin lotutako audio-fitxategi baten izena gordetzeko erabiltzen da."
 
 #: plugins/image-metadata.py:679
 msgid "Focal Plane X Resolution"
-msgstr ""
+msgstr "Foku-planoaren X bereizmena"
 
 #: plugins/image-metadata.py:681
 msgid ""
@@ -6657,7 +6657,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:686
 msgid "Focal Plane Y Resolution"
-msgstr ""
+msgstr "Foku-planoaren Y bereizmena"
 
 #: plugins/image-metadata.py:688
 msgid ""
@@ -6667,7 +6667,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:693
 msgid "Focal Plane Resolution Unit"
-msgstr "Foku planoaren bereizmen unitatea"
+msgstr "Foku-planoaren bereizmen-unitatea"
 
 #: plugins/image-metadata.py:695
 msgid ""
@@ -6682,7 +6682,7 @@ msgstr "Gaiaren kokalekua"
 #: plugins/image-metadata.py:701
 msgid ""
 "Indicates the location and area of the main subject in the overall scene."
-msgstr ""
+msgstr "Eszenako gai nagusiaren area eta kokalekua adierazten du."
 
 #: plugins/image-metadata.py:710
 msgid "Sensing Method"
@@ -6690,7 +6690,7 @@ msgstr "Sentsore-metodoa"
 
 #: plugins/image-metadata.py:711
 msgid "Type of image sensor."
-msgstr "Irudi-sentsorearen mota"
+msgstr "Irudi-sentsorearen mota."
 
 #: plugins/image-metadata.py:715
 msgid "File Source"
@@ -6720,7 +6720,7 @@ msgstr "Errendatze pertsonalizatua"
 msgid ""
 "This tag indicates the use of special processing on image data, such as "
 "rendering geared to output."
-msgstr ""
+msgstr "Etiketa honek irudi-datuei prozesamendu berezia aplikatu zaiela adierazten du, adibidez irteerarako egokitutako errendatzea."
 
 #: plugins/image-metadata.py:736
 msgid "Exposure Mode"
@@ -6739,7 +6739,7 @@ msgstr "Zuri-balantzea"
 
 #: plugins/image-metadata.py:744
 msgid "This tag indicates the white balance mode set when the image was shot."
-msgstr ""
+msgstr "Etiketa honek argazkia atera zenean ezarritako zuri-balantzearen modua adierazten du."
 
 #: plugins/image-metadata.py:748
 msgid "Digital Zoom Ratio"
@@ -6824,7 +6824,7 @@ msgstr "Gaiaren distantziaren barrutia"
 
 #: plugins/image-metadata.py:801
 msgid "This tag indicates the distance to the subject."
-msgstr ""
+msgstr "Etiketa honek gaiarekiko distantzia adierazten du."
 
 #: plugins/image-metadata.py:805
 msgid "Image Unique ID"
@@ -6832,7 +6832,7 @@ msgstr "Irudiaren ID esklusiboa"
 
 #: plugins/image-metadata.py:806
 msgid "This tag indicates an identifier assigned uniquely to each image."
-msgstr ""
+msgstr "Etiketa honek irudi bakoitzari modu bakarrean esleitutako identifikatzailea adierazten du."
 
 #: plugins/image-metadata.py:810
 msgid "Camera Owner Name"
@@ -6842,11 +6842,11 @@ msgstr "Kamera-jabearen izena"
 msgid ""
 "This tag records the owner of a camera used in photography as an ASCII "
 "string."
-msgstr ""
+msgstr "Etiketa honek argazkia egiteko erabilitako kameraren jabea gordetzen du ASCII kate gisa."
 
 #: plugins/image-metadata.py:817
 msgid "Body Serial Number"
-msgstr "Gorputzaren serie-zenbakia"
+msgstr ""
 
 #: plugins/image-metadata.py:819
 msgid ""
@@ -6856,7 +6856,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:824
 msgid "Lens Specification"
-msgstr "Leiar-espezifikazioa"
+msgstr "Leiar-zehaztapena"
 
 #: plugins/image-metadata.py:826
 msgid ""
@@ -6868,7 +6868,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:831
 msgid "Lens Make"
-msgstr "Leiar-egilea"
+msgstr "Leiar-fabrikatzailea"
 
 #: plugins/image-metadata.py:832
 msgid "This tag records the lens manufactor as an ASCII string."
@@ -6915,43 +6915,43 @@ msgstr ""
 
 #: plugins/image-metadata.py:861
 msgid "Interoperability Index"
-msgstr "Elkarreragingarritasunaren indizea"
+msgstr "Elkarreragingarritasun-indizea"
 
 #: plugins/image-metadata.py:862
 msgid "Indicates the identification of the Interoperability rule."
-msgstr ""
+msgstr "Elkarreragingarritasun-arauaren identifikazioa adierazten du."
 
 #: plugins/image-metadata.py:866
 msgid "Interoperability Version"
-msgstr "Elkarreragingarritasunaren bertsioa"
+msgstr "Elkarreragingarritasun-bertsioa"
 
 #: plugins/image-metadata.py:867
 msgid "Interoperability version"
-msgstr ""
+msgstr "Elkarreragingarritasunaren bertsioa"
 
 #: plugins/image-metadata.py:871
 msgid "Related Image File Format"
-msgstr "Irudi-fitxategiaren formatuarekiko"
+msgstr "Erlazionatutako irudi-fitxategiaren formatua"
 
 #: plugins/image-metadata.py:872
 msgid "File format of image file"
-msgstr "Irudi-fitxategiaren fitxategi-formatua"
+msgstr "Irudi-fitxategiaren formatua"
 
 #: plugins/image-metadata.py:876
 msgid "Related Image Width"
-msgstr "Irudiaren zabalerarekiko"
+msgstr "Erlazionatutako irudi-zabalera"
 
 #: plugins/image-metadata.py:877
 msgid "Image width"
-msgstr "Irudi-zabalera"
+msgstr "Irudiaren zabalera"
 
 #: plugins/image-metadata.py:881
 msgid "Related Image Length"
-msgstr "Irudiaren luzerarekiko"
+msgstr "Erlazionatutako irudi-luzera"
 
 #: plugins/image-metadata.py:882
 msgid "Image height"
-msgstr "Irudi-altuera"
+msgstr "Irudiaren altuera"
 
 #: plugins/image-metadata.py:886
 msgid "GPS Version ID"
@@ -6959,17 +6959,17 @@ msgstr "GPS bertsioaren IDa"
 
 #: plugins/image-metadata.py:887
 msgid "Indicates the version of <GPSInfoIFD>. The version is given as 2.0.0.0."
-msgstr ""
+msgstr "<GPSInfoIFD> eremuaren bertsioa adierazten du. Bertsioa 2.0.0.0 gisa ematen da."
 
 #: plugins/image-metadata.py:891
 msgid "GPS Latitude Reference"
-msgstr ""
+msgstr "GPS latitudearen erreferentzia"
 
 #: plugins/image-metadata.py:893
 msgid ""
 "Indicates whether the latitude is north or south latitude. The ASCII value "
 "'N' indicates north latitude, and 'S' is south latitude."
-msgstr ""
+msgstr "Latitudea iparrekoa edo hegoaldekoa den adierazten du. 'N' ASCII balioak iparraldea adierazten du, eta 'S' balioak hegoaldea."
 
 #: plugins/image-metadata.py:898
 msgid "GPS Latitude"
@@ -6986,13 +6986,13 @@ msgstr "Latitudea adierazten du. Latitudea hiru balio ARRAZIONALETAN adierazten 
 
 #: plugins/image-metadata.py:905
 msgid "GPS Longitude Reference"
-msgstr ""
+msgstr "GPS longitudearen erreferentzia"
 
 #: plugins/image-metadata.py:907
 msgid ""
 "Indicates whether the longitude is east or west longitude. ASCII 'E' "
 "indicates east longitude, and 'W' is west longitude."
-msgstr ""
+msgstr "Longitudea ekialdekoa ala mendebaldekoa den adierazten du. 'E' ASCII balioak ekialdekoa adierazten du, 'W' balioak mendebaldekoa."
 
 #: plugins/image-metadata.py:912
 msgid "GPS Longitude"
@@ -7005,21 +7005,21 @@ msgid ""
 "minutes and seconds are expressed, the format is ddd/1,mm/1,ss/1. When "
 "degrees and minutes are used and, for example, fractions of minutes are "
 "given up to two decimal places, the format is ddd/1,mmmm/100,0/1."
-msgstr "Longitudea adierazten du. Longitudea hiruz balioa ARRAZIONALETAN adierazten da, graduak, minutuak eta segundoak emanez hurrenez hurren. Graduak, minutuak eta segundoak adierazten direnean honako formatua erabiltzen da: ddd/1,mm/1,ss/1. Graduak eta minutuak erabiltzen direnean, inutuen frakzioa bi hamartarrekin ematen da: ddd/1,mmmm/100,0/1."
+msgstr "Longitudea adierazten du. Longitudea hiruz balioa ARRAZIONALETAN adierazten da, graduak, minutuak eta segundoak emanez hurrenez hurren. Graduak, minutuak eta segundoak adierazten direnean honako formatua erabiltzen da: ddd/1,mm/1,ss/1. Graduak eta minutuak erabiltzen direnean, minutuen frakzioa bi hamartarrekin ematen da: ddd/1,mmmm/100,0/1."
 
 #: plugins/image-metadata.py:919
 msgid "GPS Altitude"
-msgstr "GPS garaiera"
+msgstr "GPS altitudea"
 
 #: plugins/image-metadata.py:921
 msgid ""
 "Indicates the altitude based on the reference in GPSAltitudeRef. Altitude is "
 "expressed as one RATIONAL value. The reference unit is meters."
-msgstr ""
+msgstr "GPSAltitudeRef erreferentziaren araberako altitudea adierazten du. Altitudea balio ARRAZIONAL bakar gisa ematen da, metrotan."
 
 #: plugins/image-metadata.py:926
 msgid "GPS Time Stamp"
-msgstr ""
+msgstr "GPS denbora-zigilua"
 
 #: plugins/image-metadata.py:928
 msgid ""
@@ -7048,21 +7048,21 @@ msgid ""
 "Indicates the status of the GPS receiver when the image is recorded. \"A\" "
 "means measurement is in progress, and \"V\" means the measurement is "
 "Interoperability."
-msgstr ""
+msgstr "Irudia grabatzean GPS hargailuak duen egoera adierazten du. \"A\" balioak neurketa egiten ari dela esan nahi du, eta \"V\" balioak neurketa elkarreragingarria dela."
 
 #: plugins/image-metadata.py:947
 msgid "GPS Measure Mode"
-msgstr ""
+msgstr "GPS neurketa-modua"
 
 #: plugins/image-metadata.py:949
 msgid ""
 "Indicates the GPS measurement mode. \"2\" means two-dimensional measurement "
 "and \"3\" means three-dimensional measurement is in progress."
-msgstr ""
+msgstr "GPS neurketa-modua adierazten du. \"2\" balioak bi dimentsioko neurketa adierazten du, eta \"3\" balioak hiru dimentsioko neurketa."
 
 #: plugins/image-metadata.py:954
 msgid "GPS Data Degree of Precision"
-msgstr ""
+msgstr "GPS datuen zehaztasun-maila"
 
 #: plugins/image-metadata.py:956
 msgid ""
@@ -7073,7 +7073,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:961
 msgid "GPS Speed Reference"
-msgstr ""
+msgstr "GPS abiaduraren erreferentzia"
 
 #: plugins/image-metadata.py:963
 msgid ""
@@ -7087,31 +7087,31 @@ msgstr "GPS abiadura"
 
 #: plugins/image-metadata.py:969
 msgid "Indicates the speed of GPS receiver movement."
-msgstr ""
+msgstr "GPS hargailuaren mugimendu-abiadura adierazten du."
 
 #: plugins/image-metadata.py:973
 msgid "GPS Track Ref"
-msgstr ""
+msgstr "GPS pistaren erreferentzia"
 
 #: plugins/image-metadata.py:975
 msgid ""
 "Indicates the reference for giving the direction of GPS receiver movement. "
 "\"T\" denotes true direction and \"M\" is magnetic direction."
-msgstr ""
+msgstr "GPS hargailuaren mugimenduaren norabidea emateko erreferentzia adierazten du. \"T\" balioak benetako norabidea adierazten du, eta \"M\" balioak norabide magnetikoa."
 
 #: plugins/image-metadata.py:980
 msgid "GPS Track"
-msgstr ""
+msgstr "GPS pista"
 
 #: plugins/image-metadata.py:982
 msgid ""
 "Indicates the direction of GPS receiver movement. The range of values is "
 "from 0.00 to 359.99."
-msgstr ""
+msgstr "GPS hargailuaren mugimenduaren norabidea adierazten du. Balioak 0.00 eta 359.99 artean daude."
 
 #: plugins/image-metadata.py:987
 msgid "GPS Image Direction Reference"
-msgstr ""
+msgstr "GPS irudiaren norabidearen erreferentzia"
 
 #: plugins/image-metadata.py:989
 msgid ""
@@ -7121,7 +7121,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:994
 msgid "GPS Image Direction"
-msgstr ""
+msgstr "GPS irudiaren norabidea"
 
 #: plugins/image-metadata.py:996
 msgid ""
@@ -7131,7 +7131,7 @@ msgstr ""
 
 #: plugins/image-metadata.py:1001
 msgid "GPS Map Datum"
-msgstr ""
+msgstr "GPS mapa-datuma"
 
 #: plugins/image-metadata.py:1003
 msgid ""
@@ -7312,15 +7312,15 @@ msgstr "Albumaren irabazia"
 
 #: plugins/multimedia-metadata.py:39
 msgid "Replay Gain for this album"
-msgstr "Album honen erreprodukzio-irabazia"
+msgstr "Album honen ReplayGain irabazia"
 
 #: plugins/multimedia-metadata.py:43
 msgid "Album Peak"
-msgstr ""
+msgstr "Albumaren gailurra"
 
 #: plugins/multimedia-metadata.py:44
 msgid "Peak data for this album"
-msgstr ""
+msgstr "Album honen gailur-datuak"
 
 #: plugins/multimedia-metadata.py:46
 msgid "Bitrate"
@@ -7328,11 +7328,11 @@ msgstr "Bit-emaria"
 
 #: plugins/multimedia-metadata.py:46
 msgid "Bitrate in bps"
-msgstr "Bit-emaria bps-etan"
+msgstr "Bit-emaria bps-tan"
 
 #: plugins/multimedia-metadata.py:50
 msgid "The audio sample size"
-msgstr ""
+msgstr "Audio-laginaren tamaina"
 
 #: plugins/multimedia-metadata.py:52
 msgid "Channels"
@@ -7344,19 +7344,19 @@ msgstr "Kanal kopurua"
 
 #: plugins/multimedia-metadata.py:56
 msgid "Codec Description"
-msgstr "Kodek-deskribapena"
+msgstr "Kodekaren deskribapena"
 
 #: plugins/multimedia-metadata.py:57
 msgid "Further information on the codec used"
-msgstr "Erabilitako kodekaren informazio gehigarria"
+msgstr "Erabilitako kodekari buruzko informazio gehigarria"
 
 #: plugins/multimedia-metadata.py:61
 msgid "Codec Name"
-msgstr "Kodek-izena"
+msgstr "Kodekaren izena"
 
 #: plugins/multimedia-metadata.py:62
 msgid "Name and maybe version of the codec used"
-msgstr "Erabilitako kodekaren izena eta agian bertsioa"
+msgstr "Erabilitako kodekaren izena eta, agian, bertsioa"
 
 #: plugins/multimedia-metadata.py:66
 msgid "Codec Type"
@@ -7368,19 +7368,19 @@ msgstr "Kodek motaren izena"
 
 #: plugins/multimedia-metadata.py:71
 msgid "Encoder Info"
-msgstr "Kodetzaile-informazioa"
+msgstr "Kodetzailearen informazioa"
 
 #: plugins/multimedia-metadata.py:72
 msgid "Encoder name and possibly version"
-msgstr ""
+msgstr "Kodetzailearen izena eta, agian, bertsioa"
 
 #: plugins/multimedia-metadata.py:76 plugins/multimedia-metadata.py:188
 msgid "Encoder Settings"
-msgstr "Kodetzaile-ezarpenak"
+msgstr "Kodetzailearen ezarpenak"
 
 #: plugins/multimedia-metadata.py:77
 msgid "A guess about the settings used for encoding"
-msgstr ""
+msgstr "Kodeketan erabilitako ezarpenen gutxi gorabeherako estimazioa"
 
 #: plugins/multimedia-metadata.py:79
 msgid "Frames per Second"
@@ -7388,7 +7388,7 @@ msgstr "Fotogramak segundoko"
 
 #: plugins/multimedia-metadata.py:79
 msgid "Video frames per second"
-msgstr ""
+msgstr "Bideo-fotogramak segundoko"
 
 #: plugins/multimedia-metadata.py:82
 msgid "Layer"
@@ -7396,7 +7396,7 @@ msgstr "Geruza"
 
 #: plugins/multimedia-metadata.py:83
 msgid "Coding algorithm layer (1, 2, or 3)"
-msgstr ""
+msgstr "Kodeketa-algoritmoaren geruza (1, 2 edo 3)"
 
 #: plugins/multimedia-metadata.py:85
 msgid "Length"
@@ -7412,7 +7412,7 @@ msgstr "Babestua"
 
 #: plugins/multimedia-metadata.py:89
 msgid "Whether or not the file is “protected”"
-msgstr "Fitxategia \"babestua\" dagoen ala ez"
+msgstr "Fitxategia \"babestuta\" dagoen ala ez"
 
 #: plugins/multimedia-metadata.py:93
 msgid "Sample Rate"
@@ -7420,23 +7420,23 @@ msgstr "Lagin-emaria"
 
 #: plugins/multimedia-metadata.py:94
 msgid "Sample rate in Hz"
-msgstr "Lagin-emaria Hz gisa neurtuta"
+msgstr "Lagin-emaria (Hz)."
 
 #: plugins/multimedia-metadata.py:98
 msgid "Title Gain"
-msgstr ""
+msgstr "Tituluaren irabazia"
 
 #: plugins/multimedia-metadata.py:99
 msgid "Replay Gain for this song"
-msgstr ""
+msgstr "Abesti honen ReplayGain irabazia"
 
 #: plugins/multimedia-metadata.py:103
 msgid "Title Peak"
-msgstr ""
+msgstr "Tituluaren gailurra"
 
 #: plugins/multimedia-metadata.py:104
 msgid "Peak data for this song"
-msgstr ""
+msgstr "Abesti honen gailur-datuak"
 
 #: plugins/multimedia-metadata.py:108
 msgid "Format version"
@@ -7763,11 +7763,11 @@ msgstr "Jatorrizko letraren idazlea."
 
 #: plugins/multimedia-metadata.py:264
 msgid "Original Release Time"
-msgstr "Jatorrizko argitaratzearen ordua"
+msgstr "Jatorrizko kaleraketaren ordua"
 
 #: plugins/multimedia-metadata.py:265
 msgid "Original release time."
-msgstr "Jatorrizko argitaratzearen ordua."
+msgstr "Jatorrizko kaleraketaren ordua."
 
 #: plugins/multimedia-metadata.py:267
 msgid "Original Year"
@@ -7807,7 +7807,7 @@ msgstr "Irudia"
 
 #: plugins/multimedia-metadata.py:279
 msgid "Attached picture."
-msgstr "Erantsitako argazkia."
+msgstr "Erantsiatko argazkia."
 
 #: plugins/multimedia-metadata.py:282
 msgid "Play Counter"
@@ -7879,19 +7879,19 @@ msgstr "Grabazioaren denbora."
 
 #: plugins/multimedia-metadata.py:301
 msgid "Release Time"
-msgstr "Argitaratze-ordua"
+msgstr "Kaleraketaren ordua"
 
 #: plugins/multimedia-metadata.py:301
 msgid "Release time."
-msgstr "Argitaratze-ordua."
+msgstr "Kaleraketaren ordua."
 
 #: plugins/multimedia-metadata.py:302
 msgid "Reverb"
-msgstr "Oihartzuna"
+msgstr "Ohiartzuna"
 
 #: plugins/multimedia-metadata.py:302
 msgid "Reverb."
-msgstr "Oihartzuna."
+msgstr "Ohiartzuna."
 
 #: plugins/multimedia-metadata.py:305
 msgid "Set Subtitle"
@@ -8077,7 +8077,7 @@ msgstr "Erabiltzaileak definitutako URL esteka."
 
 #: plugins/multimedia-metadata.py:424
 msgid "Music piece title"
-msgstr ""
+msgstr "Musika-piezaren izenburua"
 
 #: plugins/multimedia-metadata.py:425
 msgid "Additional sub title"
@@ -8086,7 +8086,7 @@ msgstr ""
 #: plugins/multimedia-metadata.py:426 plugins/multimedia-metadata.py:520
 #: plugins/multimedia-metadata.py:566
 msgid "Performing artist"
-msgstr ""
+msgstr "Interpretatzailea"
 
 #: plugins/multimedia-metadata.py:427 plugins/multimedia-metadata.py:519
 msgid "Album"
@@ -8094,19 +8094,19 @@ msgstr "Albuma"
 
 #: plugins/multimedia-metadata.py:427 plugins/multimedia-metadata.py:519
 msgid "Album name"
-msgstr ""
+msgstr "Albumaren izena"
 
 #: plugins/multimedia-metadata.py:428
 msgid "Debut Album"
-msgstr ""
+msgstr "Estreinako albuma"
 
 #: plugins/multimedia-metadata.py:428
 msgid "Debut album name"
-msgstr ""
+msgstr "Estreinako albumaren izena"
 
 #: plugins/multimedia-metadata.py:432
 msgid "Record label or publisher"
-msgstr ""
+msgstr "Diskoetxea edo argitaratzailea"
 
 #: plugins/multimedia-metadata.py:435 plugins/multimedia-metadata.py:575
 #: plugins/multimedia-metadata.py:576
@@ -8115,7 +8115,7 @@ msgstr "Pista-zenbakia"
 
 #: plugins/multimedia-metadata.py:439 plugins/multimedia-metadata.py:526
 msgid "Name of the original composer"
-msgstr ""
+msgstr "Jatorrizko konpositorearen izena"
 
 #: plugins/multimedia-metadata.py:441 plugins/multimedia-metadata.py:521
 msgid "Comment"
@@ -8127,19 +8127,19 @@ msgstr "Erabiltzaile-iruzkina"
 
 #: plugins/multimedia-metadata.py:442 plugins/multimedia-metadata.py:534
 msgid "Copyright holder"
-msgstr ""
+msgstr "Copyright-jabea"
 
 #: plugins/multimedia-metadata.py:445
 msgid "Publication Right"
-msgstr ""
+msgstr "Argitaratzeko eskubidea"
 
 #: plugins/multimedia-metadata.py:446
 msgid "Publication right holder"
-msgstr ""
+msgstr "Argitaratzeko eskubidearen jabea"
 
 #: plugins/multimedia-metadata.py:448
 msgid "File location"
-msgstr ""
+msgstr "Fitxategiaren kokalekua"
 
 #: plugins/multimedia-metadata.py:449
 msgid "ISBN"
@@ -8147,7 +8147,7 @@ msgstr "ISBNa"
 
 #: plugins/multimedia-metadata.py:449
 msgid "ISBN number with check digit"
-msgstr ""
+msgstr "ISBN zenbakia, kontrol-digitua barne"
 
 #: plugins/multimedia-metadata.py:450
 msgid "Catalog Number"
@@ -8191,7 +8191,7 @@ msgstr "ISRC"
 
 #: plugins/multimedia-metadata.py:464 plugins/multimedia-metadata.py:551
 msgid "International Standard Recording Number"
-msgstr "International Standard Recording Number (ISRC)"
+msgstr "International Standard Recording Number"
 
 #: plugins/multimedia-metadata.py:466
 msgid "Abstract"
@@ -8203,7 +8203,7 @@ msgstr "Laburpenaren esteka"
 
 #: plugins/multimedia-metadata.py:470
 msgid "Used language for music/spoken words"
-msgstr ""
+msgstr "Musikan edo ahozko hitzetan erabilitako hizkuntza"
 
 #: plugins/multimedia-metadata.py:474
 msgid "Bibliography"
@@ -8211,7 +8211,7 @@ msgstr "Bibliografia"
 
 #: plugins/multimedia-metadata.py:475
 msgid "Bibliography/discography link"
-msgstr ""
+msgstr "Bibliografiaren/diskografiaren esteka"
 
 #. Vorbis comments are not standardized, there are various lists floating around.
 #. Using https://exiftool.org/TagNames/Vorbis.html plus some tags found in real-life files.
@@ -8229,11 +8229,11 @@ msgstr "Kontaktua"
 
 #: plugins/multimedia-metadata.py:532
 msgid "Contact information for the creators or distributors of the track"
-msgstr ""
+msgstr "Pistaren sortzaileen edo banatzaileen kontaktuaren informazioa"
 
 #: plugins/multimedia-metadata.py:539
 msgid "A textual description"
-msgstr "Testuzko azalpena"
+msgstr "Testuzko deskribapena"
 
 #: plugins/multimedia-metadata.py:541
 msgid "Director"
@@ -8257,7 +8257,7 @@ msgstr "Lizentzia"
 
 #: plugins/multimedia-metadata.py:553
 msgid "License information"
-msgstr "Lizentziaren informazioa"
+msgstr "Lizentzia-informazioa"
 
 #: plugins/multimedia-metadata.py:556
 msgid "Location"
@@ -8265,7 +8265,7 @@ msgstr "Kokalekua"
 
 #: plugins/multimedia-metadata.py:557
 msgid "Location where track was recorded"
-msgstr "Pista grabatu zen kokalekua"
+msgstr "Pista grabatu zeneko kokalekua."
 
 #: plugins/multimedia-metadata.py:562
 msgid "Organization"
@@ -8273,7 +8273,7 @@ msgstr "Erakundea"
 
 #: plugins/multimedia-metadata.py:563
 msgid "Organization producing the track"
-msgstr "Pista sortu duen erakundea"
+msgstr "Pista ekoitzi duen erakundea"
 
 #: plugins/multimedia-metadata.py:566
 msgid "Performer"
@@ -8315,13 +8315,13 @@ msgstr "Audio- eta bideo-fitxategietatik metadatuak erauzteko plugina."
 msgid ""
 "Python3 package mutagen has to be install on your system for this plugin to "
 "work."
-msgstr ""
+msgstr "Plugin honek funtzionatzeko Python 3 bertsiorako mutagen paketea instalatu behar da sisteman."
 
 #: plugins/multimedia-metadata.py:642
 msgid ""
 "Required mutagen module not found. Please install mutagen for Python3 on "
 "your system."
-msgstr ""
+msgstr "Ez da beharrezko mutagen modulua aurkitu. Instalatu mutagen Python 3rako sisteman."
 
 #: plugins/plugin_helper.py:224 plugins/plugin_helper.py:231
 msgid "Unsupported application protocol"
