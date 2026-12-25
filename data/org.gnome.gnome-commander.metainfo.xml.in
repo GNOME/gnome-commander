@@ -66,18 +66,30 @@
   </suggests>
 
   <releases>
-  <release type="stable" version="2.2.4" date="2026-11-26">
-    <description>
-      <p>This release fixes the following bugs:</p>
-      <ul>
-        <li>Issue #447: Strings for screen readers related to file list selection weren’t translatable (Lukáš Tyrychtr)</li>
-        <li>Issue #458: Made documentation files part of the portable builds</li>
-        <li>Issue #462: Broken window icons on X11 sessions</li>
-        <li>Issue #464: “Too many open files” crash due to a memory leak</li>
-      </ul>
-      <p>New or updated translations: sl (Martin)</p>
-    </description>
-  </release>
+    <release type="stable" version="2.2.5" date="2026-12-25">
+        <description>
+        <p>This release fixes the following bugs:</p>
+        <ul>
+            <li>Issue #467: Support exifread 3.2.0 and higher in the Image Metadata plugin</li>
+            <li>Issue #469: Made Made Directory and New Text File resolve file names in the same way, especially for remote files</li>
+            <li>Fixed visualizing bell in the embedded terminal</li>
+            <li>Issue #472: Asterisk (both numpad and regular key) will invert selection again, no longer trigger Quick Search</li>
+        </ul>
+        <p>New or updated translations: eu (Asier Saratsua Garmendia), sw (Anders Jonsson), uk (Yuri Chornoivan)</p>
+        </description>
+    </release>
+    <release type="stable" version="2.2.4" date="2026-11-26">
+        <description>
+        <p>This release fixes the following bugs:</p>
+        <ul>
+            <li>Issue #447: Strings for screen readers related to file list selection weren’t translatable (Lukáš Tyrychtr)</li>
+            <li>Issue #458: Made documentation files part of the portable builds</li>
+            <li>Issue #462: Broken window icons on X11 sessions</li>
+            <li>Issue #464: “Too many open files” crash due to a memory leak</li>
+        </ul>
+        <p>New or updated translations: sl (Martin)</p>
+        </description>
+    </release>
     <release type="stable" version="2.2.3" date="2026-11-11">
       <description>
         <p>This release includes the following features and changes:</p>
