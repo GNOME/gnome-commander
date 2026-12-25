@@ -1807,7 +1807,7 @@ mod imp {
                     | glib::UnicodeType::LetterNumber
                     | glib::UnicodeType::OtherNumber
                     | glib::UnicodeType::OpenPunctuation
-            ) || matches!(c, '.' | '*' | '?')
+            ) || matches!(c, '.' | '?')
         })
     }
 
